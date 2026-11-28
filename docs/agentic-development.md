@@ -218,13 +218,22 @@ Combining suites never repeats their commands. Selection is explicit: the runner
 does not infer dependencies from changed filenames. Widen the selected suites
 when a change crosses the boundaries above.
 
-CI on pull requests and `main`, and the release workflow, use the standard
-`--full` gate. Run it locally for cross-cutting/runner/toolchain changes; isolated
-edits need the quick baseline and affected categories. Intensive audits are
-completely opt-in, including for releases. The manual **Prototype checks** workflow
-offers an **extended** checkbox (off by default) to add UI/editor audits. Use
-them for a specific investigation or occasional deeper checking. Native draw,
-browser, physical-device and musical acceptance checks remain separate.
+CI on pushes to `main` and the release workflow use the standard `--full` gate.
+Run it locally for cross-cutting, runner or toolchain changes. Isolated edits
+need the quick baseline and affected categories. Intensive audits are
+completely opt-in, including for releases. The manual **Prototype checks**
+workflow offers an **extended** checkbox (off by default) to add UI/editor
+audits. Use them for a specific investigation or occasional deeper checking.
+Native draw, browser, physical-device and musical acceptance checks remain
+separate.
+
+Keep pull request activity out of the workflow triggers, including
+`pull_request_target` and comment-driven commands. In repository **Settings →
+Actions → General**, keep **Require approval for all external contributors**
+enabled. GitHub evaluates workflow files proposed by fork pull requests, so
+the repository setting also covers proposed additions and changes to triggers.
+Keep repository write access limited to maintainers, since GitHub grants
+workflow approval and manual dispatch to users with write access.
 
 After editing `src/platform/bridge.js` or `src/platform/playing_bridge.js`, run
 `python3 scripts/prepare_export.py` before verification. Both Web presets embed

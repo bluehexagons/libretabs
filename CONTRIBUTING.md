@@ -51,10 +51,12 @@ preview the commands and see [suite selection](docs/agentic-development.md#basel
 for the code areas covered by each category.
 
 `python3 scripts/verify.py --full` is the standard CI/release gate: core,
-input/audio, representative UI and state persistence/recovery checks. CI runs it
-on pull requests and `main`; releases also require it. Run it locally for runner,
-toolchain or cross-cutting changes. An isolated edit only needs the quick
-baseline and its affected suites locally.
+input/audio, representative UI and state persistence/recovery checks. GitHub
+runs **Prototype checks** on pushes to `main` or when a maintainer starts it
+manually. Releases also require the full suite. Run the applicable checks
+locally before submitting a pull request and include the results. Use the full
+suite for runner, toolchain or cross-cutting changes. An isolated edit only
+needs the quick baseline and its affected suites locally.
 
 Intensive practice/layout/interface/Theater/menu matrices and the extended editor
 audit are completely optional. Select an audit with `--suite ui-audit` or run
