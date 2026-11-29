@@ -3465,19 +3465,24 @@ func report_state() -> void:
 	if host.offline_ready() and not host.trace_enabled(): idle_timer.stop()
 
 func fit_position_label() -> void:
+	var compact_position: bool = size.x < 760 or landscape or presentation.mobile_rail
+	var caption: String = tr("SEEK_POSITION_COMPACT" if compact_position else "SEEK_POSITION")
+	var widest_caption: String = seek_label.text
 	if song != null:
 		var elapsed: int = floori(song.seconds_at(source_tick))
-		seek_label.text = tr("SEEK_POSITION_COMPACT" if size.x < 760 or landscape or presentation.mobile_rail else "SEEK_POSITION") % [song.measure_at(source_tick) + 1, elapsed / 60, posmod(elapsed, 60)]
-	# Word wrapping avoids misleading fragments, but Label does not reserve
-	# the longest word's width automatically. Measure it after font changes.
+		seek_label.text = caption % [song.measure_at(source_tick) + 1, elapsed / 60, posmod(elapsed, 60)]
+		widest_caption = seek_label.text
+		# Leave space for the final measure and time so the desktop readout
+		# stays on one line as the song advances.
+		if not compact_position:
+			var end_seconds: int = floori(song.seconds_at(song.end_tick))
+			widest_caption = caption % [song.measures.size(), end_seconds / 60, 59]
 	var font: Font = seek_label.get_theme_font("font")
 	var font_size: int = seek_label.get_theme_font_size("font_size")
-	var compact_position: bool = size.x < 760 or landscape or presentation.mobile_rail
+	var width: float = maxf(56 if compact_position else 112, font.get_string_size(widest_caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	width = maxf(width, font.get_string_size(seek_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
 	seek_label.autowrap_mode = TextServer.AUTOWRAP_OFF if compact_position else TextServer.AUTOWRAP_WORD
-	var width: float = maxf(56, font.get_string_size(seek_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) if compact_position else 112
-	for word: String in seek_label.text.split(" "):
-		width = maxf(width, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	seek_label.custom_minimum_size.x = width
+	seek_label.custom_minimum_size.x = ceilf(width)
 
 func update_position(animate_follow: bool = false) -> void:
 	position_updates += 1

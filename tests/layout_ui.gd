@@ -289,6 +289,8 @@ func run() -> void:
 			var font_size: int = position.get_theme_font_size("font_size")
 			for word: String in position.text.split(" "):
 				check(font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= position.size.x + 1, "position words fit without splitting at %dpx / %d%%" % [width, factor * 100])
+			if width == 1280:
+				check(font.get_string_size(position.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= position.size.x, "desktop measure and time fit on one line")
 			check(app.get("root_box").size.x <= width + 1, "readable position does not widen the player")
 	app.call("apply_scale", 1.0)
 	app.call("apply_preset", "piano_keys")

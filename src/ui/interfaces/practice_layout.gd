@@ -6,11 +6,11 @@ extends RefCounted
 
 static func fit(app: Control) -> void:
 	if app.tv_controls_tween != null: app.tv_controls_tween.kill()
-	app.fit_position_label()
 	app.header_margin.queue_redraw()
 	app.compact = app.size.y < 780 or (app.theme.default_font_size >= 30 and app.size.y < 1000)
 	var short_screen: bool = app.size.x > app.size.y and app.size.y < 500 and app.size.x >= 480
 	app.landscape = short_screen
+	app.fit_position_label()
 	var effective_position: String = app.presentation.edge
 	app.effective_control_position = effective_position
 	var side_dock: bool = effective_position in ["left", "right"]
