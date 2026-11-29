@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const code = readFileSync(new URL('../src/platform/bridge.js', import.meta.url), 'utf8');
-function host(localStorage, coarsePointer = false) {
+function host(localStorage, coarsePointer = false, visualViewport) {
   const inputs = [];
   const listeners = new Map();
   const document = {
@@ -24,7 +24,7 @@ function host(localStorage, coarsePointer = false) {
       return input;
     }
   };
-  const sandbox = {window: {addEventListener() {}}, document, navigator: {}, URLSearchParams,
+  const sandbox = {window: {addEventListener() {}, visualViewport, CSS: {supports: () => true}}, document, navigator: {}, URLSearchParams,
     location: {search: ''}, matchMedia: query => ({matches: query === '(pointer: coarse)' && coarsePointer}), localStorage, Blob, URL: {createObjectURL: () => 'blob:print', revokeObjectURL() {}}, setTimeout() {}};
   vm.runInNewContext(code, sandbox);
   return {api: sandbox.window.libretabsHost, inputs, listeners};
@@ -233,8 +233,96 @@ test('canvas touch cancellation reaches the owning identifier in capture phase',
   api.onTouchCancel(id => canceled.push(id));
   const listener = listeners.get('touchcancel');
   assert.equal(listener.capture, true);
-  listener.handler({target: {id: 'canvas'}, changedTouches: [{identifier: 2}, {identifier: 7}]});
+  listener.handler({type: 'touchcancel', target: {id: 'canvas'}, changedTouches: [{identifier: 2}, {identifier: 7}]});
   assert.deepEqual(canceled, [2, 7]);
-  listener.handler({target: {id: 'other'}, changedTouches: [{identifier: 9}]});
+  listener.handler({type: 'touchcancel', target: {id: 'other'}, changedTouches: [{identifier: 9}]});
   assert.deepEqual(canceled, [2, 7]);
+});
+
+test('canvas start and move allow browser gestures while end keeps canceling mouse synthesis', () => {
+  const {api} = host();
+  const canvas = new EventTarget();
+  const touches = [{identifier: 2}];
+  const notify = (type) => {
+    const original = new Event(type, {cancelable: true});
+    Object.defineProperty(original, 'changedTouches', {value: touches});
+    canvas.dispatchEvent(original);
+    return original;
+  };
+  const received = [];
+  function onTouch(event) {
+    received.push([event.changedTouches, event.cancelable]);
+    if (event.cancelable) event.preventDefault();
+  }
+  api.allowCanvasBrowserZoom(canvas);
+  for (const type of ['touchstart', 'touchmove', 'touchend']) canvas.addEventListener(type, onTouch);
+  assert.equal(notify('touchstart').defaultPrevented, false);
+  assert.equal(notify('touchmove').defaultPrevented, false);
+  assert.equal(notify('touchend').defaultPrevented, true);
+  assert.deepEqual(received, [[touches, false], [touches, false], [touches, true]]);
+  for (const type of ['touchstart', 'touchmove', 'touchend']) canvas.removeEventListener(type, onTouch);
+  for (const type of ['touchstart', 'touchmove', 'touchend']) notify(type);
+  assert.equal(received.length, 3);
+});
+
+test('canvas leaves zoom wheel gestures to the browser and regular wheel input to the game', () => {
+  const {api} = host();
+  const canvas = new EventTarget();
+  const wheel = ctrlKey => {
+    const event = new Event('wheel', {cancelable: true});
+    Object.defineProperty(event, 'ctrlKey', {value: ctrlKey});
+    return event;
+  };
+  api.allowCanvasBrowserZoom(canvas);
+  canvas.addEventListener('wheel', event => event.preventDefault());
+  assert.equal(canvas.dispatchEvent(wheel(true)), true);
+  assert.equal(canvas.dispatchEvent(wheel(false)), false);
+});
+
+test('canvas leaves browser zoom keys and reset to the browser', () => {
+  const {api} = host();
+  const canvas = new EventTarget();
+  api.allowCanvasBrowserZoom(canvas);
+  for (const type of ['keydown', 'keyup']) {
+    canvas.addEventListener(type, event => event.preventDefault());
+    const handled = properties => {
+      const event = new Event(type, {cancelable: true});
+      Object.assign(event, properties);
+      return !canvas.dispatchEvent(event);
+    };
+    for (const key of ['+', '=', '-', '0']) {
+      assert.equal(handled({key, ctrlKey: true}), false);
+      assert.equal(handled({key, metaKey: true}), false);
+      assert.equal(handled({key}), true);
+    }
+    assert.equal(handled({key: 'x', ctrlKey: true}), true);
+    assert.equal(handled({key: '=', ctrlKey: true, altKey: true}), true);
+  }
+});
+
+test('releases from a browser pinch or pan cancel canvas gestures but an ordinary swipe does not', () => {
+  const viewport = {scale: 1, offsetLeft: 0, offsetTop: 0};
+  const {api, listeners} = host(undefined, true, viewport);
+  const canceled = [];
+  api.onTouchCancel(index => canceled.push(index));
+  const touch = id => ({identifier: id});
+  const send = (type, changed, active) => listeners.get(type).handler({
+    type, target: {id: 'canvas'}, changedTouches: changed.map(touch), touches: active.map(touch)
+  });
+  const begin = () => {
+    send('touchstart', [1], [1]);
+    send('touchstart', [4], [1, 4]);
+  };
+  begin();
+  send('touchend', [1, 4], []);
+  assert.deepEqual(canceled, []);
+  begin();
+  viewport.scale = 2;
+  send('touchend', [1], [4]);
+  assert.deepEqual(canceled, [1, 4]);
+  send('touchend', [4], []);
+  begin();
+  viewport.offsetTop = 30;
+  send('touchend', [1, 4], []);
+  assert.deepEqual(canceled.slice(-2), [1, 4]);
 });

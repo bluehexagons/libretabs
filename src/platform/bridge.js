@@ -67,12 +67,69 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) callback(); });
       window.addEventListener('pagehide', () => callback());
     },
+    allowCanvasBrowserZoom(canvas) {
+      // Godot consumes canvas input. Reserve the browser's zoom shortcuts,
+      // including trackpad pinches reported as Ctrl+wheel.
+      const browserInput = {capture: true, passive: true};
+      const zoomKeys = new Set(['+', '=', '-', '0']);
+      for (const type of ['keydown', 'keyup']) {
+        canvas.addEventListener(type, event => {
+          if ((event.ctrlKey || event.metaKey) && !event.altKey && zoomKeys.has(event.key)) {
+            event.stopImmediatePropagation();
+          }
+        }, browserInput);
+      }
+      canvas.addEventListener('wheel', event => {
+        if (event.ctrlKey) event.stopImmediatePropagation();
+      }, browserInput);
+      if (!window.CSS?.supports('touch-action', 'pinch-zoom')) return;
+      const add = canvas.addEventListener.bind(canvas);
+      const remove = canvas.removeEventListener.bind(canvas);
+      const adapters = new WeakMap();
+      const passiveTouch = type => type === 'touchstart' || type === 'touchmove';
+      // Godot 4.7.2's canvas handlers read changedTouches and check cancelable.
+      // Pass start/move through passively so the browser can recognize a pinch.
+      // Keep the regular touchend handler, which prevents duplicate mouse clicks.
+      canvas.addEventListener = (type, listener, options) => {
+        if (!passiveTouch(type) || typeof listener !== 'function') {
+          return add(type, listener, options);
+        }
+        let adapter = adapters.get(listener);
+        if (!adapter) {
+          adapter = event => listener({changedTouches: event.changedTouches, cancelable: false});
+          adapters.set(listener, adapter);
+        }
+        const flags = typeof options === 'boolean' ? {capture: options} : options;
+        return add(type, adapter, {...flags, passive: true});
+      };
+      canvas.removeEventListener = (type, listener, options) =>
+        remove(type, (passiveTouch(type) && adapters.get(listener)) || listener, options);
+    },
     onTouchCancel(callback) {
-      // Capture before the engine turns a canceled browser touch into release.
-      document.addEventListener('touchcancel', event => {
+      const viewport = window.visualViewport;
+      const view = () => [viewport?.scale, viewport?.offsetLeft, viewport?.offsetTop];
+      let startView;
+      let multiTouch = false;
+      document.addEventListener('touchstart', event => {
         if (event.target?.id !== 'canvas') return;
-        for (const touch of event.changedTouches) callback(touch.identifier);
-      }, true);
+        if (!startView) startView = view();
+        multiTouch ||= event.touches.length > 1;
+      }, {capture: true, passive: true});
+      // Capture before Godot turns a canceled browser touch into release.
+      const finish = event => {
+        if (event.target?.id !== 'canvas') return;
+        const changedView = multiTouch && startView && view().some((value, index) => value !== startView[index]);
+        if (event.type === 'touchcancel' || changedView) {
+          for (const touch of event.changedTouches) callback(touch.identifier);
+          if (changedView) for (const touch of event.touches) callback(touch.identifier);
+        }
+        if (!event.touches?.length) {
+          startView = undefined;
+          multiTouch = false;
+        }
+      };
+      document.addEventListener('touchcancel', finish, true);
+      document.addEventListener('touchend', finish, true);
     },
     onBlur(callback) { window.addEventListener('blur', () => callback()); },
     loadPractice() {

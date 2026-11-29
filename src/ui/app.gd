@@ -370,7 +370,11 @@ func _ready() -> void:
 	host.hidden.connect(_suspended)
 	host.touch_cancelled.connect(func(index: int) -> void:
 		for slider: RelativeSpeedSlider in [main_speed, panel_speed]:
-			if is_instance_valid(slider) and slider.pointer_active and slider.pointer_index == index: slider.cancel_pointer())
+			if is_instance_valid(slider) and slider.pointer_active and slider.pointer_index == index: slider.cancel_pointer()
+		if is_instance_valid(score_frame): score_frame.cancel_pointers()
+		page_swipe_active = false
+		var focused: Control = get_viewport().gui_get_focus_owner()
+		if focused is FriendlyButton and focused.pointer_down: focused.cancel_pointer_action())
 	host.focus_lost.connect(func() -> void:
 		if is_instance_valid(main_speed): main_speed.cancel_pointer()
 		if is_instance_valid(panel_speed): panel_speed.cancel_pointer()

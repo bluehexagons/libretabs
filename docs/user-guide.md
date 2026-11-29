@@ -409,6 +409,9 @@ Warm cream and Cool slate are plain; Woven texture, Soft shade, Soft horizon
 and Quiet dots add subtle decoration. Midnight always remains black. The menu also includes
 reduced motion, optional shape cues, control location and preferred hand. Text size
 changes controls; use score layout or music zoom to improve music readability.
+On a phone browser, pinch to magnify the whole player, then slide two fingers
+together to move around the magnified page. One finger still operates the player.
+Use Text size for larger controls while keeping the whole player in view.
 For a stationary reading view, choose Manual pages as well as reduced motion.
 App information, license notices and offline readiness are in
 **Menu → Help & app → About LibreTabs**.
