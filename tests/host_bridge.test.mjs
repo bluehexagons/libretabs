@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const code = readFileSync(new URL('../src/platform/bridge.js', import.meta.url), 'utf8');
-function host(localStorage) {
+function host(localStorage, coarsePointer = false) {
   const inputs = [];
   const listeners = new Map();
   const document = {
@@ -25,7 +25,7 @@ function host(localStorage) {
     }
   };
   const sandbox = {window: {addEventListener() {}}, document, navigator: {}, URLSearchParams,
-    location: {search: ''}, localStorage, Blob, URL: {createObjectURL: () => 'blob:print', revokeObjectURL() {}}, setTimeout() {}};
+    location: {search: ''}, matchMedia: query => ({matches: query === '(pointer: coarse)' && coarsePointer}), localStorage, Blob, URL: {createObjectURL: () => 'blob:print', revokeObjectURL() {}}, setTimeout() {}};
   vm.runInNewContext(code, sandbox);
   return {api: sandbox.window.libretabsHost, inputs, listeners};
 }
@@ -130,6 +130,11 @@ test('print download keeps a bounded song basename and rejects paths', () => {
   }
 });
 
+
+test('the host distinguishes touch-first devices from precise pointers', () => {
+  assert.equal(host(undefined, true).api.prefersTouchControls(), true);
+  assert.equal(host().api.prefersTouchControls(), false);
+});
 
 test('interface preference survives a new bridge and rejects unrelated namespaces', () => {
   const values = new Map();

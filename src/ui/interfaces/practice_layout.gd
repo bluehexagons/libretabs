@@ -69,7 +69,7 @@ static func fit(app: Control) -> void:
 	app.quick_row.visible = true
 	app.tempo_button.visible = true
 	app.metro_button.visible = expanded_controls and not app.tight_controls and (not side_dock or app.size.y >= 440)
-	app.loop_button.visible = not app.tight_controls and not app.tv_active
+	app.loop_button.visible = not app.tv_active and (not app.tight_controls or phone_header)
 	app.stop_button.visible = not app.tight_controls and not app.landscape and (not app.tv_active or app.size.x >= 760)
 	if phone_header or (not side_dock and not expanded_controls and app.size.y < 620):
 		app.stop_button.hide()
@@ -261,6 +261,12 @@ static func fit(app: Control) -> void:
 		app.metro_button.text = ""
 	app.style_quick_listening()
 	place_quick_listening(app)
+	if repeat_in_header(app):
+		app.import_button.hide()
+		app.reading_help_button.hide()
+		app.header_actions.add_theme_constant_override("h_separation", 2)
+	else:
+		app.header_actions.remove_theme_constant_override("h_separation")
 	fit_part_audio_shortcut(app)
 	app.adapt_flow(app.menu_overlay)
 	app.adapt_flow(app.root_box)
@@ -307,6 +313,9 @@ static func fit_drawer_header(app: Control) -> void:
 	app.drawer_title.autowrap_mode = TextServer.AUTOWRAP_OFF if short_drawer else TextServer.AUTOWRAP_WORD_SMART
 	app.drawer_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if short_drawer else TextServer.OVERRUN_NO_TRIMMING
 
+static func repeat_in_header(app: Control) -> bool:
+	return app.tight_controls and app.size.x < 600 and not app.tv_active
+
 static func place_quick_listening(app: Control) -> void:
 	# The narrow transport has room for Play and tempo. Fit active listening
 	# actions on the header row alongside Songs and Menu.
@@ -344,9 +353,11 @@ static func arrange_controls(app: Control, position: String) -> void:
 		if not app.presentation.inline_transport: header_parent.move_child(app.dock_margin, 1 if position == "top" else header_parent.get_child_count() - 1)
 	if side_dock: app.header.move_child(app.dock_margin, 0 if app.handedness == "left" else app.header.get_child_count() - 1)
 	elif app.presentation.inline_transport: app.header.move_child(app.dock_margin, 0)
+	var repeat_parent: Control = app.header_actions if repeat_in_header(app) else app.transport_row
+	if app.loop_button.get_parent() != repeat_parent: app.loop_button.reparent(repeat_parent)
 	# Hand preference changes reach order without changing text direction.
 	app.header.move_child(app.brand_label, app.header.get_child_count() - 1 if app.handedness == "left" else 0)
-	app.set_child_order(app.header_actions, [app.menu_button, app.tuner_button, app.reading_help_button, app.fullscreen_button, app.tv_button, app.import_button, app.songs_button] if app.handedness == "left" else [app.songs_button, app.import_button, app.tv_button, app.fullscreen_button, app.reading_help_button, app.tuner_button, app.menu_button])
+	app.set_child_order(app.header_actions, [app.menu_button, app.loop_button, app.tuner_button, app.reading_help_button, app.fullscreen_button, app.tv_button, app.import_button, app.songs_button] if app.handedness == "left" else [app.songs_button, app.import_button, app.tv_button, app.fullscreen_button, app.reading_help_button, app.tuner_button, app.loop_button, app.menu_button])
 	app.set_child_order(app.transport_row, [app.metro_button, app.loop_button, app.play_button, app.stop_button] if app.handedness == "left" else [app.play_button, app.loop_button, app.metro_button, app.stop_button])
 	app.set_child_order(app.quick_row, [app.part_audio_button, app.speed_control, app.quick_tuner, app.quick_mute] if app.handedness == "left" else [app.speed_control, app.part_audio_button, app.quick_tuner, app.quick_mute])
 	app.set_child_order(app.dock, [app.quick_row, app.transport_row] if app.handedness == "left" else [app.transport_row, app.quick_row])
@@ -538,7 +549,8 @@ static func fit_controls(app: Control, node: Node) -> void:
 			var text_height: float = ceilf(font.get_height(font_size)) + app.play_button.get_theme_stylebox("normal").get_minimum_size().y
 			app.play_button.custom_minimum_size.y = maxf(app.play_button.custom_minimum_size.y, text_height)
 			var label_width: float = 0.0
-			for key: String in ["PLAY", "PAUSE", "REPLAY", "RECENTER"]:
+			var recenter_key: String = app.recenter_caption_key()
+			for key: String in ["PLAY", "PAUSE", "REPLAY", recenter_key]:
 				label_width = maxf(label_width, font.get_string_size(app.tr(key), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
 			app.play_button.custom_minimum_size.x = maxf(app.play_button.custom_minimum_size.x, minf(label_width + 62, app.size.x - 56))
 		if app.presentation.mobile_rail: app.play_button.custom_minimum_size = Vector2(64, 64)

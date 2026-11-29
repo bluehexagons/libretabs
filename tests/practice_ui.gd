@@ -93,7 +93,7 @@ func run() -> void:
 			root.size = viewport
 			app.call("responsive")
 			for _frame: int in range(5): await process_frame
-			var practice: Button = app.get("welcome_practice")
+			var practice: Button = app.get("welcome_half_speed")
 			var scroll: ScrollContainer = app.get("menu_scroll")
 			var drawer: PanelContainer = app.get("drawer")
 			check(drawer.get_global_rect().position.y >= -1 and drawer.get_global_rect().end.y <= viewport.y + 1, "quick start dialog stays inside %s and %s text scale: %s" % [viewport, factor, drawer.get_global_rect()])
@@ -112,7 +112,7 @@ func run() -> void:
 	app.call("toggle_drawer", "SONG_MENU")
 	check(app.get("catalog_filter_toggle").is_visible_in_tree() and not app.get("catalog_filter_panel").visible, "song results are not hidden behind filters on first open")
 	app.get("catalog_filter_toggle").pressed.emit()
-	check(app.get("catalog_filter_panel").visible and app.get("catalog_filter_toggle").text == TranslationServer.translate("SONG_FILTERS_CLOSE"), "filters can be expanded from the song menu")
+	check(app.get("catalog_filter_panel").visible and app.get("catalog_filter_toggle").button_pressed, "filters can be expanded from the song menu")
 	app.get("catalog_filter_toggle").pressed.emit()
 	check(not app.get("catalog_filter_panel").visible, "filters can be folded after sorting")
 	check(song_buttons[4].is_visible_in_tree() and app.get("more_song_grid").columns == 2, "wide catalog exposes beginner melodies directly")
@@ -1494,7 +1494,7 @@ func run() -> void:
 	for _frame: int in range(30): await process_frame
 	var short_drawer: PanelContainer = short_start.get("drawer")
 	check(short_start.get("opened_drawer") == "WELCOME" and short_drawer.get_global_rect().position.y >= -1 and short_drawer.get_global_rect().end.y <= 321, "short landscape first launch keeps quick start inside the window: %s" % short_drawer.get_global_rect())
-	check(short_start.get("welcome_practice").get_global_rect().end.y <= short_start.get("menu_scroll").get_global_rect().end.y + 1, "short landscape first launch shows Start practicing before scrolling")
+	check(short_start.get("welcome_half_speed").get_global_rect().end.y <= short_start.get("menu_scroll").get_global_rect().end.y + 1, "short landscape first launch shows the primary practice action before scrolling")
 	short_start.queue_free()
 	await process_frame
 	print("Practice UI: %d checks, %d failures" % [checks, failures])

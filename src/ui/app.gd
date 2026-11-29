@@ -92,6 +92,7 @@ var startup_help_enabled: bool = true
 var startup_help_pending: bool = true
 var startup_help_check: CheckBox
 var welcome_storage: Label
+var welcome_half_speed: Button
 var welcome_practice: Button
 var welcome_read: Label
 var welcome_repeat: Button
@@ -162,6 +163,7 @@ var loop_to: SpinBox
 var loop_check: CheckButton
 var loop_button: Button
 var repeat_current_button: Button
+var repeat_target: int = 1
 var repeat_off_button: Button
 var loop_summary: Label
 var loop_toggle: Button
@@ -389,7 +391,7 @@ func _ready() -> void:
 		font_style = host.load_display_choice("font", ["rounded", "simple"], "rounded")
 		control_position = host.load_display_choice("control_position", ["left", "top", "right", "bottom"], "bottom")
 		handedness = host.load_display_choice("handedness", ["left", "right"], "right")
-	if persist_preferences: interface_id = host.load_display_choice("interface", PracticeInterfaces.IDS, "classic")
+	if persist_preferences: interface_id = host.load_display_choice("interface", PracticeInterfaces.IDS, default_interface())
 	interface_provider = PracticeInterfaces.create(interface_id)
 	startup_help_enabled = host.load_display_choice("startup_help", ["show", "hide"], "show") == "show" if persist_preferences else true
 	var notation_result: Dictionary = host.load_notation_rows() if persist_preferences else {"rows": NotationRows.defaults(), "status": "ok"}
@@ -536,7 +538,11 @@ func set_status(key: String) -> void:
 		settings_notice.show()
 	status_key = key
 	status.text = tr(key)
-	status.hide()
+	var show_play_hint: bool = key == "WELCOME_TAP_PLAY"
+	if status.visible != show_play_hint:
+		status.visible = show_play_hint
+		update_main_scroll.call_deferred()
+	if show_play_hint: return
 	if key in ["START_HINT", "STATE_PAUSED", "FOLLOW_HINT", "COUNTING", "STATE_COMPLETE"]:
 		if key == "START_HINT" and last_status == "IMPORTING" and status_toast != null:
 			status_toast.hide()
@@ -1041,6 +1047,10 @@ func build_ui() -> void:
 	add_child(speed_readout)
 	PracticeSurface.build(self)
 
+func default_interface() -> String:
+	var viewport_size: Vector2 = get_viewport_rect().size
+	return "touch" if minf(viewport_size.x, viewport_size.y) < 600 and host.prefers_touch_controls() else "classic"
+
 func change_interface(id: String) -> void:
 	if id not in PracticeInterfaces.IDS or id == interface_id: return
 	interface_id = id
@@ -1087,12 +1097,13 @@ func build_welcome_menu() -> void:
 		close_menu()
 		play_button.grab_focus()
 	welcome_practice = button("WELCOME_PRACTICE", begin_practice)
-	welcome.add_child(welcome_practice)
-	var half_speed: Button = button("WELCOME_HALF_SPEED", func() -> void:
+	welcome_half_speed = button("WELCOME_HALF_SPEED", func() -> void:
 		set_speed(0.5)
-		begin_practice.call())
-	half_speed.custom_minimum_size.y = 48
-	welcome.add_child(half_speed)
+		begin_practice.call()
+		if not audio.playing_practice: set_status("WELCOME_TAP_PLAY"))
+	welcome.add_child(welcome_half_speed)
+	welcome_practice.custom_minimum_size.y = 48
+	welcome.add_child(welcome_practice)
 	welcome_read = label("WELCOME_READ_ODE", 18)
 	welcome.add_child(welcome_read)
 	welcome_repeat = button("REPEAT_MEASURE", func() -> void:
@@ -1281,15 +1292,18 @@ func build_drawers() -> void:
 	songs_pin_check = check("SONGS_PIN", false)
 	songs_pin_check.tooltip_text = tr("SONGS_PIN_HELP")
 	songs_pin_check.toggled.connect(set_songs_pinned)
-	library.add_child(songs_pin_check)
+	catalog_filter_panel = VBoxContainer.new()
+	catalog_filter_panel.add_theme_constant_override("separation", 10)
+	catalog_filter_panel.hide()
+	catalog_filter_panel.add_child(songs_pin_check)
 	library_title = label("SONG_CURRENT_ITEM", 18)
 	library_title.max_lines_visible = 1
 	library_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	library.add_child(library_title)
+	catalog_filter_panel.add_child(library_title)
 	current_learning_check = learned_check("LEARNING_CURRENT")
 	current_learning_check.custom_minimum_size.y = 48
 	current_learning_check.toggled.connect(func(enabled: bool) -> void: mark_learned(current_learning_id, enabled))
-	library.add_child(current_learning_check)
+	catalog_filter_panel.add_child(current_learning_check)
 	catalog_search = LineEdit.new()
 	catalog_search.clear_button_enabled = true
 	catalog_search.max_length = 128
@@ -1302,29 +1316,26 @@ func build_drawers() -> void:
 		var matches: Array[int] = catalog_indices()
 		if not matches.is_empty(): load_library_item(matches[0]))
 	library.add_child(catalog_search)
-	var catalog_actions: MenuGrid = menu_fields(library, 5)
-	menu_link(catalog_actions, "MIDI_FILES")
-	catalog_filter_toggle = button("SONG_FILTERS_SHOW", func() -> void:
+	catalog_filter_toggle = button("SONG_LIBRARY_TOOLS", func() -> void:
 		catalog_filter_panel.visible = not catalog_filter_panel.visible
-		catalog_filter_toggle.text = tr("SONG_FILTERS_CLOSE" if catalog_filter_panel.visible else "SONG_FILTERS_SHORT"))
-	catalog_filter_toggle.text = tr("SONG_FILTERS_SHORT")
-	catalog_filter_toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	catalog_actions.add_child(catalog_filter_toggle)
+		catalog_filter_toggle.set_pressed_no_signal(catalog_filter_panel.visible))
+	catalog_filter_toggle.toggle_mode = true
+	catalog_filter_toggle.icon = UIIcons.get_icon("SONG_FILTERS_SHOW")
+	catalog_filter_toggle.custom_minimum_size.y = 48
+	library.add_child(catalog_filter_toggle)
+	library.add_child(catalog_filter_panel)
+	menu_link(catalog_filter_panel, "MIDI_FILES")
 	catalog_learning = CaptionOption.new()
 	catalog_learning.custom_minimum_size.y = 48
 	catalog_learning.fit_to_longest_item = false
 	catalog_learning.tooltip_text = tr("LEARNING_FILTER_HELP")
 	for key: String in ["LEARNING_ALL", "LEARNING_TO_LEARN", "LEARNING_LEARNED"]: catalog_learning.add_item(tr(key))
 	catalog_learning.item_selected.connect(func(_index: int) -> void: refresh_song_catalog())
-	library.add_child(catalog_learning)
+	catalog_filter_panel.add_child(catalog_learning)
 	catalog_learned_count = label("LEARNING_LIBRARY_COUNT", 16)
-	library.add_child(catalog_learned_count)
+	catalog_filter_panel.add_child(catalog_learned_count)
 	learning_notice = label("LEARNING_RECOVERY", 16)
 	library.add_child(learning_notice)
-	catalog_filter_panel = VBoxContainer.new()
-	catalog_filter_panel.add_theme_constant_override("separation", 10)
-	library.add_child(catalog_filter_panel)
-	catalog_filter_panel.hide()
 	catalog_filter_grid = GridContainer.new()
 	catalog_filter_grid.columns = 2
 	catalog_filter_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1553,7 +1564,7 @@ func build_drawers() -> void:
 	var repeat: VBoxContainer = section("LOOP_TOOL")
 	loop_summary = label("LOOP_OFF", 20)
 	repeat.add_child(loop_summary)
-	repeat_current_button = button("REPEAT_MEASURE", func() -> void: repeat_measure(); close_menu())
+	repeat_current_button = button("REPEAT_MEASURE", func() -> void: repeat_measure(repeat_target); close_menu())
 	repeat.add_child(repeat_current_button)
 	repeat.add_child(button("LOOP_RANGE_EDITOR", func() -> void: toggle_drawer("LOOP_RANGE_EDITOR")))
 	repeat_off_button = button("DISABLE_LOOP", func() -> void:
@@ -2090,11 +2101,14 @@ func toggle_drawer(key: String, remember: bool = true) -> void:
 	drawer.show()
 	for name_key: String in drawers: drawers[name_key].visible = drawers[name_key] == drawers[key]
 	if key == "WELCOME": update_welcome()
+	if key == "LOOP_TOOL" and song != null:
+		repeat_target = practice_measure()
+		repeat_current_button.text = tr("REPEAT_MEASURE_NUMBER") % repeat_target
 	drawer_title.text = tr(str(BUILT_IN_LIBRARY[song_details.song_index].title_key)) if key == "SONG_DETAILS" else tr(key)
 	menu_scroll.scroll_vertical = 0
 	responsive()
 	menu_close.grab_focus()
-	if key == "WELCOME": welcome_practice.grab_focus()
+	if key == "WELCOME": welcome_half_speed.grab_focus()
 	if key == "LOOP_TOOL": repeat_current_button.grab_focus()
 	reset_menu_scroll.call_deferred(key)
 	if key == "PRINT" and song != null:
@@ -2544,7 +2558,7 @@ func apply_appearance() -> void:
 	status_toast.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight))
 	if capture_toolbar != null: capture_toolbar.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 8, midnight))
 	tv_edge.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 8, midnight))
-	for action: Button in [play_button, welcome_practice, tv_edge_pause]:
+	for action: Button in [play_button, welcome_half_speed, tv_edge_pause]:
 		for state_name: String in ["normal", "hover", "pressed", "hover_pressed"]:
 			action.add_theme_stylebox_override(state_name, UIAppearance.primary_style(dark_mode, state_name, midnight))
 		for token: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
@@ -2786,7 +2800,7 @@ func update_speed_caption(percent: float) -> void:
 	var caption: String = RelativeSpeedSlider.speed_caption(percent)
 	if tempo_button.text == caption: return
 	tempo_button.text = caption
-	if controls_on_side and not speed_dragging: responsive()
+	if (controls_on_side or tight_controls) and not speed_dragging: responsive()
 
 func update_tempo() -> void:
 	updating = true
@@ -3169,6 +3183,7 @@ func start(count_in: bool) -> void:
 	set_activity(true)
 	started_msec = Time.get_ticks_msec()
 	state = "STATE_PLAYING"
+	if status.visible: set_status("COUNTING" if count_in else "FOLLOW_HINT")
 	update_play_control()
 
 func pause() -> void:
@@ -3199,10 +3214,13 @@ func restart_song() -> void:
 	stop_practice()
 	start(count_check.button_pressed)
 
-func repeat_measure() -> void:
+func practice_measure() -> int:
+	return score.browsed_measure + 1 if score.browsed_measure >= 0 else song.measure_at(source_tick) + 1
+
+func repeat_measure(target: int = 0) -> void:
 	if song == null: return
+	var measure: int = target if target > 0 else practice_measure()
 	updating = true
-	var measure: int = song.measure_at(source_tick) + 1
 	loop_from.value = measure
 	loop_to.value = measure
 	loop_check.set_pressed_no_signal(true)
@@ -3283,6 +3301,9 @@ func loop_changed(end_edited: bool = false) -> void:
 func play_uses_caption() -> bool:
 	return not tv_active and not controls_on_side and not tight_controls and not compact_listening_transport() and (theme.default_font_size < 30 or size.x >= 760)
 
+func recenter_caption_key() -> String:
+	return "RECENTER_SHORT" if size.x < 760 or theme.default_font_size >= 30 else "RECENTER"
+
 func update_play_control(frame: int = -1) -> void:
 	if count_badge == null: return
 	update_capture_play()
@@ -3307,7 +3328,7 @@ func update_play_control(frame: int = -1) -> void:
 		play_button.icon = null
 		play_button.tooltip_text = tr("TIP_COUNT_BEAT") % beat
 	else:
-		play_button.text = tr(key) if play_uses_caption() else ""
+		play_button.text = tr(recenter_caption_key() if key == "RECENTER" else key) if play_uses_caption() else ""
 		play_button.icon = UIIcons.get_icon(key)
 		play_button.tooltip_text = tr("TIP_" + key)
 	if key != play_control_key:
@@ -3471,24 +3492,30 @@ func report_state() -> void:
 	offline.text = tr("OFFLINE_READY") if host.offline_ready() else tr("OFFLINE_PENDING")
 	if host.offline_ready() and not host.trace_enabled(): idle_timer.stop()
 
+func position_text(compact_position: bool) -> String:
+	var measure: int = song.measure_at(source_tick) + 1
+	if score.browsed_measure >= 0:
+		return tr("BROWSE_POSITION_COMPACT" if compact_position else "BROWSE_POSITION") % [score.browsed_measure + 1, measure]
+	var elapsed: int = floori(song.seconds_at(source_tick))
+	return tr("SEEK_POSITION_COMPACT" if compact_position else "SEEK_POSITION") % [measure, elapsed / 60, posmod(elapsed, 60)]
+
 func fit_position_label() -> void:
 	var compact_position: bool = size.x < 760 or landscape or presentation.mobile_rail
-	var caption: String = tr("SEEK_POSITION_COMPACT" if compact_position else "SEEK_POSITION")
+	var browsing: bool = score != null and score.browsed_measure >= 0
 	var widest_caption: String = seek_label.text
 	if song != null:
-		var elapsed: int = floori(song.seconds_at(source_tick))
-		seek_label.text = caption % [song.measure_at(source_tick) + 1, elapsed / 60, posmod(elapsed, 60)]
+		seek_label.text = position_text(compact_position)
 		widest_caption = seek_label.text
-		# Leave space for the final measure and time so the desktop readout
-		# stays on one line as the song advances.
-		if not compact_position:
+		# Reserve room for the final position without resizing the timeline as it advances.
+		if not compact_position and not browsing:
 			var end_seconds: int = floori(song.seconds_at(song.end_tick))
-			widest_caption = caption % [song.measures.size(), end_seconds / 60, 59]
+			widest_caption = tr("SEEK_POSITION") % [song.measures.size(), end_seconds / 60, 59]
 	var font: Font = seek_label.get_theme_font("font")
 	var font_size: int = seek_label.get_theme_font_size("font_size")
 	var width: float = maxf(56 if compact_position else 112, font.get_string_size(widest_caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
 	width = maxf(width, font.get_string_size(seek_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	seek_label.autowrap_mode = TextServer.AUTOWRAP_OFF if compact_position else TextServer.AUTOWRAP_WORD
+	if browsing: width = minf(width, maxf(96, size.x - 170))
+	seek_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if browsing else (TextServer.AUTOWRAP_OFF if compact_position else TextServer.AUTOWRAP_WORD)
 	seek_label.custom_minimum_size.x = ceilf(width)
 
 func update_position(animate_follow: bool = false) -> void:
@@ -3508,10 +3535,7 @@ func update_position(animate_follow: bool = false) -> void:
 	updating = true
 	seek.value = source_tick
 	updating = false
-	var elapsed: int = floori(song.seconds_at(source_tick))
-	var position_text: String = tr("SEEK_POSITION_COMPACT" if size.x < 760 or landscape or presentation.mobile_rail else "SEEK_POSITION") % [score.measure_index + 1, elapsed / 60, posmod(elapsed, 60)]
-	if seek_label.text != position_text:
-		seek_label.text = position_text
+	if seek_label.text != position_text(size.x < 760 or landscape or presentation.mobile_rail):
 		fit_position_label()
 	cue.text = ""
 	var shows_tab: bool = false
@@ -3674,7 +3698,7 @@ func reset_preferences() -> void:
 	control_position_picker.select(3)
 	handedness_picker.select(1)
 	font_picker.select(0)
-	change_interface("classic")
+	change_interface(default_interface())
 	startup_help_enabled = true
 	startup_help_check.set_pressed_no_signal(true)
 	welcome_storage.hide()
@@ -3719,7 +3743,9 @@ func mark_learned(id: String, learned: bool) -> void:
 
 func refresh_learning_catalog() -> void:
 	refresh_song_catalog()
-	if opened_drawer == "SONG_MENU": OptionMenuFit.focus_target(catalog_learning)
+	if opened_drawer == "SONG_MENU":
+		if catalog_filter_panel.visible: OptionMenuFit.focus_target(catalog_learning)
+		else: catalog_filter_toggle.grab_focus()
 
 func update_learning_controls() -> void:
 	if current_learning_check == null: return

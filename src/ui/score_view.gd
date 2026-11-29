@@ -5,6 +5,7 @@ extends Control
 signal seek_requested(tick: float)
 signal page_turn_requested(direction: int)
 signal follow_changed
+signal browsed_measure_changed
 
 const PIANO_FIRST_PITCH: int = 21
 const PIANO_LAST_PITCH: int = 108
@@ -65,6 +66,7 @@ var manual_pan: bool = false:
 		manual_pan = value
 		follow_changed.emit()
 var pan_offset: float = 0.0
+var browsed_measure: int = -1
 var touch_origins: Dictionary = {}
 var touch_positions: Dictionary = {}
 var touch_released: Dictionary = {}
@@ -288,6 +290,13 @@ func refresh() -> void:
 	view_offset = clampf(pan_offset, -64, max_pan_offset()) if manual_pan and mode == "scroll" else (follow_offset if mode == "scroll" else layout.offsets[page_start()] - 64)
 	if mode == "scroll" and not manual_pan: view_offset += seek_shift
 	strip.position = Vector2(-view_offset, 0)
+	var viewed: int = -1
+	if manual_pan:
+		# Centered measure in scrolling view and the first measure on a manual page.
+		viewed = page_start() if mode == "pages" else clampi(layout.offsets.bsearch(view_offset + size.x * 0.5, false) - 1, 0, song.measures.size() - 1)
+	if viewed != browsed_measure:
+		browsed_measure = viewed
+		browsed_measure_changed.emit()
 	var wanted: Array[int] = []
 	for index: int in range(song.measures.size()):
 		if mode == "pages" and index < page_start(): continue

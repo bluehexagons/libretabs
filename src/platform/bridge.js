@@ -132,6 +132,7 @@
       if (!displayChoiceKeys.has(key)) return false;
       try { localStorage.setItem('libretabs.' + key + '.v1', value); return true; } catch (_) { return false; }
     },
+    prefersTouchControls() { return matchMedia('(pointer: coarse)').matches; },
     prefersReducedMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; },
     onMotion(callback) { matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => callback()); },
     downloadPrint(html, filename) {

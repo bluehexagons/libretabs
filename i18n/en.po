@@ -1166,10 +1166,10 @@ msgid "CARD_WELCOME"
 msgstr "Quick start · Getting started"
 
 msgid "WELCOME_PRACTICE"
-msgstr "Start practicing"
+msgstr "Open practice"
 
 msgid "WELCOME_HALF_SPEED"
-msgstr "Start at half speed"
+msgstr "Open practice at half speed"
 
 msgid "WELCOME_READ_TITLE"
 msgstr "2. Follow a few notes"
@@ -1187,7 +1187,7 @@ msgid "WELCOME_PLAY_TITLE"
 msgstr "1. Listen"
 
 msgid "WELCOME_PLAY_BODY"
-msgstr "Choose Start at half speed for more time to follow. Then press Play and listen from your current position. If enabled, the count-in gives you clicks to get ready."
+msgstr "Choose Open practice at half speed for more time to follow. Then press Play and listen from your current position. If enabled, the count-in gives you clicks to get ready."
 
 msgid "WELCOME_PACE_TITLE"
 msgstr "3. Repeat a short section"
@@ -1367,7 +1367,7 @@ msgid "LOOP_RANGE_EDITOR"
 msgstr "Choose a range"
 
 msgid "REPEAT_MEASURE_HELP"
-msgstr "A measure is a group of beats between vertical lines. Repeat this measure moves to the start of that group. If playback is paused, press Play to hear it repeat."
+msgstr "A measure is a group of beats between vertical lines. The named measure will repeat from its beginning. If playback is paused, press Play to hear it repeat."
 
 msgid "LOOP_SELECTED"
 msgstr "Repeat %d–%d"
@@ -2165,7 +2165,10 @@ msgid "INPUT_TUNER_PAUSED"
 msgstr "Listening paused."
 
 msgid "RECENTER"
-msgstr "Follow"
+msgstr "Back to playback"
+
+msgid "RECENTER_SHORT"
+msgstr "Return"
 
 msgid "TIP_RECENTER"
 msgstr "Return to the current position without starting or pausing playback. Space still plays or pauses."
@@ -3381,3 +3384,18 @@ msgstr "1 line"
 
 msgid "SCORE_LINE_COUNT"
 msgstr "%d lines"
+
+msgid "BROWSE_POSITION"
+msgstr "Viewing measure %d · Playback at %d"
+
+msgid "BROWSE_POSITION_COMPACT"
+msgstr "View %d · Playback %d"
+
+msgid "REPEAT_MEASURE_NUMBER"
+msgstr "Repeat measure %d"
+
+msgid "SONG_LIBRARY_TOOLS"
+msgstr "Filters & library tools"
+
+msgid "WELCOME_TAP_PLAY"
+msgstr "Tap Play to listen."

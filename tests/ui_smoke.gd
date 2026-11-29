@@ -51,10 +51,10 @@ func run() -> void:
 	check(app.get("opened_drawer") == "" and not app.get("audio").playing_practice, "Start practicing closes help without starting audio")
 	app.call("toggle_drawer", "WELCOME")
 	var welcome: VBoxContainer = app.get("drawers")["WELCOME"]
-	var half_speed: Button = welcome.get_child(1)
-	check(half_speed.text == app.tr("WELCOME_HALF_SPEED"), "Quick start offers the suggested starting speed")
+	var half_speed: Button = app.get("welcome_half_speed")
+	check(welcome.get_child(0) == half_speed and half_speed.has_focus(), "Quick start leads with the half-speed action")
 	half_speed.pressed.emit()
-	check(app.get("speed") == 0.5 and app.get("opened_drawer") == "" and not app.get("audio").playing_practice and app.get("play_button").has_focus(), "half speed prepares the first listen and puts focus on Play")
+	check(app.get("speed") == 0.5 and app.get("opened_drawer") == "" and not app.get("audio").playing_practice and app.get("play_button").has_focus() and app.get("status").visible, "half speed prepares the first listen and puts focus on Play")
 	var starter: SongDocument = app.get("song")
 	var projection: TabProjection = app.get("projection")
 	var first_tabs: Array[Vector2i] = []
@@ -82,7 +82,7 @@ func run() -> void:
 	var source: PackedByteArray = app.get("song").source.bytes_copy()
 	var audio: PracticeAudio = app.get("audio")
 	var menu: OptionsMenu = app.get("options_menu")
-	for config: Array in [[1280, 800, 1.0], [1280, 800, 2.0], [360, 640, 1.0], [360, 740, 2.0], [480, 320, 2.0]]:
+	for config: Array in [[1280, 800, 1.0], [1280, 800, 2.0], [360, 640, 1.0], [360, 740, 2.0], [480, 320, 2.0], [320, 452, 2.0]]:
 		root.size = Vector2i(config[0], config[1])
 		app.call("apply_scale", config[2])
 		await settle(app)
@@ -108,7 +108,7 @@ func run() -> void:
 			app.call("set_speed", percent / 100.0)
 			await settle(app)
 			check(app.get("tempo_button").text == "%s%%" % str(percent), "the tempo button displays both decimal places at %s" % percent)
-			check(app.get("root_box").size.x <= viewport.size.x and viewport.encloses(app.get("speed_control").get_global_rect()), "long fractional percentage fits representative viewport %s" % [config])
+			check(app.get("root_box").size.x <= viewport.size.x and viewport.encloses(app.get("speed_control").get_global_rect()), "long fractional percentage fits %s at %s%% (root %s, speed %s)" % [config, percent, app.get("root_box").size, app.get("speed_control").get_global_rect()])
 		app.call("set_speed", 1.0)
 		app.call("toggle_drawer", "MENU")
 		await settle(app)

@@ -14,13 +14,13 @@ six lessons and musical, timing, accessibility and device checks remain open.
 
 ## Your first session
 
-1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Choose **Start at
+1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Choose **Open practice at
    half speed** in **Quick start**, then press **Play**.
 2. **Follow a few notes.** Try **0–0–1–3** on the top tab line for the thinnest
    string. **0** means pluck without pressing. **1** and **3** tell you which
    metal strip, or fret, to press just behind.
 3. **Repeat one measure.** Pause and tap the opening music. Choose **Repeat →
-   Repeat this measure**, then press **Play**. A measure is a group of beats
+   Repeat measure 1**, then press **Play**. A measure is a group of beats
    between vertical lines. The guide shows how to repeat the opening even
    after it scrolls out of view.
 

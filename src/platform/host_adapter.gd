@@ -286,6 +286,10 @@ func reset_practice_settings() -> bool:
 	settings_writable = true
 	return true
 
+func prefers_touch_controls() -> bool:
+	if web != null: return bool(web.prefersTouchControls())
+	return OS.has_feature("mobile")
+
 func load_display_choice(key: String, allowed: Array[String], fallback: String) -> String:
 	var value: String = fallback
 	if web != null: value = str(web.loadDisplayChoice(key, fallback))

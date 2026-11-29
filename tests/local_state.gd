@@ -116,6 +116,8 @@ func run() -> void:
 	app.call("toggle_drawer", "SONG_MENU")
 	app.call("refresh_song_catalog")
 	for _frame: int in range(8): await process_frame
+	app.get("catalog_filter_toggle").pressed.emit()
+	await process_frame
 	var filtered_check: CheckBox = app.get("library_learned_checks")[0]
 	check(learned_label_fits(filtered_check) and filtered_check.size.y >= 44 and filtered_check.size.y <= filtered_check.get_combined_minimum_size().y, "filtered cards fit their learned labels and touch targets without resizing the window")
 	app.get("library_learned_checks")[0].button_pressed = false

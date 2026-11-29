@@ -97,6 +97,22 @@ func run() -> void:
 	root.add_child(app)
 	for _frame: int in range(35): await process_frame
 	app.call("close_menu")
+	var practice_score: ScoreView = app.get("score")
+	var practice_song: SongDocument = app.get("song")
+	app.call("seek_measure", 1)
+	practice_score.pan_offset = practice_score.layout.offsets[1] + practice_score.layout.widths[1] / 2.0 - practice_score.size.x / 2.0
+	practice_score.manual_pan = true
+	practice_score.refresh()
+	check(practice_score.browsed_measure == 1 and app.get("source_tick") == 0, "browsing measure 2 leaves playback at measure 1")
+	var position_label: String = app.get("seek_label").text
+	check(position_label in [app.tr("BROWSE_POSITION") % [2, 1], app.tr("BROWSE_POSITION_COMPACT") % [2, 1]], "the timeline distinguishes the viewed and playback measures: %s" % position_label)
+	app.call("toggle_drawer", "LOOP_TOOL")
+	check(app.get("repeat_current_button").text == app.tr("REPEAT_MEASURE_NUMBER") % 2, "the first repeat action names the viewed measure")
+	app.get("repeat_current_button").pressed.emit()
+	check(app.get("loop_check").button_pressed and app.get("loop_from").value == 2 and app.get("loop_to").value == 2, "repeat uses the viewed measure")
+	check(app.get("source_tick") == practice_song.measures[1].start and not app.get("audio").playing_practice and not practice_score.manual_pan, "setting repeat seeks to that measure, restores the view and stays paused")
+	app.get("loop_check").button_pressed = false
+	app.call("seek_measure", 1)
 	var button: FriendlyButton = app.get("menu_button")
 	HoverHelp.reset()
 	button.text = TranslationServer.translate("MENU")

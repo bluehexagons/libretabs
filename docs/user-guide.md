@@ -13,7 +13,7 @@ review; treat them as practice suggestions.
 ## Your first five minutes
 
 1. **Listen.** On a fresh launch, **Ode to Joy** is ready. In **Quick start**,
-   choose **Start at half speed**, then press **Play**. A **count-in** is the
+   choose **Open practice at half speed**, then press **Play**. A **count-in** is the
    series of clicks before the music that gives you time to get ready, if enabled.
    Listen to the first four notes, E–E–F–G. Each takes one beat, the pulse you can
    tap along with.
@@ -24,7 +24,7 @@ review; treat them as practice suggestions.
    to right. The [tab reading guide](#read-the-guitar-tabs) shows the other strings.
 3. **Repeat one measure.** Pause and tap the opening music to move back there.
    A **measure**, or bar, is the group of beats between vertical lines. Choose
-   **Repeat → Repeat this measure**, then **Play** if paused. If the first measure
+   **Repeat → Repeat measure 1**, then **Play** if paused. If the first measure
    has scrolled out of view, choose **Repeat → Choose a range**, set **From** and
    **Through** to **1**, then choose **Play selected section**. Find **Repeat**
    under **Menu → Practice** if the shortcut is tucked away.
@@ -50,7 +50,7 @@ at the same speed.
 Find each piece by name in **Songs**. Choose **Listen** for a short preview,
 or select the title and press **Play** to practice. Set your pace again after
 switching pieces. The **About** button puts practice notes ahead of the
-history and sources. **Filters** can show pieces tagged **First steps**.
+history and sources. **Filters & library tools** can narrow the list to pieces tagged **First steps**.
 
 | Try | Practice goal |
 | --- | --- |
@@ -144,7 +144,7 @@ pauses any playing practice audio. Tap the song title to open it for practice.
 Search by title or composer, or expand the filters to browse by suggested level,
 length, starting tempo, and instrument. Open **About** for practice cues, history,
 and sources. **Practice this song** selects it and **Back** returns to browsing.
-Choose **Import MIDI** from the player or under **Songs → Import & exercises**.
+Choose **Import MIDI** from the player or under **Songs → Filters & library tools → Import & exercises**.
 Enable **Pin songs to practice** to keep a compact scrolling browser above the
 music. Tap a title to switch in one action; playback waits for Play. The browser
 keeps its scroll position and keyboard focus. The information button beside each title opens its details without switching songs. Search narrows this list, **Songs**
@@ -152,7 +152,7 @@ opens the full catalog, and **Unpin** removes the browser. Pinning is remembered
 imported songs are never added to a saved list. Both search fields have a clear
 button and Enter opens the first matching song.
 
-The built-in examples under **Songs → Import & exercises** demonstrate features such as tempo
+The built-in examples under **Songs → Filters & library tools → Import & exercises** demonstrate features such as tempo
 changes, multiple parts and held notes. For practice pieces, start with the
 [song suggestions above](#what-to-practice-next).
 
@@ -269,8 +269,10 @@ height, so choose fewer Music lines if you need taller notes.
   paused by default. Turn off **Pause after seeking** in **Playback → Clicks & transport** to resume
   automatically after a seek if already playing.
   Changing speed or other playback settings keeps its existing playback behavior.
-- **Repeat:** **Repeat this measure** returns to the beginning of the current
-  measure and sets it to repeat. If paused, press **Play**. Open **Choose a range**
+- **Repeat:** **Repeat measure N** sets the loop to the measure named on the
+  button. While browsing, this is the measure at the centre of the scrolling
+  score or the first measure on the visible page. The position label shows
+  where you are looking and where playback is. If paused, press **Play**. Open **Choose a range**
   for a longer passage.
   From and Through include the first and last measures you choose. **Start at current
   measure** and **End at current measure** set the range from the current position.
@@ -329,7 +331,7 @@ Open **Menu → Practice → Practice layouts → Electric bass**. The layout sh
 bass staff at sounding pitch and four lines of tablature, G–D–A–E from top to
 bottom. Each number is a fret and 0 means to play the open string. With two
 pitched parts, it selects the lower one. For a file with more parts, select
-your part in **Songs → Import & exercises**. **Bass focus** gives the lower
+your part in **Songs → Filters & library tools → Import & exercises**. **Bass focus** gives the lower
 staff more room and keeps a small treble staff visible. **Treble focus** puts
 the higher part first. Switching between these layouts keeps the song position.
 
@@ -377,7 +379,7 @@ Open **Menu → Score & print → Score view** for reading and layout choices:
   to resume automatic turns. Tapping a position on the music does move playback.
 - In smooth scrolling, drag sideways on the music to browse without seeking.
   Tap a note to move playback there, then press Play if paused. After browsing
-  or turning a page manually, Play/Pause becomes **Back to current note**. It
+  or turning a page manually, Play/Pause becomes **Back to playback** (**Return** in compact layouts). It
   brings the current playback position into view. Space still plays or pauses.
 - The **Music lines** dropdown beside the player also switches between
   **Smooth scrolling** and pages with one to six lines. Choosing pages enables
