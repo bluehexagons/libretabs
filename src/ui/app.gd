@@ -1898,7 +1898,9 @@ func enter_tv() -> void:
 	apply_music_layout()
 	score_frame.arrange()
 	update_tv_playback()
-	tv_button.grab_focus()
+	var focus: Control = tv_button if tv_button.is_visible_in_tree() else play_button
+	if tv_tucked: focus = tv_edge_pause
+	focus.grab_focus()
 
 func toggle_fullscreen() -> void:
 	host.set_fullscreen(not host.is_fullscreen())
@@ -2010,7 +2012,7 @@ func capture_choice(key: String) -> String:
 func enter_capture() -> void:
 	if song == null or importer != null: return
 	leave_capture()
-	close_menu()
+	if menu_overlay.visible: close_menu()
 	release_playing_inputs()
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	if focus != null: focus.release_focus()
@@ -2038,7 +2040,8 @@ func leave_capture() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	apply_capture_background()
 	responsive()
-	menu_button.grab_focus()
+	var focus: Control = tv_edge_pause if tv_tucked else menu_button
+	focus.grab_focus()
 
 func apply_capture_background() -> void:
 	var mode: String = capture_view.background if capture_active else "solid"

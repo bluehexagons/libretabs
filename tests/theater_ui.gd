@@ -116,6 +116,42 @@ func run() -> void:
 	app.call("enter_tv")
 	await settle()
 	check(app.get("songs_button").visible and header.get_parent() == app.get("root_box") and app.get("song_title").get_parent() == app.get("panel"), "leaving Theater restores regular controls and title layout")
+	# On compact layouts the regular header can hide the Theater toggle.
+	root.size = Vector2i(390, 844)
+	app.call("change_interface", "touch")
+	await settle()
+	var theater_shortcut: InputEventKey = InputEventKey.new()
+	theater_shortcut.keycode = KEY_F9
+	theater_shortcut.pressed = true
+	app.call("_input", theater_shortcut)
+	await settle()
+	check(app.get("tv_active") and app.get("tv_button").has_focus(), "entering paused Theater focuses its visible toggle")
+	app.call("_input", theater_shortcut)
+	await settle()
+	check(not app.get("tv_active") and play.has_focus(), "leaving compact Theater focuses Play when its toggle is hidden")
+
+	app.call("start", true)
+	app.call("_input", theater_shortcut)
+	await settle()
+	check(app.get("tv_tucked") and edge_pause.has_focus(), "entering Theater during playback focuses edge Pause")
+	var capture_shortcut: InputEventKey = InputEventKey.new()
+	capture_shortcut.keycode = KEY_F8
+	capture_shortcut.pressed = true
+	app.call("_input", capture_shortcut)
+	root.size = Vector2i(844, 360)
+	await settle()
+	check(app.get("capture_active") and app.get("capture_play").has_focus() and not edge.visible, "Capture retains its own focus and toolbar during rotation")
+	app.call("_input", reveal)
+	await settle()
+	check(not app.get("capture_toolbar").visible and not edge.visible, "clean Capture hides both toolbars")
+	var escape: InputEventKey = InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	app.call("_input", escape)
+	await settle()
+	check(not app.get("capture_active") and app.get("tv_active") and player.playing_practice and edge_pause.has_focus(), "returning from Capture keeps playing Theater and focuses edge Pause")
+	app.call("pause")
+
 	app.queue_free()
 	await process_frame
 	TranslationServer.pseudolocalization_enabled = true
