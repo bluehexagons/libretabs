@@ -433,7 +433,9 @@ static func fit_score(app: Control) -> void:
 	var oversized_cue: bool = cue_row.visible and cue_row.get_combined_minimum_size().y > app.content_height_budget() * 0.25
 	var extras: Array[Control] = [cue_row, app.reading_tools, app.song_title]
 	if app.tv_active or app.tight_controls: extras.append(app.seek_navigation)
-	extras.append(app.song_shelf)
+	# Live input already gives the content its own scroll area. Keep pinned
+	# songs available there when the on-screen keyboard fills the view.
+	if not app.live.visible: extras.append(app.song_shelf)
 	for extra: Control in extras:
 		var music_space: float = app.content_height_budget() - (app.content_margin.get_combined_minimum_size().y - app.score_frame.get_combined_minimum_size().y)
 		if music_space >= 95 and not (extra == cue_row and oversized_cue): break
