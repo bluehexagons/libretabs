@@ -195,7 +195,7 @@ static func build(app: Control) -> void:
 	app.score.set_notation_rows(app.notation_rows)
 	app.score.seek_requested.connect(app.seek_tick)
 	app.score.page_turn_requested.connect(app.turn_page)
-	app.score.follow_changed.connect(app.update_play_control)
+	app.score.follow_changed.connect(app.on_score_follow_changed)
 	app.score.browsed_measure_changed.connect(app.fit_position_label)
 	app.score_frame.add_child(app.score)
 	app.score_frame.score = app.score

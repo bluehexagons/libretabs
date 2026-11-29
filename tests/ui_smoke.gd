@@ -140,6 +140,21 @@ func run() -> void:
 	await settle(app)
 	var short_viewport: Rect2 = Rect2(Vector2.ZERO, root.size)
 	check(app.get("status").visible and short_viewport.encloses(app.get("status").get_global_rect()) and short_viewport.encloses(app.get("play_button").get_global_rect()), "large-text first practice shows the Play hint and action together")
+	var short_score: ScoreView = app.get("score")
+	short_score.pan_offset = short_score.layout.offsets[1] + short_score.layout.widths[1] / 2.0 - short_score.size.x / 2.0
+	short_score.manual_pan = true
+	short_score.refresh()
+	await settle(app)
+	var browse_label: Label = app.get("seek_label")
+	check(browse_label.text == app.tr("BROWSE_POSITION_STACKED") % [2, 1] and browse_label.get_line_count() == 2, "large-text browsing keeps both labels with their measure numbers")
+	check(not app.get("status").visible and app.get("play_control_key") == "RECENTER", "browsing removes the Play prompt when the action becomes Return")
+	for name: String in ["seek_label", "seek", "play_button"]:
+		var control: Control = app.get(name)
+		check(control.is_visible_in_tree() and short_viewport.encloses(control.get_global_rect()), name + " stays in view while browsing")
+	check(absf(app.get("seek").get_global_rect().end.y - browse_label.get_global_rect().end.y) <= 1, "the timeline slider aligns with the playback line")
+	app.get("play_button").pressed.emit()
+	await settle(app)
+	check(not short_score.manual_pan and not audio.playing_practice and app.get("source_tick") == 0, "Return from the compact view restores the original playback position")
 	app.call("change_interface", "classic")
 	app.call("set_speed", 1.0)
 	# Exercise the quick Repeat route using its actual buttons, then rotate.

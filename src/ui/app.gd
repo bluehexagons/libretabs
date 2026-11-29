@@ -1100,7 +1100,7 @@ func build_welcome_menu() -> void:
 	welcome_half_speed = button("WELCOME_HALF_SPEED", func() -> void:
 		set_speed(0.5)
 		begin_practice.call()
-		if not audio.playing_practice: set_status("WELCOME_TAP_PLAY"))
+		if not audio.playing_practice and not score.manual_pan: set_status("WELCOME_TAP_PLAY"))
 	welcome.add_child(welcome_half_speed)
 	welcome_practice.custom_minimum_size.y = 48
 	welcome.add_child(welcome_practice)
@@ -3301,6 +3301,10 @@ func loop_changed(end_edited: bool = false) -> void:
 func play_uses_caption() -> bool:
 	return not tv_active and not controls_on_side and not tight_controls and not compact_listening_transport() and (theme.default_font_size < 30 or size.x >= 760)
 
+func on_score_follow_changed() -> void:
+	if score.manual_pan and status.visible: set_status("START_HINT")
+	update_play_control()
+
 func recenter_caption_key() -> String:
 	return "RECENTER_SHORT" if size.x < 760 or theme.default_font_size >= 30 else "RECENTER"
 
@@ -3495,9 +3499,27 @@ func report_state() -> void:
 func position_text(compact_position: bool) -> String:
 	var measure: int = song.measure_at(source_tick) + 1
 	if score.browsed_measure >= 0:
-		return tr("BROWSE_POSITION_COMPACT" if compact_position else "BROWSE_POSITION") % [score.browsed_measure + 1, measure]
+		var positions: Array[int] = [score.browsed_measure + 1, measure]
+		var key: String = "BROWSE_POSITION_COMPACT" if compact_position else "BROWSE_POSITION"
+		if compact_position and size.x < 480:
+			var last_measure: int = song.measures.size()
+			var longest: String = tr(key) % [last_measure, last_measure]
+			if position_label_width(longest) > browse_label_limit(): key = "BROWSE_POSITION_STACKED"
+		return tr(key) % positions
 	var elapsed: int = floori(song.seconds_at(source_tick))
 	return tr("SEEK_POSITION_COMPACT" if compact_position else "SEEK_POSITION") % [measure, elapsed / 60, posmod(elapsed, 60)]
+
+func position_label_width(caption: String) -> float:
+	var font: Font = seek_label.get_theme_font("font")
+	var font_size: int = seek_label.get_theme_font_size("font_size")
+	var width: float = 0.0
+	for line: String in caption.split("\n"):
+		width = maxf(width, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	return width
+
+func browse_label_limit() -> float:
+	# Keep space beside the caption for the timeline and the content margins.
+	return maxf(96, size.x - (120 if size.x < 480 else 170))
 
 func fit_position_label() -> void:
 	var compact_position: bool = size.x < 760 or landscape or presentation.mobile_rail
@@ -3510,13 +3532,13 @@ func fit_position_label() -> void:
 		if not compact_position and not browsing:
 			var end_seconds: int = floori(song.seconds_at(song.end_tick))
 			widest_caption = tr("SEEK_POSITION") % [song.measures.size(), end_seconds / 60, 59]
-	var font: Font = seek_label.get_theme_font("font")
-	var font_size: int = seek_label.get_theme_font_size("font_size")
-	var width: float = maxf(56 if compact_position else 112, font.get_string_size(widest_caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	width = maxf(width, font.get_string_size(seek_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	if browsing: width = minf(width, maxf(96, size.x - 170))
+	var width: float = maxf(56 if compact_position else 112, position_label_width(widest_caption))
+	width = maxf(width, position_label_width(seek_label.text))
+	if browsing: width = minf(width, browse_label_limit())
 	seek_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if browsing else (TextServer.AUTOWRAP_OFF if compact_position else TextServer.AUTOWRAP_WORD)
 	seek_label.custom_minimum_size.x = ceilf(width)
+	# On two lines, the slider belongs alongside the playback position.
+	seek.size_flags_vertical = Control.SIZE_SHRINK_END if seek_label.text.contains("\n") else Control.SIZE_FILL
 
 func update_position(animate_follow: bool = false) -> void:
 	position_updates += 1

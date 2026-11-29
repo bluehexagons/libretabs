@@ -3391,6 +3391,9 @@ msgstr "Viewing measure %d · Playback at %d"
 msgid "BROWSE_POSITION_COMPACT"
 msgstr "View %d · Playback %d"
 
+msgid "BROWSE_POSITION_STACKED"
+msgstr "View %d\nPlayback %d"
+
 msgid "REPEAT_MEASURE_NUMBER"
 msgstr "Repeat measure %d"
 

@@ -105,7 +105,10 @@ func run() -> void:
 	practice_score.refresh()
 	check(practice_score.browsed_measure == 1 and app.get("source_tick") == 0, "browsing measure 2 leaves playback at measure 1")
 	var position_label: String = app.get("seek_label").text
-	check(position_label in [app.tr("BROWSE_POSITION") % [2, 1], app.tr("BROWSE_POSITION_COMPACT") % [2, 1]], "the timeline distinguishes the viewed and playback measures: %s" % position_label)
+	var browse_captions: Array[String] = []
+	for key: String in ["BROWSE_POSITION", "BROWSE_POSITION_COMPACT", "BROWSE_POSITION_STACKED"]:
+		browse_captions.append(app.tr(key) % [2, 1])
+	check(position_label in browse_captions, "the timeline distinguishes the viewed and playback measures: %s" % position_label)
 	app.call("toggle_drawer", "LOOP_TOOL")
 	check(app.get("repeat_current_button").text == app.tr("REPEAT_MEASURE_NUMBER") % 2, "the first repeat action names the viewed measure")
 	app.get("repeat_current_button").pressed.emit()
