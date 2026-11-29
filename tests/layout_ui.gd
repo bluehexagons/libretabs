@@ -75,7 +75,7 @@ func run() -> void:
 				check(app.get("source_tick") == tick, "page navigation never seeks playback " + context)
 	# Short horizontal docks must accommodate page arrows, Play, and tempo.
 	app.call("change_interface", "touch")
-	for case: Array in [[Vector2i(360, 360), 1.0], [Vector2i(320, 280), 2.0]]:
+	for case: Array in [[Vector2i(360, 360), 1.0], [Vector2i(360, 440), 1.0], [Vector2i(320, 280), 2.0]]:
 		root.size = case[0]
 		app.call("apply_scale", case[1])
 		score.set_view("pages", "both")
@@ -101,12 +101,52 @@ func run() -> void:
 	compact_listener.listener.capture.status = "INPUT_MIC_READY"
 	compact_listener.listener.capture.changed.emit()
 	await settle_layout(app, score)
-	for key: String in ["quick_tuner", "quick_mute", "play_button", "main_speed"]:
-		var control: Control = app.get(key)
-		check(control.is_visible_in_tree() and Rect2(Vector2.ZERO, Vector2(root.size)).encloses(control.get_global_rect()), key + " fits after listening starts at 200%")
+	for viewport: Vector2i in [Vector2i(320, 280), Vector2i(360, 440)]:
+		root.size = viewport
+		await settle_layout(app, score)
+		for key: String in ["quick_tuner", "quick_mute", "play_button", "main_speed"]:
+			var control: Control = app.get(key)
+			check(control.is_visible_in_tree() and Rect2(Vector2.ZERO, Vector2(root.size)).encloses(control.get_global_rect()), "%s fits while listening at %s / 200%%" % [key, viewport])
 	compact_listener.listener.capture.stop()
 	await settle_layout(app, score)
 	check(not app.get("quick_tuner").visible and not app.get("quick_mute").visible, "listening shortcuts leave the compact header when capture stops")
+	# Crossing the side dock threshold reparents the transport.
+	root.size = Vector2i(479, 360)
+	await settle_layout(app, score)
+	var resize_play: Button = app.get("play_button")
+	resize_play.grab_focus()
+	root.size = Vector2i(480, 360)
+	await settle_layout(app, score)
+	check(app.get("controls_on_side") and resize_play.has_focus(), "Play keeps keyboard focus when the dock moves to the side")
+	root.size = Vector2i(479, 360)
+	await settle_layout(app, score)
+	check(not app.get("controls_on_side") and resize_play.has_focus(), "Play keeps keyboard focus when the dock returns to the bottom")
+	app.call("change_interface", "touch")
+	root.size = Vector2i(500, 386)
+	var input_toggle: CheckButton = app.get("input_show")
+	input_toggle.button_pressed = true
+	await settle_layout(app, score)
+	var practice_scroll: ScrollContainer = app.get("scroll")
+	practice_scroll.scroll_vertical = 80
+	check(practice_scroll.scroll_vertical == 80, "practice scrolls to the keyboard on a short screen")
+	root.size = Vector2i(510, 386)
+	await settle_layout(app, score)
+	check(practice_scroll.scroll_vertical == 80, "resizing preserves the practice scroll position")
+	input_toggle.button_pressed = false
+	await settle_layout(app, score)
+	check(practice_scroll.scroll_vertical == 0, "closing the keyboard returns the score to its fixed layout")
+	app.call("change_interface", "workspace")
+	app.call("apply_scale", 1.0)
+	root.size = Vector2i(380, 650)
+	await settle_layout(app, score)
+	var sidebar_scroll: ScrollContainer = app.get("header_scroll")
+	sidebar_scroll.scroll_vertical = 45
+	check(sidebar_scroll.scroll_vertical == 45, "short Workspace sidebar scrolls to additional controls")
+	root.size = Vector2i(389, 650)
+	await settle_layout(app, score)
+	check(sidebar_scroll.scroll_vertical == 45, "resizing preserves the Workspace sidebar position")
+	app.call("apply_scale", 2.0)
+	app.call("change_interface", "classic")
 	# Capture adds controls while the app is already laid out. Every action must
 	# remain reachable at phone landscape heights, including enlarged text.
 	var listening: ListeningControls = app.get("listening")

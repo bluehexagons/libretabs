@@ -17,12 +17,12 @@ static func fit(app: Control) -> void:
 	app.controls_on_side = side_dock
 	app.set_theater_context_layout(app.tv_active and not side_dock and app.size.x >= 1200 and app.theme.default_font_size < 30)
 	arrange_surface(app)
-	app.tight_controls = not side_dock and app.size.y < 440
+	app.tight_controls = not side_dock and app.size.y < (500 if app.size.x < 480 else 440)
 	app.root_box.vertical = not side_dock
 	app.header.vertical = side_dock or app.presentation.stacked_toolbar
 	app.header_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if side_dock else ScrollContainer.SCROLL_MODE_DISABLED
 	app.header_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL if side_dock else Control.SIZE_FILL
-	app.header_scroll.scroll_vertical = 0
+	if not side_dock: app.header_scroll.scroll_vertical = 0
 	app.apply_control_layout(effective_position)
 	app.header_margin.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if side_dock or (app.tv_active and app.handedness == "left") else (Control.SIZE_SHRINK_END if app.tv_active else Control.SIZE_FILL)
 	app.header_actions.custom_minimum_size.x = 0
@@ -313,10 +313,7 @@ static func place_quick_listening(app: Control) -> void:
 	var use_header: bool = app.tight_controls and app.size.x < 480 and not app.tv_active
 	var parent: Control = app.header_actions if use_header else app.quick_row
 	for action: Button in [app.quick_tuner, app.quick_mute]:
-		if action.get_parent() != parent:
-			var focused: bool = action.has_focus()
-			action.reparent(parent)
-			if focused: action.grab_focus()
+		if action.get_parent() != parent: action.reparent(parent)
 	if use_header and (app.quick_tuner.visible or app.quick_mute.visible):
 		app.import_button.hide()
 		app.reading_help_button.hide()
@@ -358,7 +355,6 @@ static func arrange_controls(app: Control, position: String) -> void:
 	if app.presentation.rail:
 		app.set_child_order(app.header, [app.brand_label, app.header_actions, app.dock_margin, app.interface_navigation])
 	app.drawer.position = Vector2(0 if app.handedness == "left" else maxf(0, app.size.x - app.drawer.size.x), 0)
-	app.scroll.scroll_vertical = 0
 
 static func arrange_surface(app: Control) -> void:
 	var timeline_parent: Node = app.dock_shell if app.presentation.console else app.panel
@@ -454,7 +450,7 @@ static func fit_score(app: Control) -> void:
 	# Optional input controls can scroll on short or enlarged layouts while the
 	# transport stays reachable. Preserve the ordinary score-only fit policy.
 	app.scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if app.live.visible else ScrollContainer.SCROLL_MODE_DISABLED
-	app.scroll.scroll_vertical = 0
+	if not app.live.visible: app.scroll.scroll_vertical = 0
 	app.root_box.queue_sort()
 	await app.wait_for_layout_stability()
 	if not is_instance_valid(app) or not app.is_inside_tree() or app.is_queued_for_deletion(): return

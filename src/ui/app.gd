@@ -2615,9 +2615,13 @@ func responsive() -> void:
 	if speed_dragging:
 		main_speed.cancel_pointer()
 		panel_speed.cancel_pointer()
+	# Reparenting the transport or shortcuts can clear their keyboard focus.
+	var focused: Control = get_viewport().gui_get_focus_owner()
 	presentation = interface_provider.describe(size, theme.default_font_size, control_position, handedness, tv_active)
 	PracticeLayout.fit(self)
 	if capture_active: fit_capture_toolbar()
+	if is_instance_valid(focused) and focused.is_visible_in_tree() and get_viewport().gui_get_focus_owner() == null:
+		focused.grab_focus()
 
 func apply_control_layout(position: String) -> void:
 	PracticeLayout.arrange_controls(self, position)
