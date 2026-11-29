@@ -73,6 +73,40 @@ func run() -> void:
 				var tick: float = app.get("source_tick")
 				app.get("page_next").pressed.emit()
 				check(app.get("source_tick") == tick, "page navigation never seeks playback " + context)
+	# Short horizontal docks must accommodate page arrows, Play, and tempo.
+	app.call("change_interface", "touch")
+	for case: Array in [[Vector2i(360, 360), 1.0], [Vector2i(320, 280), 2.0]]:
+		root.size = case[0]
+		app.call("apply_scale", case[1])
+		score.set_view("pages", "both")
+		app.call("responsive")
+		await settle_layout(app, score)
+		var bounds: Rect2 = Rect2(Vector2.ZERO, Vector2(root.size))
+		for key: String in ["score_frame", "page_navigation", "play_button", "main_speed", "menu_button"]:
+			var control: Control = app.get(key)
+			check(control.is_visible_in_tree() and bounds.encloses(control.get_global_rect()), "%s fits the short Touch layout at %s" % [key, case[0]])
+	app.call("set_songs_pinned", true)
+	await settle_layout(app, score)
+	check(not app.get("song_shelf").visible and app.get("songs_pin_check").button_pressed, "short paged practice preserves the song pin while yielding room for music")
+	root.size = Vector2i(390, 844)
+	await settle_layout(app, score)
+	check(app.get("song_shelf").visible, "pinned songs return when the window grows")
+	app.call("set_songs_pinned", false)
+	app.call("change_interface", "classic")
+	# Starting and stopping listening reflows the current window even without a resize.
+	root.size = Vector2i(320, 280)
+	await settle_layout(app, score)
+	var compact_listener: ListeningControls = app.get("listening")
+	compact_listener.listener.capture.enabled = true
+	compact_listener.listener.capture.status = "INPUT_MIC_READY"
+	compact_listener.listener.capture.changed.emit()
+	await settle_layout(app, score)
+	for key: String in ["quick_tuner", "quick_mute", "play_button", "main_speed"]:
+		var control: Control = app.get(key)
+		check(control.is_visible_in_tree() and Rect2(Vector2.ZERO, Vector2(root.size)).encloses(control.get_global_rect()), key + " fits after listening starts at 200%")
+	compact_listener.listener.capture.stop()
+	await settle_layout(app, score)
+	check(not app.get("quick_tuner").visible and not app.get("quick_mute").visible, "listening shortcuts leave the compact header when capture stops")
 	# Capture adds controls while the app is already laid out. Every action must
 	# remain reachable at phone landscape heights, including enlarged text.
 	var listening: ListeningControls = app.get("listening")
@@ -183,6 +217,16 @@ func run() -> void:
 			check(app.get("drawer_body").size.x <= scroller.size.x + 1 and scroller.size.y >= 56, "menu content remains usable %s %s" % [key, viewport])
 			var close: Control = app.get("menu_close")
 			check(close.get_global_rect().end.y <= viewport.y and close.size.y >= 56, "menu close stays reachable %s %s" % [key, viewport])
+	TranslationServer.pseudolocalization_enabled = true
+	root.size = Vector2i(1280, 800)
+	app.call("apply_scale", 1.0)
+	app.call("toggle_drawer", "DISPLAY")
+	await settle_layout(app, score)
+	for key: String in ["menu_back", "menu_close"]:
+		var action: Button = app.get(key)
+		check(action.size.y >= 56 and action.size.y <= 64, key + " stays on one row under pseudolocalization")
+	TranslationServer.pseudolocalization_enabled = false
+	app.call("apply_scale", 2.0)
 	app.call("toggle_drawer", "SONG_MENU")
 	root.size = Vector2i(320,568)
 	await settle()

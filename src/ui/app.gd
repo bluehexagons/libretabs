@@ -2477,7 +2477,7 @@ func update_page_controls() -> void:
 	# current-note information; dropping this duplicate row keeps practice fixed.
 	var cue_min_height: float = 700 if size.x < 600 else 620
 	cue.get_parent().visible = (presentation.show_cue or tv_active) and (score.mode == "scroll" or tv_active) and not landscape and size.y >= cue_min_height and not fit_hide_cue
-	seek_navigation.visible = not tv_active or (not landscape and not fit_hide_seek)
+	seek_navigation.visible = not fit_hide_seek and (not tv_active or not landscape)
 	var small_navigation: bool = compact or controls_on_side or size.x < 900
 	page_label.text = tr("PAGE_NUMBER_COMPACT" if small_navigation else "PAGE_NUMBER") % [score.page_index + 1, score.pages()]
 	for item: Button in [page_previous, page_next]:
@@ -2628,10 +2628,15 @@ func set_child_order(parent: Node, ordered: Array) -> void:
 func update_quick_listening() -> void:
 	quick_tuner.set_pressed_no_signal(listening.listener.capture.enabled and not listening.listener.paused)
 	quick_mute.set_pressed_no_signal(listening.playback_mute.button_pressed)
-	quick_tuner.visible = listening.listener.capture.enabled
-	quick_mute.visible = listening.listener.capture.enabled or listening.playback_mute.button_pressed
+	var show_tuner: bool = listening.listener.capture.enabled
+	var show_mute: bool = show_tuner or listening.playback_mute.button_pressed
+	var visibility_changed: bool = quick_tuner.visible != show_tuner or quick_mute.visible != show_mute
+	quick_tuner.visible = show_tuner
+	quick_mute.visible = show_mute
 	style_quick_listening()
-	if dock != null:
+	if visibility_changed and quick_tuner.get_parent() != null and is_node_ready():
+		responsive()
+	elif dock != null:
 		PracticeLayout.fit_part_audio_shortcut(self)
 		update_play_control()
 		update_loop_controls()

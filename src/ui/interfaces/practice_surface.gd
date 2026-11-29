@@ -143,7 +143,7 @@ static func build(app: Control) -> void:
 	app.menu_close = app.button("CLOSE", app.close_menu)
 	drawer_header.add_child(app.menu_close)
 	for action: Button in [app.menu_back, app.menu_close]:
-		action.custom_minimum_size = Vector2(48, 48)
+		action.custom_minimum_size = Vector2(48, 56)
 		action.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		action.accessibility_name = action.text
 	app.menu_scroll = TouchScrollContainer.new()

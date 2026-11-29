@@ -27,7 +27,7 @@ static func fit(app: Control) -> void:
 	app.header_margin.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if side_dock or (app.tv_active and app.handedness == "left") else (Control.SIZE_SHRINK_END if app.tv_active else Control.SIZE_FILL)
 	app.header_actions.custom_minimum_size.x = 0
 	for side: String in ["left", "right", "top", "bottom"]:
-		app.header_margin.add_theme_constant_override("margin_" + side, (4 if side in ["left", "right"] else (8 if side == "top" else 0)) if side_dock else ((16 if app.tv_active else maxi(16, int((app.size.x - 1280) / 2))) if side in ["left", "right"] else 8))
+		app.header_margin.add_theme_constant_override("margin_" + side, (4 if side in ["left", "right"] else (8 if side == "top" else 0)) if side_dock else ((16 if app.tv_active else maxi(16, int((app.size.x - 1280) / 2))) if side in ["left", "right"] else (4 if app.tight_controls else 8)))
 	# Keep direct speed adjustment at every scale. Reduce auxiliary actions
 	# before taking space away from the score.
 	if app.menu_tween != null: app.menu_tween.kill()
@@ -82,9 +82,9 @@ static func fit(app: Control) -> void:
 	app.metro_button.custom_minimum_size.x = 56
 	app.update_loop_controls()
 	app.dock_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 4 if side_dock or app.tight_controls or (not expanded_controls and app.size.y < 620) else (18 if app.presentation.console else 10), app.appearance_mode == "midnight"))
-	app.speed_control.add_theme_stylebox_override("panel", UIAppearance.tempo_unit_style(app.dark_mode, 2 if side_dock else 7, app.appearance_mode == "midnight"))
+	app.speed_control.add_theme_stylebox_override("panel", UIAppearance.tempo_unit_style(app.dark_mode, 2 if side_dock or app.tight_controls else 7, app.appearance_mode == "midnight"))
 	# Keep score drawing (including the opaque clef gutter) inside the rounded border.
-	app.paper.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 10, app.appearance_mode == "midnight"))
+	app.paper.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 6 if app.tight_controls else 10, app.appearance_mode == "midnight"))
 	if app.presentation.plain_score:
 		var sheet: StyleBoxFlat = UIAppearance.box(UIAppearance.color("paper", app.dark_mode, app.appearance_mode == "midnight"), 4)
 		sheet.set_corner_radius_all(0)
@@ -94,6 +94,7 @@ static func fit(app: Control) -> void:
 		var inset: int = 8 if side_dock else (12 if side in ["left", "right", "bottom"] else 4)
 		if not side_dock and side in ["left", "right"]: inset = (inset if app.tv_active else maxi(inset, int((app.size.x - 1320) / 2)))
 		if app.presentation.inline_transport: inset = 4
+		if app.tight_controls and side in ["top", "bottom"]: inset = 2
 		app.dock_margin.add_theme_constant_override("margin_" + side, inset)
 	app.dock.custom_minimum_size.x = 0
 	app.dock.add_theme_constant_override("separation", 4 if side_dock else 8)
@@ -145,9 +146,6 @@ static func fit(app: Control) -> void:
 	app.status.custom_minimum_size.y = 0
 	app.dock.vertical = side_dock or (app.size.x < 900 and not app.tight_controls)
 	var menu_width: float = 800 if app.opened_drawer in ["MENU", "SETTINGS"] and app.size.x >= 1000 else 560
-	var compact_menu_header: bool = minf(app.size.x, menu_width) < 480 or not expanded_controls
-	app.menu_back.text = "" if compact_menu_header else app.tr("MENU_BACK")
-	app.menu_close.text = "" if compact_menu_header else app.tr("CLOSE")
 	var menu_height: float = app.size.y
 	if app.opened_drawer == "LOOP_TOOL" and expanded_controls:
 		menu_width = 416
@@ -181,10 +179,12 @@ static func fit(app: Control) -> void:
 		quiet_dock.set_corner_radius_all(6)
 		app.dock_panel.add_theme_stylebox_override("panel", quiet_dock)
 	if app.presentation.touch and not side_dock:
-		app.dock.vertical = true
+		app.dock.vertical = not app.tight_controls
 		for item: Button in [app.songs_button, app.tuner_button, app.menu_button]:
-			item.text = app.tr("SONG_MENU" if item == app.songs_button else ("TUNER_SHORT" if item == app.tuner_button else "MENU")) if expanded_controls else ""
-			if app.size.x < 600 and expanded_controls: item.icon = null
+			var key: String = "SONG_MENU" if item == app.songs_button else ("TUNER_SHORT" if item == app.tuner_button else "MENU")
+			var show_caption: bool = expanded_controls and not app.tight_controls and app.size.x >= 360
+			item.text = app.tr(key) if show_caption else ""
+			item.icon = null if app.size.x < 600 and show_caption else UIIcons.get_icon("TUNER" if item == app.tuner_button else key)
 			item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if app.presentation.single_row and not side_dock:
 		app.dock.vertical = false
@@ -260,6 +260,7 @@ static func fit(app: Control) -> void:
 		app.metro_button.visible = expanded_controls
 		app.metro_button.text = ""
 	app.style_quick_listening()
+	place_quick_listening(app)
 	fit_part_audio_shortcut(app)
 	app.adapt_flow(app.menu_overlay)
 	app.adapt_flow(app.root_box)
@@ -280,9 +281,51 @@ static func fit(app: Control) -> void:
 			for action: Button in [app.songs_button, app.tv_button, app.fullscreen_button, app.menu_button]:
 				action_width += action.get_combined_minimum_size().x
 			app.header_actions.custom_minimum_size.x = action_width + 3 * app.header_actions.get_theme_constant("h_separation")
+	fit_drawer_header(app)
 	if app.score != null: app.update_page_controls()
 	if app.fitting_layout: app.fit_pending = true
 	else: app.update_main_scroll.call_deferred()
+
+static func fit_drawer_header(app: Control) -> void:
+	var widths: Array[float] = []
+	var actions: Array[Button] = [app.menu_back, app.menu_close]
+	var keys: Array[String] = ["MENU_BACK", "CLOSE"]
+	var occupied: float = 0
+	for index: int in range(actions.size()):
+		var action: Button = actions[index]
+		var font: Font = action.get_theme_font("font")
+		var caption_width: float = font.get_string_size(app.tr(keys[index]), HORIZONTAL_ALIGNMENT_LEFT, -1, action.get_theme_font_size("font_size")).x
+		var width: float = ceilf(caption_width + action.get_theme_stylebox("normal").get_minimum_size().x + action.icon.get_width() + action.get_theme_constant("h_separation"))
+		widths.append(width)
+		if action.visible: occupied += width
+	var width: float = minf(app.drawer.size.x, app.size.x)
+	var keep_captions: bool = width >= 480 and app.theme.default_font_size < 30 and occupied + 180 <= width
+	for index: int in range(actions.size()):
+		actions[index].text = app.tr(keys[index]) if keep_captions else ""
+		actions[index].custom_minimum_size.x = maxf(48, widths[index]) if keep_captions else 48
+	var short_drawer: bool = app.drawer.size.y < 440
+	app.drawer_title.autowrap_mode = TextServer.AUTOWRAP_OFF if short_drawer else TextServer.AUTOWRAP_WORD_SMART
+	app.drawer_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if short_drawer else TextServer.OVERRUN_NO_TRIMMING
+
+static func place_quick_listening(app: Control) -> void:
+	# The narrow transport has room for Play and tempo. Fit active listening
+	# actions on the header row alongside Songs and Menu.
+	var use_header: bool = app.tight_controls and app.size.x < 480 and not app.tv_active
+	var parent: Control = app.header_actions if use_header else app.quick_row
+	for action: Button in [app.quick_tuner, app.quick_mute]:
+		if action.get_parent() != parent:
+			var focused: bool = action.has_focus()
+			action.reparent(parent)
+			if focused: action.grab_focus()
+	if use_header and (app.quick_tuner.visible or app.quick_mute.visible):
+		app.import_button.hide()
+		app.reading_help_button.hide()
+		app.tuner_button.hide()
+		var first: int = mini(app.songs_button.get_index(), app.menu_button.get_index())
+		app.header_actions.move_child(app.quick_tuner, first + (2 if app.handedness == "left" else 1))
+		app.header_actions.move_child(app.quick_mute, first + (1 if app.handedness == "left" else 2))
+	elif not use_header:
+		order_children(app.quick_row, [app.part_audio_button, app.speed_control, app.quick_tuner, app.quick_mute] if app.handedness == "left" else [app.speed_control, app.part_audio_button, app.quick_tuner, app.quick_mute])
 
 static func fit_part_audio_shortcut(app: Control) -> void:
 	var plain_dock: bool = not app.controls_on_side and not app.tv_active and not app.tight_controls and not app.presentation.inline_transport
@@ -352,6 +395,7 @@ static func fit_title(app: Control) -> void:
 	var short_title: bool = not app.tv_active and (app.size.x < 600 or app.compact)
 	var show_title: bool = app.tv_active or app.size.y >= (700 if app.presentation.console else 500)
 	if app.presentation.plain_score: show_title = app.size.y >= 620
+	if not app.tv_active and app.size.x < 600 and app.theme.default_font_size >= 30 and app.size.y < 780: show_title = false
 	app.song_title.visible = show_title and not app.presentation.mobile_rail and not app.presentation.stacked_toolbar and not app.landscape
 	var base_size: int = 22 if short_title else (24 if app.presentation.plain_score else 32)
 	app.song_title.add_theme_font_size_override("font_size", roundi(base_size * app.theme.default_font_size / 20.0))
@@ -377,6 +421,7 @@ static func fit_score(app: Control) -> void:
 	app.reading_tools.visible = app.presentation.inspector or ((not app.presentation.mobile_rail and app.presentation.context_tools or app.tv_active) and not app.landscape and (app.tv_active or not app.compact))
 	for picker: OptionButton in app.quick_music_layout: picker.visible = app.presentation.inspector or (app.size.x >= (600 if picker == app.quick_music_layout[0] else (1700 if app.theater_context.visible else 1200)) and app.theme.default_font_size < 30)
 	app.update_page_controls()
+	app.song_shelf.visible = app.songs_pin_check.button_pressed
 	# Measure the surrounding controls without exposing a temporary tiny score.
 	await app.wait_for_layout_stability()
 	if not is_instance_valid(app) or not app.is_inside_tree() or app.is_queued_for_deletion(): return
@@ -384,13 +429,20 @@ static func fit_score(app: Control) -> void:
 		app.fit_theater_margins()
 		await app.wait_for_layout_stability()
 		if not is_instance_valid(app) or not app.is_inside_tree() or app.is_queued_for_deletion(): return
-	var extras: Array[Control] = [app.cue.get_parent(), app.reading_tools, app.song_title]
-	if app.tv_active: extras.append(app.seek_navigation)
+	var cue_row: Control = app.cue.get_parent()
+	var oversized_cue: bool = cue_row.visible and cue_row.get_combined_minimum_size().y > app.content_height_budget() * 0.25
+	var extras: Array[Control] = [cue_row, app.reading_tools, app.song_title]
+	if app.tv_active or app.tight_controls: extras.append(app.seek_navigation)
+	extras.append(app.song_shelf)
 	for extra: Control in extras:
-		if app.content_margin.get_combined_minimum_size().y - app.score_frame.get_combined_minimum_size().y + 96 <= app.content_height_budget() + 1: break
+		var music_space: float = app.content_height_budget() - (app.content_margin.get_combined_minimum_size().y - app.score_frame.get_combined_minimum_size().y)
+		if music_space >= 95 and not (extra == cue_row and oversized_cue): break
 		if not extra.visible: continue
+		var focus: Control = app.get_viewport().gui_get_focus_owner()
+		var restore_songs_focus: bool = extra == app.song_shelf and focus != null and extra.is_ancestor_of(focus)
 		extra.hide()
-		if extra == app.cue.get_parent(): app.fit_hide_cue = true
+		if restore_songs_focus: app.songs_button.grab_focus()
+		if extra == cue_row: app.fit_hide_cue = true
 		if extra == app.seek_navigation: app.fit_hide_seek = true
 		await app.wait_for_layout_stability()
 		if not is_instance_valid(app) or not app.is_inside_tree() or app.is_queued_for_deletion(): return
