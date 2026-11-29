@@ -130,6 +130,18 @@ func run() -> void:
 		check(app.get("opened_drawer") == "MENU_PRACTICE", "Back restores the menu category")
 		app.call("close_menu")
 		check(not app.get("menu_overlay").visible, "Close returns to practice")
+	# The large-text first-run prompt must leave the primary action within reach.
+	app.call("change_interface", "touch")
+	app.call("toggle_drawer", "WELCOME")
+	await settle(app)
+	var quick_start: Label = app.get("drawer_title")
+	check(quick_start.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING, "short phone Quick start keeps its full title")
+	app.get("welcome_half_speed").pressed.emit()
+	await settle(app)
+	var short_viewport: Rect2 = Rect2(Vector2.ZERO, root.size)
+	check(app.get("status").visible and short_viewport.encloses(app.get("status").get_global_rect()) and short_viewport.encloses(app.get("play_button").get_global_rect()), "large-text first practice shows the Play hint and action together")
+	app.call("change_interface", "classic")
+	app.call("set_speed", 1.0)
 	# Exercise the quick Repeat route using its actual buttons, then rotate.
 	app.call("apply_scale", 1.0)
 	root.size = Vector2i(360, 640)

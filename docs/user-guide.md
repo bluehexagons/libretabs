@@ -13,7 +13,7 @@ review; treat them as practice suggestions.
 ## Your first five minutes
 
 1. **Listen.** On a fresh launch, **Ode to Joy** is ready. In **Quick start**,
-   choose **Open practice at half speed**, then press **Play**. A **count-in** is the
+   choose **Open at half speed**, then press **Play**. A **count-in** is the
    series of clicks before the music that gives you time to get ready, if enabled.
    Listen to the first four notes, E–E–F–G. Each takes one beat, the pulse you can
    tap along with.

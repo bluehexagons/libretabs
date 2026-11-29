@@ -309,7 +309,7 @@ static func fit_drawer_header(app: Control) -> void:
 	for index: int in range(actions.size()):
 		actions[index].text = app.tr(keys[index]) if keep_captions else ""
 		actions[index].custom_minimum_size.x = maxf(48, widths[index]) if keep_captions else 48
-	var short_drawer: bool = app.drawer.size.y < 440
+	var short_drawer: bool = app.drawer.size.y < 440 and app.opened_drawer != "WELCOME"
 	app.drawer_title.autowrap_mode = TextServer.AUTOWRAP_OFF if short_drawer else TextServer.AUTOWRAP_WORD_SMART
 	app.drawer_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if short_drawer else TextServer.OVERRUN_NO_TRIMMING
 

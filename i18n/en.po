@@ -1169,7 +1169,7 @@ msgid "WELCOME_PRACTICE"
 msgstr "Open practice"
 
 msgid "WELCOME_HALF_SPEED"
-msgstr "Open practice at half speed"
+msgstr "Open at half speed"
 
 msgid "WELCOME_READ_TITLE"
 msgstr "2. Follow a few notes"
@@ -1187,7 +1187,7 @@ msgid "WELCOME_PLAY_TITLE"
 msgstr "1. Listen"
 
 msgid "WELCOME_PLAY_BODY"
-msgstr "Choose Open practice at half speed for more time to follow. Then press Play and listen from your current position. If enabled, the count-in gives you clicks to get ready."
+msgstr "Choose Open at half speed for more time to follow. Then press Play and listen from your current position. If enabled, the count-in gives you clicks to get ready."
 
 msgid "WELCOME_PACE_TITLE"
 msgstr "3. Repeat a short section"
@@ -3398,4 +3398,4 @@ msgid "SONG_LIBRARY_TOOLS"
 msgstr "Filters & library tools"
 
 msgid "WELCOME_TAP_PLAY"
-msgstr "Tap Play to listen."
+msgstr "Tap Play."

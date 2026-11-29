@@ -14,8 +14,7 @@ six lessons and musical, timing, accessibility and device checks remain open.
 
 ## Your first session
 
-1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Choose **Open practice at
-   half speed** in **Quick start**, then press **Play**.
+1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Choose **Open at half speed** in **Quick start**, then press **Play**.
 2. **Follow a few notes.** Try **0–0–1–3** on the top tab line for the thinnest
    string. **0** means pluck without pressing. **1** and **3** tell you which
    metal strip, or fret, to press just behind.
