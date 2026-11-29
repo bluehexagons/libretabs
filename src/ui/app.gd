@@ -1082,7 +1082,7 @@ func section(key: String) -> VBoxContainer:
 
 func build_welcome_menu() -> void:
 	var welcome: VBoxContainer = section("WELCOME")
-	welcome.add_theme_constant_override("separation", 6)
+	welcome.add_theme_constant_override("separation", 4)
 	var begin_practice: Callable = func() -> void:
 		close_menu()
 		play_button.grab_focus()
