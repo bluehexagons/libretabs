@@ -1178,7 +1178,7 @@ msgid "WELCOME_READ_BODY"
 msgstr "Each tab line is a string. 0 means open. Other numbers tell you which fret to press behind."
 
 msgid "WELCOME_READ_ODE"
-msgstr "On the thinnest string, play 0–0–1–3. Pluck the open string twice, then press behind frets 1 and 3."
+msgstr "Play 0–0–1–3 on the thinnest string. Pluck the open string twice, then press behind frets 1 and 3."
 
 msgid "WELCOME_READ_STAFF"
 msgstr "Read left to right. The higher a note sits on the staff, the higher it sounds."
@@ -2553,7 +2553,7 @@ msgid "MENU_HELP_APP_HINT"
 msgstr "Guide and app info"
 
 msgid "MENU_FIND_OPTION"
-msgstr "Find an option…"
+msgstr "Search"
 
 msgid "MENU_NO_RESULTS"
 msgstr "No matches. Try a shorter search."

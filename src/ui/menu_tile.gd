@@ -9,6 +9,7 @@ var glyph: TextureRect
 var category: Label
 
 func configure(title: String, detail: String, graphic: Texture2D) -> void:
+	theme_type_variation = "MenuTile"
 	set_meta("hover_caption", "")
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -17,11 +18,12 @@ func configure(title: String, detail: String, graphic: Texture2D) -> void:
 	content = MarginContainer.new()
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for edge: String in ["left", "right", "top", "bottom"]: content.add_theme_constant_override("margin_" + edge, 8)
+	for edge: String in ["left", "right", "top", "bottom"]:
+		content.add_theme_constant_override("margin_" + edge, 9 if edge in ["left", "right"] else 7)
 	add_child(content)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 2)
+	column.add_theme_constant_override("separation", 4)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	content.add_child(column)
 	var row: HBoxContainer = HBoxContainer.new()
@@ -64,12 +66,15 @@ func set_category(value: String) -> void:
 
 func refresh_theme() -> void:
 	if glyph == null: return
-	var ink: Color = get_theme_color("font_color")
-	glyph.modulate = ink
-	glyph.custom_minimum_size = Vector2.ONE * 20
-	heading.add_theme_font_size_override("font_size", roundi(get_theme_default_font_size() * 0.9))
+	var muted: Color = get_theme_color("muted", "LibreTabs")
+	glyph.modulate = get_theme_color("accent", "LibreTabs")
+	glyph.custom_minimum_size = Vector2.ONE * 18
+	heading.add_theme_font_override("font", get_theme_font("heading", "LibreTabs"))
+	heading.add_theme_font_size_override("font_size", roundi(get_theme_default_font_size() * 0.86))
+	description.add_theme_color_override("font_color", muted)
 	description.add_theme_font_size_override("font_size", maxi(14, roundi(get_theme_default_font_size() * 0.7)))
 	if category != null:
+		category.add_theme_color_override("font_color", muted)
 		category.add_theme_font_size_override("font_size", maxi(14, roundi(get_theme_default_font_size() * 0.7)))
 	fit_content()
 

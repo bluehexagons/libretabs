@@ -311,7 +311,7 @@ func update_microphone() -> void:
 	mic_status.visible = listener.capture.status not in ["INPUT_MIC_OFF", "INPUT_MIC_READY"]
 	var key: String = "INPUT_MIC_START" if not listener.capture.enabled else ("INPUT_MIC_RESUME" if listener.paused else "INPUT_MIC_PAUSE")
 	tuner_check.set_pressed_no_signal(listener.capture.enabled and not listener.paused)
-	tuner_check.theme_type_variation = &"Button" if tuner_check.button_pressed else &"TunerStart"
+	tuner_check.theme_type_variation = &"Button" if tuner_check.button_pressed else &"PrimaryAction"
 	tuner_check.text = tr(key)
 	tuner_check.icon = UIIcons.get_icon("INPUT_MIC_START" if not listener.capture.enabled or listener.paused else "PAUSE")
 	stop_button.disabled = not listener.capture.enabled

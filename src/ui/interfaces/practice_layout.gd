@@ -81,7 +81,7 @@ static func fit(app: Control) -> void:
 	app.metro_button.text = app.tr("CLICK_ON" if app.metro_check.button_pressed else "CLICK_OFF") if not side_dock and app.size.x >= 760 else ""
 	app.metro_button.custom_minimum_size.x = 56
 	app.update_loop_controls()
-	app.dock_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 4 if side_dock or app.tight_controls or (not expanded_controls and app.size.y < 620) else (18 if app.presentation.console else 10), app.appearance_mode == "midnight"))
+	app.dock_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 4 if side_dock or app.tight_controls or (not expanded_controls and app.size.y < 620) else (18 if app.presentation.console else 10), app.appearance_mode == "midnight", "surface"))
 	app.speed_control.add_theme_stylebox_override("panel", UIAppearance.tempo_unit_style(app.dark_mode, 2 if side_dock or app.tight_controls else 7, app.appearance_mode == "midnight"))
 	# Keep score drawing (including the opaque clef gutter) inside the rounded border.
 	app.paper.add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 6 if app.tight_controls else 10, app.appearance_mode == "midnight"))
@@ -174,7 +174,7 @@ static func fit(app: Control) -> void:
 		app.stop_button.hide()
 		app.metro_button.visible = not side_dock and app.size.x >= 760 and expanded_controls
 		app.reading_tools.hide()
-		var quiet_dock: StyleBoxFlat = UIAppearance.panel_style(app.dark_mode, 6, app.appearance_mode == "midnight")
+		var quiet_dock: StyleBoxFlat = UIAppearance.panel_style(app.dark_mode, 6, app.appearance_mode == "midnight", "surface")
 		quiet_dock.shadow_size = 0
 		quiet_dock.set_corner_radius_all(6)
 		app.dock_panel.add_theme_stylebox_override("panel", quiet_dock)
@@ -236,8 +236,7 @@ static func fit(app: Control) -> void:
 	app.panel_speed.configure_range.call_deferred()
 	app.update_speed_range_caption.call_deferred()
 	if app.opened_drawer == "WELCOME":
-		var inset: float = 8 if app.size.x < 600 else 24
-		app.drawer.size = Vector2(minf(app.size.x - inset * 2, 720), minf(app.size.y - inset * 2, 760))
+		app.drawer.size = welcome_bounds(app.size)
 		app.drawer.position = (app.size - app.drawer.size) / 2
 	for control: Control in [app.header_margin, app.dock_margin]:
 		control.show()
@@ -291,6 +290,10 @@ static func fit(app: Control) -> void:
 	if app.score != null: app.update_page_controls()
 	if app.fitting_layout: app.fit_pending = true
 	else: app.update_main_scroll.call_deferred()
+
+static func welcome_bounds(viewport_size: Vector2) -> Vector2:
+	var inset: float = 4 if viewport_size.x < 600 else 24
+	return (viewport_size - Vector2.ONE * inset * 2).min(Vector2(640, 760))
 
 static func fit_drawer_header(app: Control) -> void:
 	var widths: Array[float] = []

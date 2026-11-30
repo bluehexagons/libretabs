@@ -270,6 +270,7 @@ var notation_rows_box: VBoxContainer
 var notation_rows_notice: Label
 var notation_rows_load_status: String = "ok"
 var drawer: PanelContainer
+var drawer_column: VBoxContainer
 var drawer_body: VBoxContainer
 var drawer_title: Label
 var menu_close: Button
@@ -585,6 +586,7 @@ func build_tv_edge() -> void:
 	tv_edge_row.add_theme_constant_override("separation", 4)
 	tv_edge.add_child(tv_edge_row)
 	tv_edge_pause = button("PAUSE", activate_play_control)
+	tv_edge_pause.theme_type_variation = "PrimaryAction"
 	tv_edge_pause.text = ""
 	tv_edge_pause.custom_minimum_size = Vector2(72, 72)
 	tv_edge_pause.add_theme_font_size_override("font_size", 28)
@@ -1097,6 +1099,7 @@ func section(key: String) -> VBoxContainer:
 func build_welcome_menu() -> void:
 	var welcome: VBoxContainer = section("WELCOME")
 	welcome.add_theme_constant_override("separation", 4)
+	welcome.minimum_size_changed.connect(func() -> void: fit_welcome_height.call_deferred())
 	var begin_practice: Callable = func() -> void:
 		close_menu()
 		play_button.grab_focus()
@@ -1105,11 +1108,15 @@ func build_welcome_menu() -> void:
 		set_speed(0.5)
 		begin_practice.call()
 		if not audio.playing_practice and not score.manual_pan: set_status("WELCOME_TAP_PLAY"))
+	welcome_half_speed.theme_type_variation = "PrimaryAction"
 	welcome.add_child(welcome_half_speed)
 	welcome_practice.custom_minimum_size.y = 48
 	welcome.add_child(welcome_practice)
+	var instruction: PanelContainer = PanelContainer.new()
+	instruction.theme_type_variation = "QuickStartCue"
+	welcome.add_child(instruction)
 	welcome_read = label("WELCOME_READ_ODE", 18)
-	welcome.add_child(welcome_read)
+	instruction.add_child(welcome_read)
 	welcome_repeat = button("REPEAT_MEASURE", func() -> void:
 		if importer != null: return
 		repeat_measure()
@@ -2122,12 +2129,20 @@ func toggle_drawer(key: String, remember: bool = true) -> void:
 	if menu_tween != null: menu_tween.kill()
 	drawer.modulate.a = 1
 	if not reduced_motion:
-		var destination: Vector2 = drawer.position
+		var destination: float = drawer.position.x
 		drawer.position.x += -24 if handedness == "left" else 24
 		drawer.modulate.a = 0.35
 		menu_tween = create_tween().set_parallel()
-		menu_tween.tween_property(drawer, "position", destination, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		menu_tween.tween_property(drawer, "position:x", destination, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		menu_tween.tween_property(drawer, "modulate:a", 1.0, 0.18)
+
+func fit_welcome_height() -> void:
+	if opened_drawer != "WELCOME": return
+	var window_height: float = PracticeLayout.welcome_bounds(size).y
+	var chrome_height: float = drawer_column.get_combined_minimum_size().y + drawer.get_theme_stylebox("panel").get_minimum_size().y
+	var content_height: float = drawer_body.get_combined_minimum_size().y
+	drawer.size.y = minf(window_height, ceilf(chrome_height + content_height))
+	drawer.position.y = roundf((size.y - drawer.size.y) / 2)
 
 func reset_menu_scroll(key: String) -> void:
 	var navigation: int = drawer_navigation
@@ -2553,23 +2568,15 @@ func apply_appearance() -> void:
 	appearance_picker.select(["system", "light", "dark", "midnight"].find(appearance_mode))
 	background_picker.select(ThemeBackdrop.STYLES.find(background_style))
 	OptionMenuFit.set_disabled(background_picker, midnight)
-	drawer.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight))
+	drawer.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight, "surface"))
 	drawer_title.add_theme_font_override("font", UIAppearance.ui_font(font_style, true))
-	picker_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight))
+	picker_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight, "surface"))
 	paper.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 8, midnight))
-	dock_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight))
+	dock_panel.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight, "surface"))
 	speed_control.add_theme_stylebox_override("panel", UIAppearance.tempo_unit_style(dark_mode, 7, midnight))
-	status_toast.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight))
+	status_toast.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 12, midnight, "surface"))
 	if capture_toolbar != null: capture_toolbar.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 8, midnight))
 	tv_edge.add_theme_stylebox_override("panel", UIAppearance.panel_style(dark_mode, 8, midnight))
-	for action: Button in [play_button, welcome_half_speed, tv_edge_pause]:
-		for state_name: String in ["normal", "hover", "pressed", "hover_pressed"]:
-			action.add_theme_stylebox_override(state_name, UIAppearance.primary_style(dark_mode, state_name, midnight))
-		for token: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-			action.add_theme_color_override(token, Color.WHITE)
-	play_button.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
-	for action: Button in [play_button, tv_edge_pause]:
-		for token: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_hover_pressed_color"]: action.add_theme_color_override(token, Color.WHITE)
 	if score != null:
 		for tile: NotationMeasureStack in score.tiles.values():
 			for canvas: MeasureCanvas in tile.canvases: canvas.queue_redraw()
@@ -2640,6 +2647,7 @@ func responsive() -> void:
 	var focused: Control = get_viewport().gui_get_focus_owner()
 	presentation = interface_provider.describe(size, theme.default_font_size, control_position, handedness, tv_active)
 	PracticeLayout.fit(self)
+	if opened_drawer == "WELCOME": fit_welcome_height.call_deferred()
 	if capture_active: fit_capture_toolbar()
 	if is_instance_valid(focused) and focused.is_visible_in_tree() and get_viewport().gui_get_focus_owner() == null:
 		focused.grab_focus()

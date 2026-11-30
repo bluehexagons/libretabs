@@ -3,21 +3,23 @@ class_name UIAppearance
 extends RefCounted
 
 const LIGHT: Dictionary = {
-	"background": "eeecf0", "paper": "fffbf2", "ink": "30283e", "muted": "66596e",
-	"accent": "7040a0", "control": "eee8f3", "hover": "e1d4ec", "pressed": "d3bee5",
+	"background": "eceae7", "paper": "fffbf2", "surface": "fbfaf8", "ink": "30283e", "muted": "62586b",
+	"accent": "7040a0", "focus": "583289", "edge": "a79dab",
+	"control": "f2eff3", "hover": "eae3ee", "pressed": "ddcfe9",
 	"disabled": "eae6e8", "line": "8b7e95", "primary": "12645f", "primary_hover": "0c514f", "primary_pressed": "083e3d", "live": "9b461d",
-	"library": "f1e7d0", "practice": "efdfd9", "sound": "dceae4", "reading": "e7e1ef",
+	"library": "f3ead8", "practice": "f1e4e0", "sound": "e1eeea", "reading": "eee9f2",
 	"note_open": "004a77", "note_first": "557d2b", "note_move": "a33c00", "rest": "5f536b", "warning": "a52d38"
 }
 const DARK: Dictionary = {
-	"background": "171725", "paper": "242439", "ink": "faf2e3", "muted": "c8bdd7",
-	"accent": "d0b2ff", "control": "37354c", "hover": "49405f", "pressed": "584867",
+	"background": "171821", "paper": "242535", "surface": "21222e", "ink": "f9f3e9", "muted": "c8bfd1",
+	"accent": "d0b2ff", "focus": "e0c6ff", "edge": "736982",
+	"control": "313142", "hover": "3e394e", "pressed": "534361",
 	"disabled": "2c2b3d", "line": "9e90af", "primary": "12645f", "primary_hover": "0c514f", "primary_pressed": "083e3d", "live": "ffc18e",
-	"library": "3d352e", "practice": "41333b", "sound": "2c3d38", "reading": "393347",
+	"library": "3c352d", "practice": "40343d", "sound": "263a38", "reading": "353144",
 	"note_open": "63d9ed", "note_first": "b7f075", "note_move": "ff9f5b", "rest": "d6c8ec", "warning": "ff9eaa"
 }
 const MIDNIGHT: Dictionary = {
-	"background": "000000", "paper": "000000", "control": "101016",
+	"background": "000000", "paper": "000000", "surface": "08080c", "control": "101016",
 	"hover": "24232e", "pressed": "343040", "disabled": "15141c",
 	"library": "17130d", "practice": "1c1015", "sound": "0d1b18", "reading": "171220"
 }
@@ -27,6 +29,10 @@ const CHEVRON: DPITexture = preload("res://assets/ui/chevron-down.svg")
 const SLIDER_THUMB: DPITexture = preload("res://assets/ui/slider-thumb.svg")
 const SWITCH_OFF: DPITexture = preload("res://assets/ui/switch-off.svg")
 const SWITCH_ON: DPITexture = preload("res://assets/ui/switch-on.svg")
+
+const CONTROL_RADIUS: int = 14
+const FIELD_RADIUS: int = 12
+const FOCUS_INSET: int = 3
 
 const BUTTON_ROLES: Dictionary = {
 	"LEARNING_PROGRESS": "practice", "RESET_SETTINGS": "reading", "RESET_SETTINGS_DO": "reading",
@@ -59,12 +65,12 @@ static func box(fill: Color, padding: int = 12) -> StyleBoxFlat:
 	style.content_margin_bottom = padding
 	return style
 
-static func panel_style(dark: bool, padding: int = 12, midnight: bool = false) -> StyleBoxFlat:
-	var style: StyleBoxFlat = box(color("paper", dark, midnight), padding)
+static func panel_style(dark: bool, padding: int = 12, midnight: bool = false, surface: String = "paper") -> StyleBoxFlat:
+	var style: StyleBoxFlat = box(color(surface, dark, midnight), padding)
 	style.set_border_width_all(1)
-	style.border_color = color("line", dark, midnight)
-	style.shadow_color = Color(0.08, 0.04, 0.14, 0.16 if dark else 0.09)
-	style.shadow_size = 3
+	style.border_color = color("edge", dark, midnight)
+	style.shadow_color = Color(0.08, 0.04, 0.14, 0.22 if dark else 0.11)
+	style.shadow_size = 5
 	style.shadow_offset = Vector2(0, 2)
 	return style
 
@@ -72,30 +78,24 @@ static func tempo_unit_style(dark: bool, padding: int = 7, midnight: bool = fals
 	var style: StyleBoxFlat = box(color("sound", dark, midnight), padding)
 	style.set_corner_radius_all(16)
 	style.set_border_width_all(1)
-	style.border_color = color("primary", dark, midnight).lerp(color("line", dark, midnight), 0.35)
-	style.shadow_color = Color(0, 0, 0, 0.12)
-	style.shadow_size = 2
-	style.shadow_offset = Vector2(0, 1)
+	style.border_color = color("edge", dark, midnight).lerp(color("primary", dark, midnight), 0.32)
 	return style
 
 static func control_style(fill: Color, dark: bool, state: String, midnight: bool = false, field: bool = false) -> StyleBoxFlat:
 	var style: StyleBoxFlat = box(fill)
-	style.set_corner_radius_all(12 if field else 14)
+	style.set_corner_radius_all(FIELD_RADIUS if field else CONTROL_RADIUS)
 	style.set_border_width_all(1)
-	style.border_color = color("accent" if state in ["hover", "pressed", "hover_pressed"] else "line", dark, midnight)
-	# Depth changes without moving text or changing the minimum size.
-	if not field and state in ["normal", "hover"]:
-		style.shadow_color = Color(0, 0, 0, 0.18 if dark else 0.10)
-		style.shadow_size = 3 if state == "hover" else 2
-		style.shadow_offset = Vector2(0, 2)
+	style.border_color = color("line" if state in ["hover", "pressed", "hover_pressed"] or field else "edge", dark, midnight)
 	return style
 
-static func focus_style(dark: bool, radius: int = 14, midnight: bool = false) -> StyleBoxFlat:
-	var style: StyleBoxFlat = box(Color.TRANSPARENT)
-	style.set_corner_radius_all(radius)
+static func focus_style(dark: bool, radius: int, midnight: bool = false, primary: bool = false) -> StyleBoxFlat:
+	var style: StyleBoxFlat = box(Color.TRANSPARENT, 0)
+	# Keep the full ring inside a clipped container and follow the control's
+	# corner curve at the inset. Hover and pressed fills still show around it.
+	style.set_corner_radius_all(radius - FOCUS_INSET)
 	style.set_border_width_all(2)
-	style.border_color = color("accent", dark, midnight)
-	style.set_expand_margin_all(2)
+	style.border_color = Color("f6fffc") if primary else color("focus", dark, midnight)
+	style.set_expand_margin_all(-FOCUS_INSET)
 	return style
 
 static func control_texture(source: DPITexture, dark: bool, midnight: bool = false, overrides: Dictionary = {}) -> DPITexture:
@@ -186,21 +186,24 @@ static func make_theme(dark: bool, font_size: int, font_style: String = "rounded
 		for state: String in ["normal", "hover", "pressed", "disabled", "read_only"]:
 			var token: String = "control" if state == "normal" else ("disabled" if state == "read_only" else state)
 			var fill: Color = color(token, dark, midnight)
-			if field and state == "normal": fill = color("paper", dark, midnight).lerp(fill, 0.35)
+			if field and state == "normal": fill = color("surface", dark, midnight).lerp(fill, 0.32)
 			result.set_stylebox(state, kind, control_style(fill, dark, state, midnight, field))
 		result.set_stylebox("hover_pressed", kind, result.get_stylebox("pressed", kind))
-		result.set_stylebox("focus", kind, focus_style(dark, 12 if field else 14, midnight))
+		result.set_stylebox("focus", kind, focus_style(dark, FIELD_RADIUS if field else CONTROL_RADIUS, midnight))
+	# The check mark carries the setting state without tinting the full row.
+	for state: String in ["pressed", "hover_pressed"]:
+		var base: String = "normal" if state == "pressed" else "hover"
+		result.set_stylebox(state, "CheckBox", result.get_stylebox(base, "CheckBox"))
 	# The transparent child handles touch/keyboard input over OptionButton.
 	# Its feedback must leave the parent's selected text and arrow visible.
 	result.set_type_variation("ChoiceTarget", "Button")
 	for state: String in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var target: StyleBoxFlat = box(Color.TRANSPARENT)
-		target.set_corner_radius_all(12)
+		target.set_corner_radius_all(FIELD_RADIUS)
 		if state in ["hover", "pressed", "hover_pressed"]:
-			target.set_border_width_all(1)
-			target.border_color = color("accent", dark, midnight)
+			target.bg_color = Color(color("accent", dark, midnight), 0.12 if state == "hover" else 0.18)
 		result.set_stylebox(state, "ChoiceTarget", target)
-	result.set_stylebox("focus", "ChoiceTarget", focus_style(dark, 12, midnight))
+	result.set_stylebox("focus", "ChoiceTarget", focus_style(dark, FIELD_RADIUS, midnight))
 	result.set_type_variation("TempoSlider", "HSlider")
 	result.set_type_variation("VolumeSlider", "HSlider")
 	result.set_type_variation("TempoDisplayButton", "Button")
@@ -213,10 +216,7 @@ static func make_theme(dark: bool, font_size: int, font_style: String = "rounded
 		if state == "hover": tempo_display.bg_color = color("paper", dark, midnight).lerp(color("sound", dark, midnight), 0.45)
 		elif state in ["pressed", "hover_pressed"]: tempo_display.bg_color = color("pressed", dark, midnight).lerp(color("sound", dark, midnight), 0.35)
 		result.set_stylebox(state, "TempoDisplayButton", tempo_display)
-	var tempo_focus: StyleBoxFlat = box(Color.TRANSPARENT, 4)
-	tempo_focus.set_border_width_all(2)
-	tempo_focus.border_color = color("accent", dark, midnight)
-	result.set_stylebox("focus", "TempoDisplayButton", tempo_focus)
+	result.set_stylebox("focus", "TempoDisplayButton", focus_style(dark, 18, midnight))
 	result.set_constant("h_separation", "Button", 10)
 	result.set_constant("v_separation", "PopupMenu", 36)
 	result.set_stylebox("panel", "PopupMenu", panel_style(dark, 8, midnight))
@@ -230,9 +230,7 @@ static func make_theme(dark: bool, font_size: int, font_style: String = "rounded
 		var highlight: StyleBoxFlat = box(fill.lerp(color("paper", dark, midnight), 0.55), 0)
 		highlight.set_corner_radius_all(8)
 		result.set_stylebox(state, "SourceLink", highlight)
-	var link_focus: StyleBoxFlat = focus_style(dark, 8, midnight)
-	link_focus.set_expand_margin_all(0)
-	result.set_stylebox("focus", "SourceLink", link_focus)
+	result.set_stylebox("focus", "SourceLink", focus_style(dark, 8, midnight))
 	result.set_type_variation("SourceLinkText", "RichTextLabel")
 	result.set_color("default_color", "SourceLinkText", color("accent", dark, midnight))
 	var link_padding: StyleBoxEmpty = StyleBoxEmpty.new()
@@ -245,20 +243,28 @@ static func make_theme(dark: bool, font_size: int, font_style: String = "rounded
 	var reading: StyleBoxFlat = panel_style(dark, 8, midnight)
 	reading.bg_color = reading.bg_color.lerp(color("sound", dark, midnight), 0.3)
 	result.set_stylebox("panel", "TunerReading", reading)
-	result.set_type_variation("TunerStart", "Button")
+	var cue: StyleBoxFlat = box(color("surface", dark, midnight).lerp(color("reading", dark, midnight), 0.55), 8)
+	cue.set_corner_radius_all(FIELD_RADIUS)
+	cue.content_margin_top = 6
+	cue.content_margin_bottom = 6
+	result.set_type_variation("QuickStartCue", "PanelContainer")
+	result.set_stylebox("panel", "QuickStartCue", cue)
+	result.set_type_variation("MenuTile", "Button")
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
-		result.set_stylebox(state, "TunerStart", primary_style(dark, state, midnight))
+		var fill: Color = color("surface", dark, midnight).lerp(color("control", dark, midnight), 0.68)
+		if state != "normal": fill = color("pressed" if state == "hover_pressed" else state, dark, midnight)
+		result.set_stylebox(state, "MenuTile", control_style(fill, dark, state, midnight))
+	result.set_font("heading", "LibreTabs", ui_font(font_style, true))
+	result.set_type_variation("PrimaryAction", "Button")
+	result.set_stylebox("focus", "PrimaryAction", focus_style(dark, CONTROL_RADIUS, midnight, true))
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		result.set_stylebox(state, "PrimaryAction", primary_style(dark, state, midnight))
 	for state: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "icon_normal_color", "icon_focus_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color"]:
-		result.set_color(state, "TunerStart", Color.WHITE)
+		result.set_color(state, "PrimaryAction", Color.WHITE)
 	return result
 
 static func primary_style(dark: bool, state: String, midnight: bool = false) -> StyleBoxFlat:
 	var pressed: bool = state in ["pressed", "hover_pressed"]
 	var style: StyleBoxFlat = box(color("primary_pressed" if pressed else ("primary_hover" if state == "hover" else "primary"), dark, midnight))
-	style.border_color = color("accent", dark, midnight)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(16)
-	style.shadow_color = Color(0, 0, 0, 0.18)
-	style.shadow_size = 0 if pressed else 3
-	style.shadow_offset = Vector2(0, 2)
+	style.set_corner_radius_all(CONTROL_RADIUS)
 	return style

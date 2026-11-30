@@ -34,7 +34,7 @@ Menu and Settings share a directory with six categories: Practice, Score &
 print, Sound & input, Screen & interface, Songs & progress, and Help & app. Songs
 and Tuner stay directly reachable. Songs can be pinned as a compact, independently
 scrolling browser above practice; title taps switch pieces without starting audio. Compact cards open expanded song details with historical credits, source links and honest arrangement notes. The pinned browser also offers those details. Cards use more
-columns when the viewport and text size allow. Find an option searches the
+columns when the viewport and text size allow. The search field matches the
 translated titles, summaries, categories and setting labels, with spaces and
 punctuation treated alike; Enter opens the first result. Results name their
 category. Appearance & text groups readability, theme, control placement and

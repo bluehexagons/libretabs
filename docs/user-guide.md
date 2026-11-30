@@ -123,14 +123,14 @@ an arrangement warning. Open **Menu → Score & print → About this arrangement
 The prototype rounds rhythms for display. Playback keeps the imported timing,
 so unusually detailed rhythms may not line up exactly with the simplified symbols.
 
-## Find an option
+## Search the menu
 
 Open **Menu** for six groups: **Practice**, **Score & print**, **Sound & input**,
 **Screen & interface**, **Songs & progress**, and **Help & app**. The shortcuts
 above the groups open Songs and the tuner. On phones, the arrow goes back one
 menu and the × closes the menu.
 
-Use **Find an option** to search for a setting or instrument, such as “count in,”
+Use **Search** to find a setting or instrument, such as “count in,”
 “ukulele,” “MIDI channel” or “text size.” Spaces and punctuation are interchangeable.
 Results name their category. Select a result, or press Enter to open the first one.
 **Back** keeps your search and position. **Close** returns to practice; reopening

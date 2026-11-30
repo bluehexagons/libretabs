@@ -118,7 +118,7 @@ static func build(app: Control) -> void:
 	app.menu_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	app.add_child(app.menu_overlay)
 	var shade: ColorRect = ColorRect.new()
-	shade.color = Color(0.08, 0.12, 0.22, 0.65)
+	shade.color = Color(0.10, 0.09, 0.15, 0.60)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed: app.close_menu())
@@ -126,14 +126,15 @@ static func build(app: Control) -> void:
 	app.drawer = PanelContainer.new()
 	app.drawer.add_theme_stylebox_override("panel", app.surface("ffffff"))
 	app.menu_overlay.add_child(app.drawer)
-	var menu_column: VBoxContainer = VBoxContainer.new()
-	app.drawer.add_child(menu_column)
+	app.drawer_column = VBoxContainer.new()
+	app.drawer_column.add_theme_constant_override("separation", 8)
+	app.drawer.add_child(app.drawer_column)
 	var drawer_header: HBoxContainer = HBoxContainer.new()
 	drawer_header.add_theme_constant_override("separation", 8)
-	menu_column.add_child(drawer_header)
+	app.drawer_column.add_child(drawer_header)
 	app.menu_back = app.button("MENU_BACK", app.go_back)
 	drawer_header.add_child(app.menu_back)
-	app.drawer_title = app.label("MENU", 20)
+	app.drawer_title = app.label("MENU", 23)
 	app.drawer_title.add_theme_font_override("font", UIAppearance.ui_font("rounded", true))
 	app.drawer_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	drawer_header.add_child(app.drawer_title)
@@ -148,7 +149,7 @@ static func build(app: Control) -> void:
 	app.menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	app.menu_scroll.follow_focus = true
 	app.menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	menu_column.add_child(app.menu_scroll)
+	app.drawer_column.add_child(app.menu_scroll)
 	app.drawer_body = VBoxContainer.new()
 	app.drawer_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	app.drawer_body.add_theme_constant_override("separation", 14)
@@ -294,10 +295,7 @@ static func build(app: Control) -> void:
 	app.play_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	app.play_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	app.play_button.custom_minimum_size.y = 64
-	for mode: String in ["normal", "hover", "pressed"]:
-		app.play_button.add_theme_stylebox_override(mode, app.surface("4665d8" if mode == "normal" else "3551bd", 12))
-	for mode: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
-		app.play_button.add_theme_color_override(mode, Color.WHITE)
+	app.play_button.theme_type_variation = "PrimaryAction"
 	app.transport_row.add_child(app.play_button)
 	app.count_badge = CountPulse.new()
 	app.play_button.add_child(app.count_badge)

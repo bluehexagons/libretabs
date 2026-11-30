@@ -12,6 +12,14 @@ func check(value: bool, message: String) -> void:
 	checks += 1
 	if not value: failures += 1; printerr("FAIL: " + message)
 
+func contrast(first: Color, second: Color) -> float:
+	var weights: Vector3 = Vector3(0.2126, 0.7152, 0.0722)
+	var a: Color = first.srgb_to_linear()
+	var b: Color = second.srgb_to_linear()
+	var first_luma: float = Vector3(a.r, a.g, a.b).dot(weights) + 0.05
+	var second_luma: float = Vector3(b.r, b.g, b.b).dot(weights) + 0.05
+	return maxf(first_luma, second_luma) / minf(first_luma, second_luma)
+
 func settle() -> void:
 	for _frame: int in range(24): await process_frame
 
@@ -35,10 +43,20 @@ func run() -> void:
 		app.set("appearance_mode", mode)
 		app.call("apply_appearance")
 		await settle()
-		var ink: Color = UIAppearance.color("ink", mode != "light", mode == "midnight")
+		var dark: bool = mode != "light"
+		var midnight: bool = mode == "midnight"
+		var ink: Color = UIAppearance.color("ink", dark, midnight)
+		var muted: Color = UIAppearance.color("muted", dark, midnight)
+		var accent: Color = UIAppearance.color("accent", dark, midnight)
 		for item: MenuTile in menu.category_buttons.values() + menu.entry_buttons.values() + menu.result_buttons.values():
-			check(item.heading.get_theme_color("font_color").is_equal_approx(ink) and item.description.get_theme_color("font_color").is_equal_approx(ink) and item.glyph.modulate.is_equal_approx(ink), "menu titles, descriptions and icons follow " + mode)
-		check(menu.search.get_theme_color("font_placeholder_color").is_equal_approx(UIAppearance.color("muted", mode != "light", mode == "midnight")), "search remains readable in " + mode)
+			check(item.heading.get_theme_color("font_color").is_equal_approx(ink) and item.description.get_theme_color("font_color").is_equal_approx(muted) and item.glyph.modulate.is_equal_approx(accent), "menu titles, descriptions and icons follow " + mode)
+		check(menu.search.get_theme_color("font_placeholder_color").is_equal_approx(muted), "search remains readable in " + mode)
+		for control: Control in [app.get("welcome_half_speed"), app.get("play_button"), menu.search, menu.category_buttons["MENU_PRACTICE"]]:
+			var ring: StyleBoxFlat = control.get_theme_stylebox("focus")
+			var face: StyleBoxFlat = control.get_theme_stylebox("normal")
+			check(ring.expand_margin_left < 0 and ring.expand_margin_top == ring.expand_margin_left and ring.border_width_top == 2, "focus is a visible inset stroke in " + mode)
+			check(ring.corner_radius_top_left == face.corner_radius_top_left + int(ring.expand_margin_left), "focus follows the face's corner curve in " + mode)
+			check(contrast(ring.border_color, face.bg_color) >= 3.0, "focused control keeps its outline contrast in " + mode)
 	for group: Dictionary in OptionsMenu.GROUPS:
 		check(TranslationServer.translate(group.key) != group.key and TranslationServer.translate(group.key + "_HINT") != group.key + "_HINT", "category and summary are translated")
 		for key: String in group.entries:
@@ -48,13 +66,18 @@ func run() -> void:
 		for key: String in keys: check(TranslationServer.translate(key) != key, "search indexes a translated setting: " + key)
 	for key: String in menu.result_buttons:
 		check(menu.result_buttons[key].category.text == TranslationServer.translate(menu.category_for[key]), "search result names its parent category")
-	for config: Array in [[1280,800,1.0,3], [360,640,1.0,2], [320,568,1.0,2], [360,640,2.0,1], [844,320,2.0,2]]:
+	for config: Array in [[1280,800,1.0,3], [360,640,1.0,2], [320,568,1.0,2], [320,568,2.0,1], [360,640,2.0,1], [844,320,2.0,2]]:
 		root.size = Vector2i(config[0], config[1])
 		app.call("apply_scale", config[2])
 		app.call("toggle_drawer", "MENU")
 		await settle()
 		check(menu.categories.columns == config[3], "category columns adapt to viewport and text %s" % [config])
 		check(menu.shortcuts.columns == mini(config[3], 2), "quick actions adapt without squeezing enlarged labels")
+		var search: LineEdit = menu.search
+		var search_font: Font = search.get_theme_font("font")
+		var placeholder_width: float = search_font.get_string_size(search.placeholder_text, HORIZONTAL_ALIGNMENT_LEFT, -1, search.get_theme_font_size("font_size")).x
+		var search_chrome: float = search.get_theme_stylebox("normal").get_minimum_size().x + search.right_icon.get_width()
+		check(placeholder_width + search_chrome <= search.size.x, "search placeholder stays fully visible %s" % [config])
 		var scroller: ScrollContainer = app.get("menu_scroll")
 		for item: MenuTile in menu.category_buttons.values():
 			scroller.ensure_control_visible(item)

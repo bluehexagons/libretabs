@@ -62,7 +62,7 @@ func _draw() -> void:
 		draw_rect(area, base_color(background_style, dark, midnight))
 		if not midnight and background_style == "ribbon":
 			var tint: Color = UIAppearance.color("ink", dark)
-			tint.a = 0.085 if dark else 0.06
+			tint.a = 0.052 if dark else 0.036
 			draw_texture_rect(ribbon, area, true, tint)
 		if not midnight and background_style == "dots":
 			var dot_tint: Color = UIAppearance.color("ink", dark)
