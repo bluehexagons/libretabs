@@ -2,7 +2,7 @@
 <!-- Godot 4.7.2 template, MIT. See assets/fonts/Godot-template-LICENSE.txt.
 Modifications: omit the uncached optional splash image; establish initial
 service-worker control before boot so the first usable session can cache fully.
-Let the browser handle zoom gestures over the canvas. -->
+Let the browser handle zoom gestures and keep the canvas within the viewport. -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
@@ -25,6 +25,8 @@ body {
 
 #canvas {
 	display: block;
+	/* A stale landscape width can make mobile browsers zoom out on rotation. */
+	max-width: 100%;
 }
 
 #canvas:focus {

@@ -56,8 +56,9 @@ Modifications omit the optional uncached splash-image `src` and wait for initial
 service-worker activation/control before starting the application, with a bounded
 online-only fallback when registration is unavailable. This avoids failed offline
 image requests and an initial service-worker takeover interrupting an imported session.
-The shell also allows browser zoom gestures on the canvas. The original
-Godot MIT notice is preserved in `assets/fonts/Godot-template-LICENSE.txt`.
+The shell allows browser zoom gestures and constrains the canvas to the
+viewport width during rotation. The original Godot MIT notice is preserved
+in `assets/fonts/Godot-template-LICENSE.txt`.
 
 ## Nunito UI lettering (2026-09-07)
 
