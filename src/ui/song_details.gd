@@ -21,6 +21,7 @@ func show_song(index: int) -> void:
 	var entry: Dictionary = app.BUILT_IN_LIBRARY[index]
 	var history: Dictionary = HISTORY.entries[str(entry.file)]
 	var level_key: String = ["SONG_LEVEL_FIRST", "SONG_LEVEL_GROWING", "SONG_LEVEL_CHALLENGE"][int(entry.level)]
+	add_child(app.label(str(entry.title_key) + "_CREDIT", 20))
 	var meta: Label = app.label("SONG_DETAILS_META", 18)
 	meta.text = tr("SONG_DETAILS_META") % [tr(level_key), "%d:%02d" % [int(entry.seconds) / 60, int(entry.seconds) % 60], int(entry.bpm), tr("SONG_VIEW_BOTH" if entry.views.size() > 1 else "SONG_VIEW_PIANO")]
 	add_child(meta)

@@ -20,6 +20,8 @@ class SongHistoryTests(unittest.TestCase):
         self.assertEqual(set(data['entries']), songs)
         for name, entry in data['entries'].items():
             with self.subTest(song=name):
+                for suffix in ['_NAME', '_CREDIT']:
+                    self.assertTrue(translations['LIBRARY_' + name.upper() + suffix])
                 for field in ['history_key', 'arrangement_key']:
                     text = translations[entry[field]]
                     self.assertGreater(len(text), 40)

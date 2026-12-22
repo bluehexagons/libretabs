@@ -440,16 +440,19 @@ func run() -> void:
 		check(not app.get("catalog_count").visible, "unfiltered Songs omits the redundant result count")
 		for card: Control in app.get("more_song_grid").get_children():
 			var content: VBoxContainer = card.get_child(0)
-			var level: Label = content.get_child(1).get_child(0)
+			var level: Label = content.get_child(2).get_child(0)
 			check(level.size.x >= level.get_theme_font("font").get_string_size(level.text, HORIZONTAL_ALIGNMENT_LEFT, -1, level.get_theme_font_size("font_size")).x, "compact level label retains natural text width")
 			if config[0] == 1280:
-				var actions: Control = content.get_child(2)
+				var actions: Control = content.get_child(3)
 				check(actions.size.y == actions.get_child(0).size.y, "normal catalog actions fit one compact row")
 		app.call("show_song_details", 11)
 		await settle(app)
 		var about: SongDetails = app.get("song_details")
 		check(app.get("opened_drawer") == "SONG_DETAILS" and about.song_index == 11 and about.source_buttons.size() == 1, "expanded song details include bundled history and source links")
-		check(app.get("drawer_title").text == app.tr(str(app.BUILT_IN_LIBRARY[11].title_key)), "song name titles its details drawer")
+		check(app.get("drawer_title").text == app.tr(str(app.BUILT_IN_LIBRARY[11].title_key) + "_NAME"), "song name titles its details drawer")
+		var credit: String = app.tr(str(app.BUILT_IN_LIBRARY[11].title_key) + "_CREDIT")
+		var card_credit: Label = app.get("library_song_titles")[11].get_parent().get_child(1)
+		check(about.get_child(0).text == credit and card_credit.text == credit, "song card and details credit the composer")
 		check(app.get("song") == details_song and not audio.playing_practice, "reading song details preserves practice selection and silence")
 		check(about.size.x <= root.size.x and app.get("drawer").size.x <= root.size.x, "detail text wraps at representative viewport and scale")
 		var headings: Array[String] = []

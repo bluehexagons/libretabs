@@ -1961,31 +1961,31 @@ msgid "LIBRARY_ODE_TO_JOY_NAME"
 msgstr "Ode to Joy"
 
 msgid "LIBRARY_ODE_TO_JOY_CREDIT"
-msgstr "Beethoven"
+msgstr "Ludwig van Beethoven"
 
 msgid "LIBRARY_FUR_ELISE_NAME"
 msgstr "Für Elise"
 
 msgid "LIBRARY_FUR_ELISE_CREDIT"
-msgstr "Beethoven"
+msgstr "Ludwig van Beethoven"
 
 msgid "LIBRARY_SPRING_NAME"
 msgstr "Spring"
 
 msgid "LIBRARY_SPRING_CREDIT"
-msgstr "Vivaldi"
+msgstr "Antonio Vivaldi"
 
 msgid "LIBRARY_CANON_IN_D_NAME"
 msgstr "Canon in D"
 
 msgid "LIBRARY_CANON_IN_D_CREDIT"
-msgstr "Pachelbel"
+msgstr "Johann Pachelbel"
 
 msgid "LIBRARY_TWINKLE_NAME"
 msgstr "Twinkle, Twinkle Little Star"
 
 msgid "LIBRARY_TWINKLE_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_THE_ENTERTAINER_NAME"
 msgstr "The Entertainer"
@@ -2033,7 +2033,7 @@ msgid "LIBRARY_ROW_YOUR_BOAT_NAME"
 msgstr "Row Your Boat · straight rhythm"
 
 msgid "LIBRARY_ROW_YOUR_BOAT_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_JINGLE_BELLS_NAME"
 msgstr "Jingle Bells"
@@ -2045,13 +2045,13 @@ msgid "LIBRARY_GREENSLEEVES_NAME"
 msgstr "Greensleeves"
 
 msgid "LIBRARY_GREENSLEEVES_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_AMAZING_GRACE_NAME"
 msgstr "Amazing Grace"
 
 msgid "LIBRARY_AMAZING_GRACE_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_LONDON_BRIDGE_NAME"
 msgstr "London Bridge"
@@ -2063,13 +2063,13 @@ msgid "LIBRARY_OLD_MACDONALD_NAME"
 msgstr "Old MacDonald Had a Farm"
 
 msgid "LIBRARY_OLD_MACDONALD_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_WHEN_THE_SAINTS_NAME"
 msgstr "When the Saints Go Marching In"
 
 msgid "LIBRARY_WHEN_THE_SAINTS_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "LIBRARY_AURA_LEE_NAME"
 msgstr "Aura Lee"
@@ -2135,7 +2135,7 @@ msgid "LIBRARY_PIANO_STUDY_NAME"
 msgstr "Two-hand piano study"
 
 msgid "LIBRARY_PIANO_STUDY_CREDIT"
-msgstr "original exercise"
+msgstr "Original exercise"
 
 msgid "SONG_CURRENT_BADGE"
 msgstr "Current song"
@@ -2897,7 +2897,7 @@ msgid "LIBRARY_ROW_YOUR_BOAT_COMPOUND_NAME"
 msgstr "Row Your Boat · lilting 1881"
 
 msgid "LIBRARY_ROW_YOUR_BOAT_COMPOUND_CREDIT"
-msgstr "traditional"
+msgstr "Traditional"
 
 msgid "SONG_ARRANGEMENT_ROW_YOUR_BOAT_COMPOUND"
 msgstr "This eight-bar melody comes from an 1881 songbook. It plays twice in C, with two groups of three eighth notes in each bar. Listen for the repeated-note pattern in bar 3. To try the round with a partner, start the second voice when the first reaches bar 3."
@@ -2981,7 +2981,7 @@ msgid "SONG_SOURCE_DAISY_BELL_3"
 msgstr "1961: computer-sung Daisy Bell — Computer History Museum"
 
 msgid "LIBRARY_LONDONDERRY_AIR"
-msgstr "Londonderry Air · 1855 (Danny Boy tune)"
+msgstr "Londonderry Air · 1855 (Danny Boy tune) · Irish traditional"
 
 msgid "LIBRARY_LONDONDERRY_AIR_NAME"
 msgstr "Londonderry Air · 1855 melody"

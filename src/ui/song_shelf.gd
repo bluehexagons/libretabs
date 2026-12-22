@@ -93,7 +93,7 @@ func filter_songs() -> void:
 	var query: String = search.text.strip_edges().to_lower()
 	for index: int in songs:
 		var entry: Dictionary = app.BUILT_IN_LIBRARY[index]
-		songs[index].visible = query.is_empty() or (tr(str(entry.title_key)) + " " + str(entry.file).replace("_", " ")).to_lower().contains(query)
+		songs[index].visible = query.is_empty() or app.library_search_text(entry).contains(query)
 		song_rows[index].visible = songs[index].visible
 	empty.visible = not songs.values().any(func(item: Button) -> bool: return item.visible)
 	update_current()

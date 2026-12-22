@@ -886,6 +886,10 @@ func add_song_button(grid: GridContainer, index: int) -> void:
 	content.add_child(title_label)
 	library_song_titles[index] = title_label
 	library_song_buttons[index] = title_label
+	var credit: Label = label(key + "_CREDIT", 15)
+	credit.add_to_group("catalog_credit")
+	credit.add_theme_color_override("font_color", UIAppearance.color("muted", dark_mode, appearance_mode == "midnight"))
+	content.add_child(credit)
 	var entry: Dictionary = BUILT_IN_LIBRARY[index]
 	var marking: HFlowContainer = flow(content)
 	marking.add_theme_constant_override("h_separation", 8)
@@ -931,6 +935,10 @@ func catalog_choice(parent: VBoxContainer, title_key: String, keys: Array[String
 	parent.add_child(choice)
 	return choice
 
+func library_search_text(entry: Dictionary) -> String:
+	var key: String = str(entry.title_key)
+	return " ".join([tr(key), tr(key + "_CREDIT"), str(entry.file).replace("_", " ")]).to_lower()
+
 func catalog_indices() -> Array[int]:
 	var result: Array[int] = []
 	var query: String = catalog_search.text.strip_edges().to_lower()
@@ -939,7 +947,7 @@ func catalog_indices() -> Array[int]:
 		var learned: bool = learning.has("song:" + str(entry.file))
 		if catalog_learning.selected == 1 and learned: continue
 		if catalog_learning.selected == 2 and not learned: continue
-		var searchable: String = tr(str(entry.title_key)).to_lower() + " " + str(entry.file).replace("_", " ")
+		var searchable: String = library_search_text(entry)
 		if not query.is_empty() and not searchable.contains(query): continue
 		if catalog_level.selected > 0 and int(entry.level) != catalog_level.selected - 1: continue
 		var seconds: int = int(entry.seconds)
@@ -2115,7 +2123,7 @@ func toggle_drawer(key: String, remember: bool = true) -> void:
 	if key == "LOOP_TOOL" and song != null:
 		repeat_target = practice_measure()
 		repeat_current_button.text = tr("REPEAT_MEASURE_NUMBER") % repeat_target
-	drawer_title.text = tr(str(BUILT_IN_LIBRARY[song_details.song_index].title_key)) if key == "SONG_DETAILS" else tr(key)
+	drawer_title.text = tr(str(BUILT_IN_LIBRARY[song_details.song_index].title_key) + "_NAME") if key == "SONG_DETAILS" else tr(key)
 	menu_scroll.scroll_vertical = 0
 	responsive()
 	menu_close.grab_focus()
