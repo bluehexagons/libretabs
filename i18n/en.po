@@ -550,6 +550,9 @@ msgstr "Test long labels"
 msgid "NOTICES"
 msgstr "Licenses & notices"
 
+msgid "NOTICES_PROJECT"
+msgstr "LibreTabs software: Apache-2.0\nOriginal music: CC0-1.0"
+
 msgid "CARD_ABOUT"
 msgstr "About LibreTabs"
 

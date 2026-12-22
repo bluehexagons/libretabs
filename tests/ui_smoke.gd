@@ -37,6 +37,24 @@ func settle(app: Control) -> void:
 		if stable >= 3 and not app.get("fitting_layout") and not app.get("fit_pending"): return
 	check(false, "UI smoke layout and import settle within 60 frames")
 
+func notice_dialogs(app: Control) -> Array:
+	return app.get_children().filter(func(node: Node) -> bool: return node is AcceptDialog)
+
+func check_notices(app: Control) -> void:
+	app.call("show_notices")
+	await process_frame
+	root.size += Vector2i(8, 8)
+	await process_frame
+	check(notice_dialogs(app).size() == 1 and notice_dialogs(app)[0].visible, "notices stay open through a window resize")
+	var escape: InputEventKey = InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	root.push_input(escape)
+	for _frame: int in range(3): await process_frame
+	root.size -= Vector2i(8, 8)
+	for _frame: int in range(3): await process_frame
+	check(notice_dialogs(app).is_empty(), "Escape dismisses notices for good, even after a resize")
+
 func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
@@ -579,6 +597,7 @@ func run() -> void:
 	await speed_audit.run(app, self, Callable(self, "settle"))
 	checks += speed_audit.checks
 	failures += speed_audit.failures
+	await check_notices(app)
 	app.queue_free()
 	await process_frame
 	print("UI smoke: %d checks, %d failures" % [checks, failures])

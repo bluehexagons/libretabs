@@ -3604,18 +3604,20 @@ func show_notices() -> void:
 	pause()
 	var popup: AcceptDialog = AcceptDialog.new()
 	popup.title = tr("NOTICES")
+	popup.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	popup.size = Vector2i(700, 550)
 	var text: TextEdit = TextEdit.new()
 	text.editable = false
 	text.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	text.custom_minimum_size = Vector2(160, 80)
-	text.text = "LibreTabs software: Apache-2.0\nOriginal music: CC0-1.0\n\n" + Engine.get_license_text() + "\n\n" + JSON.stringify(Engine.get_copyright_info(), "  ") + "\n\n" + JSON.stringify(Engine.get_license_info(), "  ") + "\n\n" + FileAccess.get_file_as_string("res://assets/fonts/Bravura-LICENSE.txt") + "\n\n" + FileAccess.get_file_as_string("res://assets/fonts/Nunito-LICENSE.txt")
+	text.text = tr("NOTICES_PROJECT") + "\n\n" + Engine.get_license_text() + "\n\n" + JSON.stringify(Engine.get_copyright_info(), "  ") + "\n\n" + JSON.stringify(Engine.get_license_info(), "  ") + "\n\n" + FileAccess.get_file_as_string("res://assets/fonts/Bravura-LICENSE.txt") + "\n\n" + FileAccess.get_file_as_string("res://assets/fonts/Nunito-LICENSE.txt")
 	popup.add_child(text)
 	add_child(popup)
 	popup.popup_centered_clamped(Vector2i(700, 550), 0.9)
 	get_viewport().size_changed.connect(popup.popup_centered_clamped.bind(Vector2i(700, 550), 0.9))
-	popup.confirmed.connect(popup.queue_free)
-	popup.close_requested.connect(popup.queue_free)
+	# Escape only hides a dialog; free it, or the next resize reopens it.
+	popup.visibility_changed.connect(func() -> void:
+		if not popup.visible: popup.queue_free())
 
 func input_context(delay_ms: float = 0) -> Dictionary:
 	var frame: int = audio.audible_frame()
