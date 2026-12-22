@@ -1,0 +1,42 @@
+# Maintenance review — 2026-12-21
+
+Project-authored documentation, dedicated under CC0-1.0.
+
+The pass started from clean `main` at `086472a`. It covered the engine
+version, the existing prototype's dialogs and nested scrolling, the optional
+UI audits, translations and browser diagnostics. It changes no platform,
+source-song or MVP contract.
+
+## Findings addressed
+
+- **Engine version:** the project now tracks the newest stable Godot, moving
+  from 4.7.2 to 4.8, with a script that updates the checksum lock. See
+  [decision 0032](../decisions/0032-track-latest-godot.md).
+- **Nested scrolling on 4.8:** focusing a control still clipped by the pinned
+  song browser raised an engine error. The app now reveals the browser first.
+- **License notices:** Escape only hid the dialog, so the next window resize
+  reopened it. Dismissing it now frees it.
+- **Optional audits:** the local-state audit looked for the learned mark without
+  opening the library tools that now hold it. Two audits also ran close to the
+  verifier's 120-second limit, and CI's ten minutes could not fit the optional
+  run. Both limits are higher.
+- **Translations:** 84 unreferenced strings were removed, and a Python test now
+  rejects duplicate keys and missing literal keys. Composer credit strings are
+  also unreferenced but were kept as attribution data.
+- **Browser diagnostics:** `?trace` evidence moved from two very long lines in
+  the app controller to `src/ui/trace_evidence.gd`, and UI smoke now reads it.
+
+## Verification
+
+On Godot 4.8, the standard `python3 scripts/verify.py --full` gate and the
+`ui-audit` and `editor` suites passed; the audits caught the local-state and
+notices problems above and passed once they were fixed. Local web, Windows and
+Linux packages built, and the Linux binary booted headless.
+
+A local web export in headless Chromium on the managed VM booted
+cross-origin isolated, played and paused without audio underruns, published
+`?trace` evidence and reloaded offline.
+
+Windows runtime, physical devices, browsers other than Chromium, audible output
+and timing were not checked. Earlier browser and device observations were made
+on 4.7.2 builds. No preview or release was published.

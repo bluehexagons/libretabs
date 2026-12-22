@@ -2,12 +2,17 @@
 
 To use the current player, start with the [user guide](user-guide.md).
 
-Snapshot date: 2026-11-08. Current phase: evaluating public **prototype releases**.
+Snapshot date: 2026-12-21. Current phase: evaluating public **prototype releases**.
 
 The [evidence records](evidence/README.md) are dated snapshots. This handoff is
 the current summary; older measurements remain useful for their stated scope.
 
 ## Current outcome
+
+The project now builds with Godot 4.8 and follows the newest stable engine
+([decision 0032](decisions/0032-track-latest-godot.md)). The published
+prereleases and the browser and device observations below come from 4.7.2
+builds; they are not evidence for 4.8.
 
 LibreTabs has a runnable Godot practice player: local MIDI import, project-authored
 examples, synchronized staff/tab, generated audio, count-in, tempo, seeking,
@@ -135,9 +140,12 @@ on the managed network and are not public launch URLs. See the
   x86_64 and Linux x86_64 packages, publishes the prerelease, and deploys GitHub
   Pages. Desktop packages use official release templates, not the editor.
   Checksums, notices, and curated or generated release notes accompany releases.
-- The latest public evaluation prerelease,
+- The latest public evaluation prerelease is
+  [`0.0.1-prototype.21`](https://github.com/bluehexagons/libretabs/releases/tag/v0.0.1-prototype.21),
+  published on 2026-11-30. The last prerelease with a recorded review of its
+  downloaded packages is
   [`0.0.1-prototype.19`](https://github.com/bluehexagons/libretabs/releases/tag/v0.0.1-prototype.19),
-  was published on 2026-10-21 by that workflow. Its web, Windows, Linux, manifest
+  published on 2026-10-21 by that workflow. Its web, Windows, Linux, manifest
   and checksum assets pass downloaded-package review. The exact Linux binary
   renders welcome and practice, advances playback and pauses without Godot on
   PATH; Windows runtime remains open. Public web assets pass hash/MIME checks,
@@ -206,7 +214,10 @@ manual checklist for navigation, printing, piano/microphone tuning and phones.
 The [prototype.12 release audit](evidence/release-audit-2026-10-07.md) retains
 earlier focus, wrapping and release-version evidence.
 
-The [latest maintenance review](evidence/maintenance-2026-10-20.md) fixes first-use
+The [latest maintenance review](evidence/maintenance-2026-12-21.md) moves to
+Godot 4.8, keeps dismissed license notices closed, repairs the optional audits
+and removes unused strings.
+The [October review](evidence/maintenance-2026-10-20.md) fixes first-use
 microphone practice, aligns development readiness with installed templates,
 rejects incomplete web release inventories, and refreshes current menu directions.
 The [earlier review](evidence/maintenance-2026-10-05.md) retains release-input and

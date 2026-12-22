@@ -89,9 +89,11 @@ For the current state and next work, see the [project handoff](../project-status
 When a later record supersedes an earlier one, keep the earlier record for
 history and identify the newer record or current handoff.
 
-Latest maintenance review: [microphone startup, validation and current guides,
-2026-10-20](maintenance-2026-10-20.md). The [2026-10-05 review](maintenance-2026-10-05.md)
-retains earlier release-input and file-picker evidence.
+Latest maintenance review: [Godot 4.8, notices, audits and translations,
+2026-12-21](maintenance-2026-12-21.md). The [microphone startup and validation
+review, 2026-10-20](maintenance-2026-10-20.md) and the
+[2026-10-05 review](maintenance-2026-10-05.md)
+retain earlier release-input and file-picker evidence.
 
 Latest release verification: [prototype.19, 2026-10-21](release-2026-10-21.md).
 The [prototype.12 audit, 2026-10-07](release-audit-2026-10-07.md) retains earlier
