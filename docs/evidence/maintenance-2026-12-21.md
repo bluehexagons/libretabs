@@ -44,4 +44,14 @@ cross-origin isolated, played and paused without audio underruns, published
 
 Windows runtime, physical devices, browsers other than Chromium, audible output
 and timing were not checked. Earlier browser and device observations were made
-on 4.7.2 builds. No preview or release was published.
+on 4.7.2 builds.
+
+## LAN site refresh — 2026-12-22
+
+The managed player and guide still served builds from 2026-11-30, because the
+instructions only allowed refreshing for authorized updates. Keeping both
+current now has standing authorization in [AGENTS.md](../../AGENTS.md). Both
+were republished from `ca3e112` and passed publication verification. In headless
+Chromium on the VM, the guide's **Open player** link loaded the player
+cross-origin isolated, and it played without audio underruns or console errors.
+No client device was tested, and no release was published.
