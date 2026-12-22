@@ -7,38 +7,14 @@ msgstr ""
 msgid "BRAND"
 msgstr "LibreTabs"
 
-msgid "HEADLINE"
-msgstr "One phrase at a time."
-
-msgid "INTRO"
-msgstr "Choose a built-in melody, or open a MIDI file from your device. Listen first, then follow the guitar string and fret numbers."
-
 msgid "OPEN"
 msgstr "Open MIDI file"
 
 msgid "DEMOS"
 msgstr "Choose a built-in example"
 
-msgid "CLASSICS"
-msgstr "Classical & familiar melodies"
-
-msgid "SONG_STARTERS"
-msgstr "Good first songs"
-
-msgid "SONG_MORE"
-msgstr "More built-in songs"
-
 msgid "SONG_CURRENT_ITEM"
 msgstr "Current · %s"
-
-msgid "SONG_FILE_BRIEF"
-msgstr "A MIDI file (.mid or .midi) holds notes and timing. Your file stays on this device."
-
-msgid "BEGINNER_LIBRARY_NOTE"
-msgstr "New to guitar? Try Twinkle, Twinkle Little Star or Mary Had a Little Lamb first. Some tunes begin with silence before the first notes."
-
-msgid "CHOOSE_CLASSIC"
-msgstr "Choose a classic…"
 
 msgid "LIBRARY_ODE_TO_JOY"
 msgstr "Ode to Joy · Beethoven"
@@ -127,9 +103,6 @@ msgstr "Home on the Range · verse and chorus · Daniel E. Kelley"
 msgid "LIBRARY_OH_SUSANNA"
 msgstr "Oh! Susanna · melody study · Stephen Foster"
 
-msgid "SONG_PREVIEW_INTRO"
-msgstr "Hear the opening 12 seconds, then try the song when it sounds familiar."
-
 msgid "SONG_PREVIEW"
 msgstr "Listen"
 
@@ -166,17 +139,8 @@ msgstr "Search songs"
 msgid "SONG_CATALOG_SEARCH_PLACEHOLDER"
 msgstr "Title or composer"
 
-msgid "SONG_CATALOG_SEARCH_HELP"
-msgstr "Find a built-in song by title or composer."
-
 msgid "SONG_FILTERS_SHOW"
 msgstr "Show filters & sort"
-
-msgid "SONG_FILTERS_SHORT"
-msgstr "Filters"
-
-msgid "SONG_FILTERS_CLOSE"
-msgstr "Hide filters"
 
 msgid "SONG_IMPORT_SHORT"
 msgstr "Import MIDI"
@@ -262,17 +226,8 @@ msgstr "BPM counts quarter notes per minute. These arrangements are awaiting mus
 msgid "SONG_CATALOG_COUNT"
 msgstr "%d of %d songs"
 
-msgid "SONG_CARD_BPM"
-msgstr "%d BPM"
-
 msgid "SONG_CATALOG_EMPTY"
 msgstr "No songs match. Change a filter or clear the search."
-
-msgid "SONG_CATALOG_CARD"
-msgstr "%s\n%s · %d:%02d · %d BPM · %s"
-
-msgid "SONG_CATALOG_CARD_HELP"
-msgstr "%s. Suggested level: %s. Starting speed: %d beats per minute. Suggested instrument: %s."
 
 msgid "DEMO_0"
 msgstr "First melody"
@@ -285,9 +240,6 @@ msgstr "Two parts"
 
 msgid "DEMO_3"
 msgstr "Held notes"
-
-msgid "RELOAD_DEMO"
-msgstr "Reload example"
 
 msgid "CANCEL"
 msgstr "Cancel import"
@@ -481,12 +433,6 @@ msgstr "△ Listen — the pick-friendly tab leaves out this source note"
 msgid "MEASURE_TITLE"
 msgstr "MEASURE %d / %d"
 
-msgid "STAFF_REFERENCE"
-msgstr "Staff · rhythm reference"
-
-msgid "TAB_PRIMARY"
-msgstr "TAB · FRETS"
-
 msgid "COLOR_KEY"
 msgstr "Reading key"
 
@@ -526,17 +472,8 @@ msgstr "! Dense measure: some symbols are hidden."
 msgid "BACKING"
 msgstr "Other parts"
 
-msgid "BACKING_VALUE"
-msgstr "Hear part %d"
-
 msgid "BACKING_NAMED"
 msgstr "Hear %s (part %d)"
-
-msgid "HELP_TITLE"
-msgstr "How to follow along"
-
-msgid "HELP_TEXT"
-msgstr "Tab is a map of the six guitar strings. The top line is string 1, the thinnest and highest-sounding string. A number tells you which fret to press; 0 means play the open string. The staff above is a pitch and rhythm reference: higher notes appear higher up. Guitar treble is written one octave above its sound. A measure is a small group of beats between vertical lines. The moving line follows the original timing; outlined notes show what is sounding. The reading key pairs note colors with open strings, first frets and hand moves; the fret number remains the instruction. The optional shape cues repeat those groups with a circle, triangle, or diamond in both staff and tab. A rest symbol means do not play. A ! or △ marks a note this arrangement could not place. Use From and Through to repeat a short section."
 
 msgid "SCALE"
 msgstr "Control text size"
@@ -553,17 +490,11 @@ msgstr "Licenses & notices"
 msgid "NOTICES_PROJECT"
 msgstr "LibreTabs software: Apache-2.0\nOriginal music: CC0-1.0"
 
-msgid "CARD_ABOUT"
-msgstr "About LibreTabs"
-
 msgid "ABOUT"
 msgstr "About LibreTabs"
 
 msgid "ABOUT_VERSION"
 msgstr "Version: %s"
-
-msgid "ABOUT_TEXT"
-msgstr "LibreTabs is free software for learning guitar, maintained by bluehexagons.\n\nThe software, tests, scripts and configuration use the Apache License 2.0. Project-authored lessons, documentation, illustrations, original music and MIDI fixtures are dedicated to CC0 1.0. Third-party material keeps its own license and notice.\n\nUse the links below to view the source, report a problem, or privately report a security vulnerability."
 
 msgid "OPEN_SOURCE"
 msgstr "View source code"
@@ -586,17 +517,11 @@ msgstr "This prototype is cached for offline use. Clearing site storage requires
 msgid "IMPORTING"
 msgstr "Reading MIDI safely…"
 
-msgid "LOADED"
-msgstr "Loaded: %s"
-
 msgid "SUSPENDED"
 msgstr "Practice paused when the browser was hidden. Press Play to resume."
 
 msgid "COUNTING"
 msgstr "Count with the beat, then begin."
-
-msgid "PLAYING_STATUS"
-msgstr "Playing: %s"
 
 msgid "ERR_SIZE"
 msgstr "This prototype accepts files up to 256 KiB. Try a shorter MIDI file."
@@ -745,9 +670,6 @@ msgstr "Tempo is how fast the music moves. The BPM number counts quarter notes p
 msgid "BPM_LABEL"
 msgstr "Base tempo · beats per minute (BPM)"
 
-msgid "CUSTOM_BPM"
-msgstr "Custom BPM"
-
 msgid "TEMPO_CURRENT"
 msgstr "Starts at %.1f BPM · base %.1f · %s%%. Later tempo changes keep their proportions."
 
@@ -784,14 +706,8 @@ msgstr "Open Score & print in Menu, then About this arrangement to choose Basic 
 msgid "FOLLOW_HINT"
 msgstr "Follow the outlined fret numbers."
 
-msgid "TEMPO_SELECTED"
-msgstr "Speed %d%%"
-
 msgid "MENU"
 msgstr "Menu"
-
-msgid "MENU_MORE"
-msgstr "More tools"
 
 msgid "MENU_BACK"
 msgstr "Back"
@@ -807,12 +723,6 @@ msgstr "Smooth scrolling"
 
 msgid "VIEW_PAGES"
 msgstr "Manual pages"
-
-msgid "PAGE_NOTATION"
-msgstr "Show on pages"
-
-msgid "NOTATION_ROWS_HELP"
-msgstr "Build the score from any number of rows. Give more height to the part you are learning. A mini staff is a smaller five-line guide for the other part in a two-part song. With a single part, treble and bass split notes at middle C."
 
 msgid "NOTATION_ROW_NUMBER"
 msgstr "Row %d"
@@ -877,17 +787,8 @@ msgstr "Add mini bass"
 msgid "LAYOUTS"
 msgstr "Practice layouts"
 
-msgid "CARD_LAYOUTS"
-msgstr "Practice layouts · Guitar, piano, and bass staff"
-
-msgid "PRESET_EXPLAIN"
-msgstr "Choose a layout, then try another without leaving this menu. Treble shows higher notes; bass shows lower notes. Guitar tabs use six-string tuning."
-
 msgid "LAYOUT_DONE"
 msgstr "Done"
-
-msgid "PRESET_CURRENT"
-msgstr "Current · %s"
 
 msgid "PRESET_GUITAR"
 msgstr "Guitar tabs + staff"
@@ -946,9 +847,6 @@ msgstr "Remove notation row"
 msgid "REMOVE"
 msgstr "Remove"
 
-msgid "NOTATION_ROWS_SAVED"
-msgstr "This row layout is saved on this device."
-
 msgid "NOTATION_ROWS_SESSION"
 msgstr "This row layout works for this session, but device storage is unavailable."
 
@@ -981,18 +879,6 @@ msgstr "Page %d of %d"
 
 msgid "PAGE_NUMBER_COMPACT"
 msgstr "%d / %d"
-
-msgid "PAGE_PLAYBACK"
-msgstr "Go to playing page"
-
-msgid "NEXT_NOTE"
-msgstr "Next: string %d · fret %d"
-
-msgid "NEXT_UNPLACED"
-msgstr "Next: see sheet music"
-
-msgid "NEXT_END"
-msgstr "No upcoming notes"
 
 msgid "APPEARANCE"
 msgstr "Appearance"
@@ -1038,9 +924,6 @@ msgstr "Choose the space around the music. Plain choices have no pattern. Midnig
 
 msgid "TEXT_SIZE"
 msgstr "Text size"
-
-msgid "PLAYBACK_QUICK"
-msgstr "Speed & click"
 
 msgid "SLOWER"
 msgstr "−5%"
@@ -1099,9 +982,6 @@ msgstr "Settings are kept on this device. Imported music and played notes are no
 msgid "SETTINGS_RECOVERY"
 msgstr "Settings may last only for this session. Storage may be unavailable or contain unreadable or newer settings. Use Reset settings under Help & app in Menu to start fresh."
 
-msgid "RESET_PRACTICE"
-msgstr "Reset practice preferences"
-
 msgid "KEYBOARD"
 msgstr "Keyboard notes"
 
@@ -1129,33 +1009,6 @@ msgstr "Keyboard: A S D F G H J K play C D E F G A B C. W E T Y U play the black
 msgid "LIVE_NOTE"
 msgstr "Your notes"
 
-msgid "CARD_SONG_MENU"
-msgstr "Songs\nImport a MIDI file or choose an exercise"
-
-msgid "CARD_TEMPO"
-msgstr "Playback\nSpeed, count-in and metronome"
-
-msgid "CARD_SCORE_VIEW"
-msgstr "Score view\nScrolling, pages and music layout"
-
-msgid "CARD_PRINT"
-msgstr "Print your music\nTabs, sheet music or both"
-
-msgid "CARD_LOOP_TOOL"
-msgstr "Repeat"
-
-msgid "CARD_SOUND"
-msgstr "Volume & parts\nListen, mute your part or balance the sound"
-
-msgid "CARD_DISPLAY"
-msgstr "Appearance & text\nColor, text, font and motion"
-
-msgid "CARD_KEYBOARD"
-msgstr "Keyboard notes\nChoose your piano key layout"
-
-msgid "CARD_HELP"
-msgstr "Help\nReading music and using the player"
-
 msgid "CONTROL_HELP"
 msgstr "What this does"
 
@@ -1165,17 +1018,11 @@ msgstr "Hold an action button for a moment to see what it does. Move your finger
 msgid "WELCOME"
 msgstr "Quick start"
 
-msgid "CARD_WELCOME"
-msgstr "Quick start · Getting started"
-
 msgid "WELCOME_PRACTICE"
 msgstr "Open practice"
 
 msgid "WELCOME_HALF_SPEED"
 msgstr "Open at half speed"
-
-msgid "WELCOME_READ_TITLE"
-msgstr "2. Follow a few notes"
 
 msgid "WELCOME_READ_BODY"
 msgstr "Each tab line is a string. 0 means open. Other numbers tell you which fret to press behind."
@@ -1185,21 +1032,6 @@ msgstr "Play 0–0–1–3 on the thinnest string. Pluck the open string twice, 
 
 msgid "WELCOME_READ_STAFF"
 msgstr "Read left to right. The higher a note sits on the staff, the higher it sounds."
-
-msgid "WELCOME_PLAY_TITLE"
-msgstr "1. Listen"
-
-msgid "WELCOME_PLAY_BODY"
-msgstr "Choose Open at half speed for more time to follow. Then press Play and listen from your current position. If enabled, the count-in gives you clicks to get ready."
-
-msgid "WELCOME_PACE_TITLE"
-msgstr "3. Repeat a short section"
-
-msgid "WELCOME_PACE_BODY"
-msgstr "A measure is a group of beats between vertical lines. Set the current measure to repeat, then press Play. Try playing along once you can follow the notes. When ready to continue, choose Turn repeat off in Repeat."
-
-msgid "WELCOME_MORE"
-msgstr "For a tune with three notes, find Hot Cross Buns in Songs. For piano or bass, try Practice layouts."
 
 msgid "LIBRARY_PIANO_STUDY"
 msgstr "Two-hand piano study · original exercise"
@@ -1351,9 +1183,6 @@ msgstr "Choose a MIDI music file from your device. Playback pauses while you cho
 msgid "TIP_SONG_MENU"
 msgstr "Switch exercises, import a MIDI file, or choose which part to practice."
 
-msgid "CURRENT_SONG"
-msgstr "Current song"
-
 msgid "LOOP_OFF"
 msgstr "Repeat is off"
 
@@ -1408,9 +1237,6 @@ msgstr "Choose an exercise…"
 msgid "CAPTURE"
 msgstr "Capture & overlay"
 
-msgid "CARD_CAPTURE"
-msgstr "Capture & overlay\nA score-only view for recording and streaming"
-
 msgid "CAPTURE_HELP"
 msgstr "Preview a score overlay for recording or streaming with other software. Play and pause in the preview, then hide the toolbar with Clean frame. Tap the frame or press F10 to show controls again. Back, Escape or F8 returns to the player. LibreTabs does not record video."
 
@@ -1431,9 +1257,6 @@ msgstr "Open capture view"
 
 msgid "CAPTURE_NOTATION"
 msgstr "Music to show"
-
-msgid "CAPTURE_BACKGROUND"
-msgstr "Background around the score"
 
 msgid "CAPTURE_TRANSPARENT"
 msgstr "Transparent (browser capture)"
@@ -1516,17 +1339,8 @@ msgstr "Turn pages with the music. Turn off to read at your own pace. Swiping or
 msgid "PAGE_FOLLOW_ACTIVE"
 msgstr "Following"
 
-msgid "CARD_SETTINGS"
-msgstr "Settings\nPlayback, score, sound and appearance"
-
 msgid "TV_VIEW"
 msgstr "Theater"
-
-msgid "CARD_TV_VIEW"
-msgstr "Theater\nMore music in the same player"
-
-msgid "TV_INTRO"
-msgstr "Theater shows more music in the same player, using the full window. Recommended for desktops, tablets and larger displays. Adjust music zoom for comfortable reading, and Music lines for the amount shown. Each view remembers its own layout. Use Theater again to return to your regular view; fullscreen is optional."
 
 msgid "TV_ENTER"
 msgstr "Enter Theater"
@@ -1543,20 +1357,8 @@ msgstr "Apple mirroring help (opens browser)"
 msgid "TV_ANDROID_HELP"
 msgstr "Google casting help (opens browser)"
 
-msgid "TV_MORE_MUSIC"
-msgstr "More music"
-
-msgid "TV_LARGE_NOTES"
-msgstr "Larger notes"
-
 msgid "TV_EXIT"
 msgstr "Return to regular view"
-
-msgid "TV_PROGRESS"
-msgstr "Measure %d / %d · Speed %d%%"
-
-msgid "TV_READY"
-msgstr "Press Play when you are ready."
 
 msgid "FULLSCREEN"
 msgstr "Fullscreen"
@@ -1618,12 +1420,6 @@ msgstr "Show playback controls without pausing (F10). Controls tuck away again a
 msgid "LAST_STATUS"
 msgstr "Show latest message"
 
-msgid "THEATER_RECOMMEND"
-msgstr "Using a desktop or tablet? Try Theater to see more music across the screen. You can adjust zoom and return to the regular view at any time."
-
-msgid "THEATER_TRY"
-msgstr "Try Theater"
-
 msgid "THEATER_KEEP_CONTROLS"
 msgstr "Keep controls visible"
 
@@ -1635,9 +1431,6 @@ msgstr "Enter Theater for more music across your screen (F9). Right-click for Th
 
 msgid "THEATER_EXIT_TIP"
 msgstr "Return to your regular reading view (F9). Right-click for Theater settings."
-
-msgid "SONG_FILE_HELP"
-msgstr "MIDI files (.mid or .midi) contain note and timing instructions, not recorded audio. MP3s, PDFs and photos cannot be opened here. Choose a part below if the file has several instruments. Imports stay on this device and must be reopened after restarting."
 
 msgid "SOUND_HELP"
 msgstr "Listen to the focused part first. Then mute it to play that line yourself while hearing enabled other parts. Each part keeps its own mute choice if you change focus. Instrument and beat-click volumes are separate."
@@ -1681,17 +1474,11 @@ msgstr "Soft chorus"
 msgid "CHORUS_HELP"
 msgstr "Chorus blends gently moving copies of each note for a wider, softer sound. Leave this off if playback stutters."
 
-msgid "EFFECTS_HELP"
-msgstr "Effects apply to all instruments and keyboard notes. Turn them off to reduce processing. Your choices are saved on this device."
-
 msgid "EFFECTS_DRY"
 msgstr "Turn both effects off"
 
 msgid "INPUTS"
 msgstr "Playing inputs"
-
-msgid "CARD_INPUTS"
-msgstr "Playing inputs · keys, MIDI & listening"
 
 msgid "INPUT_SHOW"
 msgstr "Show playable keyboard"
@@ -1702,14 +1489,8 @@ msgstr "Show practice feedback"
 msgid "INPUT_FEEDBACK_HELP"
 msgstr "Compare notes with the selected practice part while playback continues. Timing is approximate and is hidden when uncertain."
 
-msgid "INPUT_EXPLAIN"
-msgstr "Play using the on-screen piano, computer keys, a MIDI controller, or single-note listening. Playback continues while you practice. Input and feedback stay in this session."
-
 msgid "INPUT_PANIC"
 msgstr "Release stuck notes"
-
-msgid "INPUT_RETURN"
-msgstr "Show keyboard & return to practice"
 
 msgid "INPUT_TREBLE"
 msgstr "Treble / higher notes"
@@ -1837,9 +1618,6 @@ msgstr "Channel %d"
 msgid "INPUT_MIDI_SOUND"
 msgstr "Play MIDI notes through the app"
 
-msgid "INPUT_MIDI_LIMIT"
-msgstr "Note presses, velocity and sustain pedal are supported. Pitch bend, expression and instrument changes are not interpreted. A connected keyboard reports keys, not its acoustic tuning."
-
 msgid "INPUT_OFFSET"
 msgstr "Input delay compensation (milliseconds)"
 
@@ -1847,9 +1625,6 @@ msgid "INPUT_OFFSET_HELP"
 msgstr "Subtract a measured input delay before comparing attacks with playback. Leave at 0 unless you have measured this setup. Timing feedback is approximate; this setting does not change the song."
 
 msgid "TUNER"
-msgstr "Tuner & listening"
-
-msgid "CARD_TUNER"
 msgstr "Tuner & listening"
 
 msgid "INPUT_MIC_HELP"
@@ -1965,12 +1740,6 @@ msgstr "Pitch reference (A4, Hz)"
 
 msgid "INPUT_CENTS_HELP"
 msgstr "Frequency in Hz measures vibrations per second. Cents measure tuning: 100 cents is one semitone. A negative reading is low (flat); positive is high (sharp). Center means the selected target pitch. Match the A4 reference on your physical tuner before comparing."
-
-msgid "INPUT_TUNER_LOW"
-msgstr "Low / flat"
-
-msgid "INPUT_TUNER_HIGH"
-msgstr "High / sharp"
 
 msgid "INPUT_TUNER_VALUE"
 msgstr "Heard %s · %.1f Hz · %+.1f cents from target"
@@ -2488,12 +2257,6 @@ msgstr "This sound test has no learning objective to check off."
 msgid "LEARNING_COUNTS"
 msgstr "%d library pieces, %d exercises and %d imported pieces marked learned."
 
-msgid "LEARNING_EXPLAIN"
-msgstr "Check Learned at your own pace in Songs. You can uncheck any piece. Playback and tuner feedback never mark it for you. Reopen an imported MIDI to see its mark."
-
-msgid "LEARNING_SAVED"
-msgstr "Learned marks are saved on this device."
-
 msgid "LEARNING_RECOVERY"
 msgstr "Changes may last only for this session. Reopen the app to load saved marks. If progress still cannot be loaded, check storage access or clear learned marks under Songs & progress in Menu to start fresh."
 
@@ -2514,9 +2277,6 @@ msgstr "Clear all learned marks"
 
 msgid "SEEK_POSITION_COMPACT"
 msgstr "%d · %d:%02d"
-
-msgid "SEEK_CAPTION"
-msgstr "Song position"
 
 #. Menu category names and visible summaries also provide localized search terms.
 msgid "MENU_PRACTICE"
@@ -2637,9 +2397,6 @@ msgstr "Text & readability"
 msgid "DISPLAY_COLORS"
 msgstr "Theme & background"
 
-msgid "DISPLAY_PLACEMENT"
-msgstr "Control placement"
-
 msgid "DISPLAY_MOTION"
 msgstr "Motion"
 
@@ -2648,9 +2405,6 @@ msgstr "Reduced motion turns off decorative animation. For a stationary score, c
 
 msgid "NOTE_SHAPE_CUES_SUMMARY"
 msgstr "Shapes distinguish note groups without relying on color."
-
-msgid "CONTROL_LAYOUT_SUMMARY"
-msgstr "Choose the control edge and your preferred hand."
 
 msgid "PAUSE_NAVIGATION"
 msgstr "Pause after seeking"
@@ -2706,9 +2460,6 @@ msgstr "Turn off highlights"
 
 msgid "BPM_USE_SONG"
 msgstr "Use song BPM · %.1f"
-
-msgid "BPM_PLAYBACK"
-msgstr "Playback starts at %.1f BPM · %s%% of %.1f BPM"
 
 msgid "SPEED_MARKERS_HELP"
 msgstr "100% is normal speed; 1/2× is half speed. Drag snaps near visible marks; keep sliding to leave a mark. Pull up for finer control and release to apply. Tap the speed for ranges or exact percentage entry. Arrow keys adjust by 1%; Page Up or Down by 5%."
@@ -3258,9 +3009,6 @@ msgstr "Petrie’s collection and publication context — Irish Traditional Musi
 
 msgid "SPEED_EXACT"
 msgstr "Exact speed (%)"
-
-msgid "BPM_SETTINGS"
-msgstr "Base tempo settings"
 
 msgid "SPEED_CUSTOM"
 msgstr "Custom speed"
