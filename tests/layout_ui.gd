@@ -300,7 +300,8 @@ func run() -> void:
 		root.size = viewport
 		await settle(5)
 		check(notices.size.x <= viewport.x and notices.size.y <= viewport.y, "notices fit after rotation %s" % viewport)
-	notices.close_requested.emit()
+	# The window manager's close: a bare close_requested emit skips the dialog's handler.
+	notices.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	await settle(2)
 	check(not is_instance_valid(notices), "closing notices releases the dialog")
 	app.set("control_position", "bottom")

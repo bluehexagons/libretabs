@@ -12,7 +12,8 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMAND_TIMEOUT_SECONDS = 120
+# The longest UI audits take about two minutes on the reference VM.
+COMMAND_TIMEOUT_SECONDS = 300
 ERROR_PATTERN = re.compile(r'(SCRIPT ERROR:|^ERROR:|^WARNING:|Unicode parsing error|FAIL:)', re.M)
 SUITES = {
     'python': 'Python tooling, release, site and library unit tests',
