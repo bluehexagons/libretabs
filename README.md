@@ -62,7 +62,7 @@ results and open checks.
 Use the Godot build recorded in [`release/toolchain.json`](release/toolchain.json),
 which follows the newest stable release. For browser adapter tests use Node.js
 24.24.0+ within 24.x, or 26.15.0+ within 26.x.
-`.nvmrc` selects Node 24.24.0 (`nvm use`). With those tools installed:
+`.nvmrc` selects Node 26.15.1, the current LTS (`nvm use`). With those tools installed:
 
 ```bash
 python3 scripts/verify.py

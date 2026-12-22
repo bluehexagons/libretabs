@@ -21,8 +21,13 @@ source-song or MVP contract.
   verifier's 120-second limit, and CI's ten minutes could not fit the optional
   run. Both limits are higher.
 - **Translations:** 84 unreferenced strings were removed, and a Python test now
-  rejects duplicate keys and missing literal keys. Composer credit strings are
-  also unreferenced but were kept as attribution data.
+  rejects duplicate keys and missing literal keys.
+- **Composer credits:** the compact song cards had dropped their credit line.
+  Cards and song details now show the composer or tradition, and both song
+  searches match it.
+- **CI upkeep:** the owner chose to do without Dependabot, so its configuration
+  is gone and reviews check the action pins, which were current. The test-only
+  Node pin moved from 24.24.0 to the 26.15.1 LTS.
 - **Browser diagnostics:** `?trace` evidence moved from two very long lines in
   the app controller to `src/ui/trace_evidence.gd`, and UI smoke now reads it.
 
