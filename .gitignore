@@ -22,6 +22,9 @@ Thumbs.db
 /user-midi/
 /research-downloads/
 
+# Personal Claude Code settings
+.claude/settings.local.json
+
 # Credentials and local environment overrides
 .env
 .env.*

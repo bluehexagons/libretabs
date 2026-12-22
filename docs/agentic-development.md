@@ -275,7 +275,9 @@ Algorithm changes should report fixture counts and property iterations. Timing c
 ## Web export and shared preview
 
 The managed VM keeps one published LibreTabs player, `libretabs-prototype`.
-Authorized preview updates replace that publication at its existing URL. Keep
+Refresh it and the guide after every integrated change they serve; this has
+standing owner authorization (see [AGENTS.md](../AGENTS.md#keep-the-lan-site-current)).
+Each refresh replaces the publication at its existing URL. Keep
 branch experiments, release candidates and compatibility comparisons as local
 exports unless the owner explicitly requests another publication. Versioned
 release packages and public distribution follow the existing release workflow.

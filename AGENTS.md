@@ -62,27 +62,39 @@ For a web-facing slice, also export and validate through the managed workflow de
 - Do not apply the project defaults to third-party work. Record its source, exact version, license, notices, modifications, and used paths in `third_party/README.md`.
 - Only dedicate work to CC0 when the contributor owns it or has authority to do so. Do not commit downloaded songs, tabs, samples, fonts, or MIDI files merely because they are free to access.
 
+## Keep the LAN site current
+
+The managed VM serves LibreTabs to the owner's network: the player
+(`libretabs-prototype`) and the guide (`libretabs-guide`). Keeping both current
+is part of finishing a change. The owner has authorized this in advance, so
+republish without asking.
+
+- After integrating into `main` anything the site serves (`src/`, `content/`,
+  `assets/`, `i18n/`, `addons/`, `third_party/`, `site/`, `project.godot`,
+  `export_presets.cfg`, the platform bridges or the engine version), verify it,
+  then republish with the
+  [preview commands](docs/agentic-development.md#web-export-and-shared-preview)
+  before handing off. Changes only to documentation, tests or CI need no refresh.
+- Publish from a clean primary checkout, never a task branch or worktree.
+- To check for staleness, run
+  `basaltwater-web site verify libretabs-prototype --project . --json`. It reports
+  the published commit as `source.commit`; the site is stale if
+  `git diff --stat COMMIT HEAD` lists any path above.
+- Keep one published player. Comparison builds stay local unless the owner asks
+  for another publication. The guide links to that player through `PLAYER_URL`,
+  built from `basaltwater-web url libretabs-prototype`; keep private addresses out
+  of tracked files and do not bundle a second player in the local guide.
+- Include clickable Markdown links to **both** the guide and player in progress
+  updates and handoffs about UI or preview changes, and say what was published and
+  checked. Resolve them with `basaltwater-web site url libretabs-guide` and
+  `basaltwater-web url libretabs-prototype`.
+
+This covers only these two LAN publications. Releases, GitHub Pages and any other
+publication still need the owner's request.
+
 ## Working safely on the managed VM
 
 Basaltwater on Debian is the reference development environment. Follow the [shared project standards](https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/project-standards.md) and installed skills for environment support; native Godot and Python workflows remain usable with manually installed prerequisites. Record actual CachyOS/Windows checks separately from exports.
-
-Keep one published player on the managed VM: `libretabs-prototype`. Refresh that
-publication for authorized preview updates. Keep comparison builds local unless
-the owner explicitly requests another publication. Host the guide locally as
-`libretabs-guide` and point its Play/Open player links at the local
-`libretabs-prototype` URL returned by `basaltwater-web url`; both pages must be
-usable on the managed network. Build that URL into the local guide via
-`PLAYER_URL`, without hardcoding private addresses in tracked files or bundling
-a duplicate player. Public GitHub Pages builds keep their release workflow.
-
-After preview updates, include clickable Markdown links to **both the local guide
-and local player** in progress updates and the final handoff so the owner can
-test them directly. Repeat the links when asking for manual testing or reporting
-UI changes; do not make the owner discover URLs from shell commands. Resolve
-current URLs with `basaltwater-web site url libretabs-guide` and
-`basaltwater-web url libretabs-prototype`, and say which changes were published
-and checked. See the
-[shared preview workflow](docs/agentic-development.md#web-export-and-shared-preview).
 
 Use a bounded task directory under ignored `artifacts/generated/` for new
 disposable builds, extraction and test profiles. Keep selected review evidence
