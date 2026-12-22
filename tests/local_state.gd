@@ -217,6 +217,8 @@ func run() -> void:
 			for id: String in PracticeInterfaces.IDS:
 				app.call("change_interface", id)
 				app.call("toggle_drawer", "SONG_MENU")
+				# The current piece mark sits in the collapsed library tools.
+				if not app.get("catalog_filter_panel").visible: app.get("catalog_filter_toggle").pressed.emit()
 				await visible_in_menu(app, app.get("current_learning_check"), "current mark remains reachable across interface/size/text choices")
 				var card_mark: CheckBox = app.get("library_learned_checks")[0]
 				await visible_in_menu(app, card_mark, "song card mark remains reachable across interface/size/text choices")
