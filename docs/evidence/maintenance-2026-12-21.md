@@ -73,3 +73,10 @@ chord. Its placements matched the previous code in 934 comparisons, though
 without the 256-note chord. Tempo conversion searches a running total instead of
 walking the tempo list. The single giant chord is not playable music and was
 left slow. Timings are headless on the managed VM; browsers are slower.
+
+The fixes passed the full gate and the practice audit and were republished to
+the LAN site from `39b3286`. The release workflow, not run since the move to
+4.8, then built web, Windows and Linux packages with publishing and Pages
+deployment off
+([run 51057137607](https://github.com/bluehexagons/libretabs/actions/runs/51057137607)).
+Nothing was released, and the built packages were not downloaded or launched.
