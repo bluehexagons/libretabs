@@ -2171,6 +2171,14 @@ func close_menu() -> void:
 	if is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree(): previous_focus.grab_focus()
 	else: menu_button.grab_focus()
 
+# The pinned shelf scrolls inside the practice page and follows its own focus.
+# Godot rejects an outer scroller revealing a control the inner one still clips,
+# so the page reveals the shelf's viewport instead of that control.
+func reveal_practice_focus(control: Control) -> void:
+	if not scroll.is_ancestor_of(control): return
+	var target: Control = song_shelf.scroller if song_shelf.scroller.is_ancestor_of(control) else control
+	scroll.ensure_control_visible(target)
+
 func _input(event: InputEvent) -> void:
 	HoverHelp.observe(event)
 	if picker_overlay != null and picker_overlay.visible:

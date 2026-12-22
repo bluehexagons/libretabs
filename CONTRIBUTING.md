@@ -14,7 +14,7 @@ A normal clone with the pinned toolchain is sufficient. Managed VM/worktree inst
 
 ## Development expectations
 
-- Target Godot 4.7, the Compatibility renderer, and typed GDScript until a decision record changes that baseline.
+- Target the newest stable Godot release recorded in `release/toolchain.json`, the Compatibility renderer, and typed GDScript until a decision record changes that baseline.
 - Keep original MIDI bytes/events immutable and keep musical core types independent of scenes and platforms.
 - Use one transport authority for playback, sound scheduling, notation, and the cursor.
 - Treat MIDI and saved state as untrusted input. Bound work and return actionable diagnostics.

@@ -74,6 +74,21 @@ isolation support. `/play/` is the threaded build; `/play-compatible/` avoids
 threads for browsers that cannot run the primary player and may have less
 consistent performance or audio timing.
 
+## Move to a newer Godot release
+
+`release/toolchain.json` follows the newest stable Godot
+([decision 0032](decisions/0032-track-latest-godot.md)):
+
+```sh
+python3 scripts/update_toolchain.py --check   # exit 1 when a newer release exists
+python3 scripts/update_toolchain.py           # rewrite the lock and project.godot
+```
+
+Afterwards, compare the new `web_release.zip` `godot.html` with
+`src/platform/web_shell.html`, read the upgrade guide, run
+`python3 scripts/verify.py --full`, and update the engine row in
+`third_party/README.md`.
+
 ## Local builds and other hosts
 
 Use a clean checkout and the locked toolchain for a local package build:
@@ -87,8 +102,7 @@ verification command below. Other environments can install once into
 extraction directories.
 
 ```sh
-python3 scripts/install_toolchain.py --directory "$PWD/.tools/godot" --templates
-export GODOT="$PWD/.tools/godot/Godot_v4.7.2-stable_linux.x86_64"
+export GODOT="$(python3 scripts/install_toolchain.py --directory "$PWD/.tools/godot" --templates)"
 python3 scripts/verify.py --full
 python3 scripts/generate_fixtures.py
 python3 scripts/prepare_export.py

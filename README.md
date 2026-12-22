@@ -59,8 +59,9 @@ results and open checks.
 
 ## For contributors: run locally
 
-Use the pinned Godot `4.7.2.stable.official.ed1daf0bf` and Node.js 24.24.0+
-within 24.x (LTS) or 26.15.0+ within 26.x (Current) for browser adapter tests.
+Use the Godot build recorded in [`release/toolchain.json`](release/toolchain.json),
+which follows the newest stable release. For browser adapter tests use Node.js
+24.24.0+ within 24.x, or 26.15.0+ within 26.x.
 `.nvmrc` selects Node 24.24.0 (`nvm use`). With those tools installed:
 
 ```bash

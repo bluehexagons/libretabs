@@ -10,7 +10,7 @@ Product priority is: a first-time learner can understand the next action, musica
 
 ## Architecture boundaries
 
-- Target Godot 4.7 and typed GDScript unless an accepted decision record says otherwise.
+- Target the newest stable Godot release and typed GDScript ([decision 0032](docs/decisions/0032-track-latest-godot.md)). `release/toolchain.json` records the exact build; move it with `python3 scripts/update_toolchain.py`.
 - Keep the canonical song model independent of scenes, controls, audio nodes, and platform APIs.
 - Keep the session's exact imported MIDI bytes and original parsed events immutable. Quantization, notation, and guitar fingering are derived projections with stable source links and diagnostics.
 - Use one transport/timeline authority. Never drive notation, tabs, and sound with independent elapsed-time counters.

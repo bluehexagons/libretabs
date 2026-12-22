@@ -3,6 +3,7 @@
 - Status: accepted by the owner
 - Date: 2026-09-07
 - Supersedes: the conditional stack/accessibility policy in decisions 0002–0004
+- Engine version: superseded by [decision 0032](0032-track-latest-godot.md)
 - Scope: application stack direction, accessibility priority, responsive UI and display preferences
 
 ## Product decision

@@ -87,7 +87,7 @@
       const remove = canvas.removeEventListener.bind(canvas);
       const adapters = new WeakMap();
       const passiveTouch = type => type === 'touchstart' || type === 'touchmove';
-      // Godot 4.7.2's canvas handlers read changedTouches and check cancelable.
+      // Godot's canvas handlers (checked on 4.8) read changedTouches and check cancelable.
       // Pass start/move through passively so the browser can recognize a pinch.
       // Keep the regular touchend handler, which prevents duplicate mouse clicks.
       canvas.addEventListener = (type, listener, options) => {

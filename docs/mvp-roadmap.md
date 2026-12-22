@@ -30,7 +30,7 @@ M0 may use constructed fixtures for notation and audio; it does not need the pro
 
 ### Work packages
 
-- **M0.1 Repository bootstrap (S):** Godot 4.7 project with exact binary/template pins, Compatibility renderer, typed warnings, PWA-enabled web and Linux export presets, headless test harness whose failures return nonzero, identical local/CI commands, generated fixture policy, and third-party notice wiring.
+- **M0.1 Repository bootstrap (S):** Godot project with exact binary/template pins, Compatibility renderer, typed warnings, PWA-enabled web and Linux export presets, headless test harness whose failures return nonzero, identical local/CI commands, generated fixture policy, and third-party notice wiring.
 - **M0.2 Canonical contracts (M, split types from behavioral fixtures):** implement the minimum immutable `MidiSource`, `SongDocument`, `PracticePart`, channel state, source/display intervals, tempo map, diagnostic, source-link, and fixture-builder contracts specified in architecture and decision 0001; review fixtures before parallel work.
 - **M0.3 Parser bake-off (M):** test application-owned parser, Clef reader, and `godot-midi` against format 0/1, running status, tempo/meter changes, malformed lengths, and web export constraints. Record dependency decision, including candidates rejected by the initial screen.
 - **M0.4 Host file bridge (M):** desktop native chooser and browser byte picker behind one interface; size checks before byte copies, cancel/dismiss/error results, superseded callbacks, and a yielded import-job proof with measured memory/cancellation limits.

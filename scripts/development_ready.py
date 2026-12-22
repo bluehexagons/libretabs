@@ -52,8 +52,9 @@ def inspect(engine: str, data_home: Path, require_music_tools: bool = False, *,
         "pdf_tools": pdf_tools, "missing_pdf_tools": missing_pdf_tools,
         "pdf_tools_required": require_pdf_tools,
         "device_readiness": "unverified; tools do not establish microphone, MIDI or playback devices",
-        "guidance": "Retain the project pin. Use scripts/install_toolchain.py for an isolated pinned toolchain "
-                    "if host updates change Godot. Rerun upgraded Basaltwater setup with "
+        "guidance": "The project follows the newest stable Godot: move the lock with "
+                    "scripts/update_toolchain.py. Use scripts/install_toolchain.py for an isolated copy of "
+                    "the locked build. Rerun upgraded Basaltwater setup with "
                     "--musescore --audio-tools --av-tools for optional music utilities; "
                     "add --pdf-tools for score PDF inspection.",
     }

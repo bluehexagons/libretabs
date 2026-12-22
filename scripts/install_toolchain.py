@@ -19,12 +19,12 @@ def digest(path):
         return hashlib.file_digest(source, 'sha256').hexdigest()
 
 
-def download(kind, cache):
-    item = LOCK[kind]
+def download(kind, cache, lock=LOCK):
+    item = lock[kind]
     path = cache / item['file']
     if not path.exists() or digest(path) != item['sha256']:
         temporary = path.with_suffix('.download')
-        url = f"https://github.com/godotengine/godot-builds/releases/download/{LOCK['release']}/{item['file']}"
+        url = f"https://github.com/godotengine/godot-builds/releases/download/{lock['release']}/{item['file']}"
         with urllib.request.urlopen(url, timeout=120) as source, temporary.open('wb') as target:
             shutil.copyfileobj(source, target)
         if digest(temporary) != item['sha256']:
@@ -32,6 +32,16 @@ def download(kind, cache):
             raise SystemExit(f'Checksum mismatch: {kind}')
         temporary.replace(path)
     return path
+
+
+def extract_editor(archive, directory):
+    executable = directory / archive.stem
+    with zipfile.ZipFile(archive) as source:
+        with source.open(archive.stem) as data, executable.open('wb') as out:
+            shutil.copyfileobj(data, out)
+    executable.chmod(0o755)
+    return executable
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -46,11 +56,7 @@ def main():
     directory = args.directory.resolve()
     directory.mkdir(parents=True, exist_ok=True)
     archive = download('editor', directory)
-    executable = directory / archive.stem
-    with zipfile.ZipFile(archive) as source:
-        with source.open(archive.stem) as data, executable.open('wb') as out:
-            shutil.copyfileobj(data, out)
-    executable.chmod(0o755)
+    executable = extract_editor(archive, directory)
     if args.templates:
         names = {name for key in (args.targets or targets) for name in targets[key]['templates']}
         destination = Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share')) / 'godot/export_templates' / LOCK['template_directory']

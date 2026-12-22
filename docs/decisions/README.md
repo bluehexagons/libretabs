@@ -1,4 +1,7 @@
 # Decision records
+[0032 — Track the latest stable Godot](0032-track-latest-godot.md) moves the
+engine lock to the newest stable release instead of holding an older one.
+
 [0031 — Electric bass practice](0031-electric-bass-practice.md) adds four-string tablature and ties the practice preset to the bass tuner profile.
 
 [0028 — Saved settings and manual learning progress](0028-settings-and-manual-learning-progress.md)

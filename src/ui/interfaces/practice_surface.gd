@@ -17,7 +17,6 @@ static func build(app: Control) -> void:
 	app.scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	app.scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	app.scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	app.scroll.follow_focus = true
 	app.root_box.add_child(app.scroll)
 	var margin: MarginContainer = MarginContainer.new()
 	app.content_margin = margin
@@ -159,6 +158,7 @@ static func build(app: Control) -> void:
 	app.panel.move_child(app.song_shelf, 0)
 	app.song_shelf.configure(app)
 	app.song_shelf.hide()
+	app.get_viewport().gui_focus_changed.connect(app.reveal_practice_focus)
 	app.build_drawers()
 	app.build_color_legend(app.drawers["HELP"] as VBoxContainer)
 	app.drawers["MENU_HELP_APP"].add_child(app.button("LAST_STATUS", func() -> void:

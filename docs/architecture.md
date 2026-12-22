@@ -9,7 +9,7 @@ Status: Godot retained by owner decision 0005; M0 technical validation remains i
 
 ## Decision summary
 
-Continue with Godot 4.7, typed GDScript and the Compatibility renderer under [decision 0005](decisions/0005-godot-and-appearance.md). Keep the musical core free of scene/node dependencies and platform APIs behind adapters. The owner prioritizes platform support; screen-reader integration is deferred and no longer blocks this stack choice. The technical checks below still describe outstanding validation.
+Continue with Godot, typed GDScript and the Compatibility renderer under [decision 0005](decisions/0005-godot-and-appearance.md), following the newest stable engine release under [decision 0032](decisions/0032-track-latest-godot.md). Keep the musical core free of scene/node dependencies and platform APIs behind adapters. The owner prioritizes platform support; screen-reader integration is deferred and no longer blocks this stack choice. The technical checks below still describe outstanding validation.
 
 This owner-directed choice builds on the evaluated prototype; it does not claim Godot is the easiest notation platform. Godot gives LibreTabs one codebase for a highly custom, responsive practice surface, procedural audio, headless logic tests, and web/desktop exports. Its weak points are browser file exchange, notation libraries, accessibility semantics, and MIDI synthesis. A conventional TypeScript/Tauri app was the original comparison candidate. Decision 0005 retains Godot; no replacement spike is currently planned.
 

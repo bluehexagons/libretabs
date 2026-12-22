@@ -14,8 +14,8 @@ Git. No public release destination is implied by this mapping.
 
 Use `basaltw agent doctor --capability development --json` to check installed
 tools and templates. The project's verifier independently checks the exact
-engine version in `release/toolchain.json`; a healthy host or an automatic Godot
-update does not supersede that pin. Resource import precedes focused GDScript
+engine version in `release/toolchain.json`. When the host has moved to a newer
+stable Godot, move the lock too ([decision 0032](decisions/0032-track-latest-godot.md)). Resource import precedes focused GDScript
 recipes. Run `prepare_export_directory` (or `mkdir -p exports/web`) before the local
 export recipe; Godot does not create a missing destination directory. Managed
 publication stages its own output separately. Distribution builds still use the
@@ -166,8 +166,8 @@ The default is a quick development baseline:
 python3 scripts/verify.py
 ```
 
-It runs all Python and JavaScript unit tests, checks the pinned Godot 4.7.2
-engine, imports the project, runs the core algorithms and deliberate assertion
+It runs all Python and JavaScript unit tests, checks the engine against the
+build locked in `release/toolchain.json`, imports the project, runs the core algorithms and deliberate assertion
 failure, boots the app, and checks whitespace. Each command prints its name and
 elapsed time; the final result identifies the suites that ran.
 

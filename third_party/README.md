@@ -13,7 +13,7 @@ Also record transitive code and asset licenses, redistribution restrictions, sup
 
 | Component | Source / exact pin | License / notices | Modifications / used paths |
 | --- | --- | --- | --- |
-| Godot | Engine `4.7.2.stable.official.ed1daf0bf`; matching managed web templates | MIT; in-app engine license and engine-provided copyright/dependency notices | Unmodified runtime/toolchain; not vendored in Git |
+| Godot | Engine `4.8.stable.official.6b1d9928d` (2026-12-21); matching official templates | MIT; in-app engine license and engine-provided copyright/dependency notices | Unmodified runtime/toolchain; not vendored in Git |
 | Bravura | https://github.com/steinbergmedia/bravura at `37b194378b710cc40e406ab6c4b07608bb9548ae` | SIL OFL 1.1; copyright and reserved font name in `assets/fonts/Bravura-LICENSE.txt` | Unmodified `redist/otf/Bravura.otf` at `assets/fonts/Bravura.otf`; musical glyphs only |
 
 Godot's built-in UI font and transitive runtime libraries remain part of the
@@ -44,14 +44,13 @@ package includes engine-generated notices and the font/content license files.
 The optional butler/gh promotion tools run locally or in CI and are not bundled;
 no itch.io SDK or network dependency is added to the application.
 
-The Godot Linux download archive is pinned to SHA-256
-`cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4`.
-The extracted managed engine SHA-256 is
-`8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e`.
-See the M0 evidence record for web template checksums and environment details.
+The Godot Linux editor and template archives are pinned by the SHA-256 values in
+`release/toolchain.json`, taken from the official release assets. The M0 evidence
+record retains the checksums and environment of earlier engine builds.
 
 The Web HTML shell at `src/platform/web_shell.html` is Godot's `godot.html`
-from the pinned `web_release.zip` (SHA-256 recorded in M0 evidence), under MIT.
+from the pinned `web_release.zip`, under MIT. It was first taken from 4.7.2; the
+4.8 template is byte-identical.
 Modifications omit the optional uncached splash-image `src` and wait for initial
 service-worker activation/control before starting the application, with a bounded
 online-only fallback when registration is unavailable. This avoids failed offline
