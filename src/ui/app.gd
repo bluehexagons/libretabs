@@ -455,7 +455,8 @@ func _ready() -> void:
 
 func pass_scroll_input(node: Node) -> void:
 	if node is OptionButton:
-		node.clip_text = true
+		# Toolbar pickers grow to their caption instead of cutting it.
+		if node not in quick_music_layout: node.clip_text = true
 		node.add_child(OptionMenuFit.new())
 	if node is Control and not node is ScrollContainer and not node is Range and not node is LineEdit:
 		if node.mouse_filter == Control.MOUSE_FILTER_STOP: node.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1323,12 +1324,9 @@ func build_drawers() -> void:
 	current_learning_check.custom_minimum_size.y = 48
 	current_learning_check.toggled.connect(func(enabled: bool) -> void: mark_learned(current_learning_id, enabled))
 	catalog_filter_panel.add_child(current_learning_check)
-	catalog_search = LineEdit.new()
-	catalog_search.clear_button_enabled = true
-	catalog_search.max_length = 128
+	catalog_search = SongSearchField.new()
 	catalog_search.right_icon = UIIcons.get_tinted_icon("SONG_SEARCH", UIAppearance.color("ink", dark_mode, appearance_mode == "midnight"))
 	catalog_search.add_theme_color_override("font_placeholder_color", UIAppearance.color("muted", dark_mode, appearance_mode == "midnight"))
-	catalog_search.placeholder_text = tr("SONG_CATALOG_SEARCH_PLACEHOLDER")
 	catalog_search.custom_minimum_size.y = 56
 	catalog_search.text_changed.connect(func(_value: String) -> void: refresh_song_catalog())
 	catalog_search.text_submitted.connect(func(_query: String) -> void:
@@ -1777,7 +1775,7 @@ func settings_group(parent: Node, key: String, icon_key: String) -> SettingsGrou
 
 func build_display_menu() -> void:
 	var display: VBoxContainer = section("DISPLAY")
-	display.add_theme_constant_override("separation", 10)
+	display.add_theme_constant_override("separation", 8)
 	var readability: SettingsGroup = settings_group(display, "DISPLAY_READABILITY", "SCORE_VIEW")
 	scale_picker = CaptionOption.new()
 	scale_picker.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -2331,6 +2329,10 @@ func build_music_layout_controls(parent: Control, quick: bool) -> void:
 		var picker: OptionButton = CaptionOption.new()
 		picker.custom_minimum_size = Vector2(220 if quick else 0, 48 if not quick else 56)
 		picker.fit_to_longest_item = false
+		# The toolbar has room to grow sideways, and height there comes from the music.
+		if quick:
+			picker.autowrap_mode = TextServer.AUTOWRAP_OFF
+			picker.clip_text = false
 		picker.tooltip_text = tr("MUSIC_" + key.to_upper() + "_HELP")
 		if key == "lines":
 			if quick: picker.add_icon_item(UIIcons.get_icon("VIEW_SCROLL"), tr("VIEW_SCROLL"))
@@ -2406,6 +2408,7 @@ func rebuild_notation_rows_editor() -> void:
 		row.add_child(header)
 		var order: Label = label("NOTATION_ROW_NUMBER", 18)
 		order.text = tr("NOTATION_ROW_NUMBER") % (index + 1)
+		order.autowrap_mode = TextServer.AUTOWRAP_OFF
 		order.custom_minimum_size.x = 72
 		order.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		header.add_child(order)

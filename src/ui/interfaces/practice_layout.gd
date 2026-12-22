@@ -315,6 +315,27 @@ static func fit_drawer_header(app: Control) -> void:
 	var short_drawer: bool = app.drawer.size.y < 440 and app.opened_drawer != "WELCOME"
 	app.drawer_title.autowrap_mode = TextServer.AUTOWRAP_OFF if short_drawer else TextServer.AUTOWRAP_WORD_SMART
 	app.drawer_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if short_drawer else TextServer.OVERRUN_NO_TRIMMING
+	place_drawer_title(app, width, short_drawer)
+
+static func place_drawer_title(app: Control, width: float, short_drawer: bool) -> void:
+	var title: Label = app.drawer_title
+	var header: Control = app.menu_back.get_parent()
+	var room: float = width - app.drawer.get_theme_stylebox("panel").get_minimum_size().x
+	for action: Button in [app.menu_back, app.menu_close]:
+		if action.visible: room -= action.get_combined_minimum_size().x + header.get_theme_constant("separation")
+	var font: Font = title.get_theme_font("font")
+	var font_size: int = title.get_theme_font_size("font_size")
+	var longest: float = 0
+	for word: String in title.text.split(" "):
+		longest = maxf(longest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	# Between large buttons a title can break inside a word or grow very tall.
+	# Give it the whole width on its own row, unless the drawer is too short.
+	var stacked: bool = not short_drawer and (longest > room or font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room * 2)
+	var holder: Control = app.drawer_column if stacked else header
+	if title.get_parent() != holder:
+		title.reparent(holder)
+		holder.move_child(title, 1)
+	app.menu_close.size_flags_horizontal = (Control.SIZE_EXPAND | Control.SIZE_SHRINK_END) if stacked else Control.SIZE_FILL
 
 static func repeat_in_header(app: Control) -> bool:
 	return app.tight_controls and app.size.x < 600 and not app.tv_active

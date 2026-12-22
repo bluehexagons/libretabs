@@ -80,3 +80,22 @@ the LAN site from `39b3286`. The release workflow, not run since the move to
 deployment off
 ([run 51057137607](https://github.com/bluehexagons/libretabs/actions/runs/51057137607)).
 Nothing was released, and the built packages were not downloaded or launched.
+
+## Cut-off and cosmetic text — 2026-12-22
+
+Every drawer and practice layout was rendered at seven sizes, from 320×568 with
+150% text to 1920×1080, and checked for clipped or mid-word text.
+
+- Narrow phones show **Search** where "Title or composer" does not fit.
+- Closed dropdowns wrap long choices. Drawer titles move below Back and Close
+  when they would break inside a word.
+- The pinned song list wraps names on screens at least 600 px tall and ends them
+  with an ellipsis on shorter ones. "Current" now leads the current song's name.
+- The toolbar shows "Smooth scrolling" and "Spacing: 100%" whole.
+- The lettering choices are now **Rounded** and **Simple**.
+- **Capture & overlay** showed `CAPTURE_BACKGROUND` instead of its label. The
+  earlier translation cleanup removed a key that the code composes at run time.
+  UI smoke now fails on any caption that reads as a raw key.
+
+The full gate and the UI audits passed. These are software renders on the managed
+VM; no phone or other client device was tested.

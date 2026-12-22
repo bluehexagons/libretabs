@@ -139,6 +139,9 @@ msgstr "Search songs"
 msgid "SONG_CATALOG_SEARCH_PLACEHOLDER"
 msgstr "Title or composer"
 
+msgid "SONG_CATALOG_SEARCH_SHORT"
+msgstr "Search"
+
 msgid "SONG_FILTERS_SHOW"
 msgstr "Show filters & sort"
 
@@ -1082,10 +1085,10 @@ msgid "FONT_CHOICE"
 msgstr "Lettering"
 
 msgid "FONT_ROUNDED"
-msgstr "Rounded · Nunito"
+msgstr "Rounded"
 
 msgid "FONT_SIMPLE"
-msgstr "Simple · standard"
+msgstr "Simple"
 
 msgid "CONTROL_POSITION"
 msgstr "Player control location"
@@ -1257,6 +1260,9 @@ msgstr "Open capture view"
 
 msgid "CAPTURE_NOTATION"
 msgstr "Music to show"
+
+msgid "CAPTURE_BACKGROUND"
+msgstr "Background around the score"
 
 msgid "CAPTURE_TRANSPARENT"
 msgstr "Transparent (browser capture)"
@@ -2422,7 +2428,7 @@ msgid "SONGS_UNPIN"
 msgstr "Unpin"
 
 msgid "SONG_PINNED_CURRENT"
-msgstr "%s · Current"
+msgstr "Current · %s"
 
 msgid "NOTE_STYLES"
 msgstr "Note highlights"

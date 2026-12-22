@@ -55,6 +55,26 @@ func check_notices(app: Control) -> void:
 	for _frame: int in range(3): await process_frame
 	check(notice_dialogs(app).is_empty(), "Escape dismisses notices for good, even after a resize")
 
+# A missing translation shows its key. Some keys are composed at run time, so
+# read what the built interface says instead of searching the source for them.
+func raw_keys(node: Node, key: RegEx, found: PackedStringArray) -> void:
+	var captions: PackedStringArray = []
+	if node is Label or node is Button: captions.append(node.text)
+	if node is LineEdit: captions.append(node.placeholder_text)
+	if node is Control: captions.append(node.tooltip_text)
+	if node is OptionButton:
+		for index: int in range(node.item_count): captions.append(node.get_item_text(index))
+	for caption: String in captions:
+		if key.search(node.atr(caption)) != null and caption not in found: found.append(caption)
+	for child: Node in node.get_children(): raw_keys(child, key, found)
+
+func check_captions(app: Control) -> void:
+	var key: RegEx = RegEx.create_from_string("^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$")
+	var found: PackedStringArray = []
+	raw_keys(app, key, found)
+	for drawer: Node in app.get("drawers").values(): raw_keys(drawer, key, found)
+	check(found.is_empty(), "every built caption is translated, not a raw key: %s" % [found])
+
 func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
@@ -410,6 +430,7 @@ func run() -> void:
 		var viewport: Rect2 = Rect2(Vector2.ZERO, root.size)
 		check(viewport.encloses(shelf.get_global_rect()) and viewport.encloses(app.get("score_frame").get_global_rect()), "pinned browser and music fit %s shelf=%s score=%s root=%s" % [config, shelf.get_global_rect(), app.get("score_frame").get_global_rect(), app.get("root_box").get_global_rect()])
 		check(shelf.songs[0].size.y >= 44 and app.get("play_button").is_visible_in_tree(), "compact songs retain touch targets and playback")
+		check(shelf.scroller.size.y >= shelf.song_rows[app.get("active_library")].size.y, "the current song's whole name fits the pinned list %s" % [config])
 	root.size = Vector2i(1280, 800)
 	app.call("apply_scale", 1.0)
 	await settle(app)
@@ -595,12 +616,15 @@ func run() -> void:
 	root.size = Vector2i(1280, 800)
 	app.call("apply_scale", 1.0)
 	await settle(app)
+	for picker: OptionButton in app.get("quick_music_layout"):
+		check(picker.is_visible_in_tree() and not picker.clip_text and picker.size.y <= 56, "toolbar picker shows %s whole on one line" % picker.text)
 	check(app.get("song").source.bytes_copy() == source, "practice actions preserve exact source MIDI")
 	var speed_audit: RefCounted = load("res://tests/helpers/speed_controls.gd").new()
 	await speed_audit.run(app, self, Callable(self, "settle"))
 	checks += speed_audit.checks
 	failures += speed_audit.failures
 	await check_notices(app)
+	check_captions(app)
 	# Only web `?trace` sessions publish this, so read it here to catch renamed state.
 	var trace: Dictionary = TraceEvidence.collect(app)
 	check(trace.tick == app.get("source_tick") and JSON.parse_string(JSON.stringify(trace)) is Dictionary, "browser trace evidence reads the live interface")

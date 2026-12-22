@@ -20,11 +20,8 @@ func configure(application: Control) -> void:
 	add_child(column)
 	var actions: HBoxContainer = HBoxContainer.new()
 	column.add_child(actions)
-	search = LineEdit.new()
-	search.placeholder_text = tr("SONG_CATALOG_SEARCH_PLACEHOLDER")
+	search = SongSearchField.new()
 	search.tooltip_text = tr("SONG_CATALOG_SEARCH_PLACEHOLDER")
-	search.clear_button_enabled = true
-	search.max_length = 128
 	search.add_theme_constant_override("minimum_character_width", 1)
 	search.custom_minimum_size.y = 48
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -50,12 +47,11 @@ func configure(application: Control) -> void:
 		item.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		item.custom_minimum_size.y = 48
 		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		item.clip_text = true
-		item.autowrap_mode = TextServer.AUTOWRAP_OFF
 		item.tooltip_text = tr("SONG_TRY_HELP") % tr(str(entry.title_key))
 		var row: HBoxContainer = HBoxContainer.new()
 		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.set_meta("input_actions", true)
+		row.resized.connect(fit_scroller)
 		row.add_theme_constant_override("separation", 2)
 		grid.add_child(row)
 		row.add_child(item)
@@ -83,11 +79,30 @@ func configure(application: Control) -> void:
 func arrange() -> void:
 	if app == null: return
 	var factor: float = app.theme.default_font_size / 20.0
-	grid.columns = maxi(1, floori(minf(size.x, app.size.x - 32) / (240 * factor)))
-	# On short screens retain one complete touch row and the music below it.
-	scroller.custom_minimum_size.y = 52 if app.size.y < 600 else 104
+	grid.columns = maxi(1, floori(minf(size.x, app.size.x - 32) / (320 * factor)))
+	# A wrapped name needs height that a short screen owes to the music.
+	var wrap: bool = app.size.y >= 600
+	for item: Button in songs.values():
+		item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+		item.clip_text = not wrap
+		item.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap else TextServer.OVERRUN_TRIM_ELLIPSIS
+	fit_scroller()
 	search.add_theme_color_override("font_placeholder_color", UIAppearance.color("muted", app.dark_mode, app.appearance_mode == "midnight"))
 	add_theme_stylebox_override("panel", UIAppearance.panel_style(app.dark_mode, 4, app.appearance_mode == "midnight"))
+
+# Short screens keep one row. Taller ones keep two at ordinary text sizes.
+# Neither cuts the current song's row.
+func fit_scroller() -> void:
+	if app == null: return
+	var tall: bool = app.size.y >= 600
+	var height: float = 104 if tall else 52
+	var shown: Array = song_rows.values().filter(func(row: Control) -> bool: return row.visible)
+	if tall and shown.size() > grid.columns:
+		var pair: float = shown[0].size.y + shown[grid.columns].size.y + grid.get_theme_constant("v_separation")
+		if pair <= 120: height = maxf(height, pair)
+	var current: Control = song_rows.get(app.active_library)
+	if current != null and current.visible: height = maxf(height, current.size.y)
+	scroller.custom_minimum_size.y = height
 
 func filter_songs() -> void:
 	var query: String = search.text.strip_edges().to_lower()
@@ -106,3 +121,4 @@ func update_current() -> void:
 		item.disabled = app.importer != null
 		details[index].disabled = app.importer != null
 		item.set_meta("hover_caption", tr("SONG_TRY_HELP") % name_text)
+	fit_scroller()
