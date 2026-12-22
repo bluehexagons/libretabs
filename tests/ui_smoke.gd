@@ -598,6 +598,9 @@ func run() -> void:
 	checks += speed_audit.checks
 	failures += speed_audit.failures
 	await check_notices(app)
+	# Only web `?trace` sessions publish this, so read it here to catch renamed state.
+	var trace: Dictionary = TraceEvidence.collect(app)
+	check(trace.tick == app.get("source_tick") and JSON.parse_string(JSON.stringify(trace)) is Dictionary, "browser trace evidence reads the live interface")
 	app.queue_free()
 	await process_frame
 	print("UI smoke: %d checks, %d failures" % [checks, failures])
