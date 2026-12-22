@@ -41,30 +41,38 @@ func warn(code: String) -> void:
 	if not diagnostics.has(code):
 		diagnostics.append(code)
 
-func seconds_at(tick: float) -> float:
+# Playback and drawing convert every note, so tempo changes are summed once and
+# searched rather than walked each time.
+var _clock: Array = []
+var _clock_division: int = 0
+var _clock_ticks: PackedFloat64Array
+var _clock_seconds: PackedFloat64Array
+var _clock_tempos: PackedFloat64Array
+
+func _index_tempos() -> void:
+	if is_same(_clock, tempos) and _clock_division == division and _clock_ticks.size() == tempos.size() + 1: return
+	_clock = tempos
+	_clock_division = division
+	_clock_ticks = PackedFloat64Array([0.0])
+	_clock_seconds = PackedFloat64Array([0.0])
+	_clock_tempos = PackedFloat64Array([500000.0])
 	var total: float = 0.0
-	var previous: float = 0.0
-	var tempo: float = 500000.0
 	for change: Dictionary in tempos:
-		if float(change.tick) > tick:
-			break
-		total += (float(change.tick) - previous) * tempo / (division * 1000000.0)
-		previous = float(change.tick)
-		tempo = float(change.tempo)
-	return total + (tick - previous) * tempo / (division * 1000000.0)
+		var index: int = _clock_ticks.size() - 1
+		total += (float(change.tick) - _clock_ticks[index]) * _clock_tempos[index] / (division * 1000000.0)
+		_clock_ticks.append(float(change.tick))
+		_clock_seconds.append(total)
+		_clock_tempos.append(float(change.tempo))
+
+func seconds_at(tick: float) -> float:
+	_index_tempos()
+	var index: int = maxi(0, _clock_ticks.bsearch(tick, false) - 1)
+	return _clock_seconds[index] + (tick - _clock_ticks[index]) * _clock_tempos[index] / (division * 1000000.0)
 
 func tick_at(seconds: float) -> float:
-	var elapsed: float = 0.0
-	var previous: float = 0.0
-	var tempo: float = 500000.0
-	for change: Dictionary in tempos:
-		var duration: float = (float(change.tick) - previous) * tempo / (division * 1000000.0)
-		if elapsed + duration > seconds:
-			break
-		elapsed += duration
-		previous = float(change.tick)
-		tempo = float(change.tempo)
-	return previous + (seconds - elapsed) * division * 1000000.0 / tempo
+	_index_tempos()
+	var index: int = maxi(0, _clock_seconds.bsearch(seconds, false) - 1)
+	return _clock_ticks[index] + (seconds - _clock_seconds[index]) * division * 1000000.0 / _clock_tempos[index]
 
 func measure_at(tick: float) -> int:
 	for index: int in range(measures.size()):

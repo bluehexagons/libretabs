@@ -313,6 +313,13 @@ func _initialize() -> void:
 	check(is_equal_approx(tempo.seconds_at(7680), 11.2), "piecewise tempo conversion")
 	for tick: int in range(0, 7681, 7):
 		check(absf(tempo.tick_at(tempo.seconds_at(tick)) - tick) < 0.00001, "tempo map inverse")
+	var mapped: SongDocument = SongDocument.new()
+	check(is_equal_approx(mapped.seconds_at(960), 1.0), "a song without tempo changes plays at 120 BPM")
+	mapped.tempos.append({"tick": 960, "tempo": 1000000})
+	mapped.tempos.append({"tick": 960, "tempo": 250000})
+	check(is_equal_approx(mapped.seconds_at(1920), 1.5) and is_equal_approx(mapped.tick_at(1.5), 1920), "added tempo changes apply, and the last at a tick wins")
+	mapped.tempos = [{"tick": 0, "tempo": 1000000}, {"tick": 480, "tempo": 500000}]
+	check(is_equal_approx(mapped.seconds_at(960), 1.5) and is_equal_approx(mapped.seconds_at(-480), -0.5), "a replaced tempo list is read again")
 	var projection: TabProjection = TabProjection.new()
 	projection.build(song, 0)
 	check(projection.placed == 15 and projection.eligible == 15, "fixture placement coverage")
@@ -326,6 +333,16 @@ func _initialize() -> void:
 		if projection.placements.has(note.id):
 			var p: Dictionary = projection.placements[note.id]
 			check(TabProjection.TUNING[6 - int(p.string)] + int(p.fret) == int(note.pitch), "fret reproduces source pitch")
+	var strummed: SongDocument = SongDocument.new()
+	for chord: int in range(3):
+		for index: int in range(6):
+			strummed.notes.append({"id": "%d" % (chord * 6 + index), "part": 0, "pitch": [40, 47, 52, 56, 59, 64][index], "start": chord * 480, "end": (chord + 1) * 480})
+	for style: String in [TabProjection.PICK, TabProjection.FINGER]:
+		projection.build(strummed, 0, style)
+		var first_shape: Array = strummed.notes.slice(0, 6).map(func(note: Dictionary) -> Variant: return projection.placements.get(note.id, {}).get("string"))
+		var last_shape: Array = strummed.notes.slice(12, 18).map(func(note: Dictionary) -> Variant: return projection.placements.get(note.id, {}).get("string"))
+		check(projection.placed > 0 and first_shape == last_shape, "a repeated chord keeps one shape")
+		check(projection.placements.get("0", {}).get("end") != projection.placements.get("12", {}).get("end"), "repeated chords do not share placement records")
 	var bass_song: SongDocument = SongDocument.new()
 	var bass_pitches: Array[int] = [28, 33, 38, 43, 63, 64, 27]
 	for index: int in range(bass_pitches.size()):

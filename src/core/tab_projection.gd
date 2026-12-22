@@ -108,6 +108,7 @@ func build_onsets(song: SongDocument, part: int, finger_style: bool) -> void:
 		groups[tick].append(note)
 	order.sort()
 	var active: Array[Dictionary] = []
+	var known_shapes: Dictionary = {}
 	for tick: int in order:
 		var occupied: Array[int] = []
 		var held_frets: Array[int] = []
@@ -119,8 +120,7 @@ func build_onsets(song: SongDocument, part: int, finger_style: bool) -> void:
 			if int(held.fret) > 0: held_frets.append(int(held.fret))
 		active = still_active
 		var notes: Array = groups[tick]
-		var shape: Dictionary = best_chord_shape(notes, finger_style, occupied, held_frets)
-		var assigned: Dictionary = shape.get("placements", {})
+		var assigned: Dictionary = shape_placements(notes, finger_style, occupied, held_frets, known_shapes)
 		for note: Dictionary in notes:
 			var id: Variant = note.id
 			if assigned.has(id):
@@ -144,6 +144,22 @@ func build_onsets(song: SongDocument, part: int, finger_style: bool) -> void:
 		mute_marks += mutes.size()
 		strums.append({"tick": tick, "first_string": strum_strings.front(), "last_string": strum_strings.back(), "mutes": mutes})
 
+# Strummed songs repeat the same chords, and each search is costly. A chord with
+# the same pitches under the same held notes keeps the shape found the first time.
+func shape_placements(notes: Array, finger_style: bool, occupied: Array[int], held_frets: Array[int], known_shapes: Dictionary) -> Dictionary:
+	var pitches: Array = notes.map(func(note: Dictionary) -> int: return int(note.pitch))
+	var key: String = str([pitches, occupied, held_frets])
+	if not known_shapes.has(key):
+		var found: Dictionary = best_chord_shape(notes, finger_style, occupied, held_frets).get("placements", {})
+		var by_position: Dictionary = {}
+		for index: int in range(notes.size()):
+			if found.has(notes[index].id): by_position[index] = found[notes[index].id]
+		known_shapes[key] = by_position
+	var assigned: Dictionary = {}
+	for index: int in known_shapes[key]:
+		assigned[notes[index].id] = known_shapes[key][index].duplicate()
+	return assigned
+
 func best_chord_shape(notes: Array, finger_style: bool, reserved_strings: Array = [], reserved_frets: Array = []) -> Dictionary:
 	if notes.size() == 1:
 		var note: Dictionary = notes[0]
@@ -157,7 +173,7 @@ func best_chord_shape(notes: Array, finger_style: bool, reserved_strings: Array 
 		var frets: Array = reserved_frets.duplicate()
 		if int(best_single.get("fret", 0)) > 0: frets.append(best_single.fret)
 		return {} if best_single.is_empty() else {"placements": {note.id: best_single}, "frets": frets, "roles": {}, "signature": "%02d:%s;" % [best_single.string, str(note.id)], "mutes": 0}
-	var states: Array[Dictionary] = [{"placements": {}, "frets": reserved_frets.duplicate(), "roles": {}, "signature": ""}]
+	var states: Array[Dictionary] = [{"placements": {}, "frets": reserved_frets.duplicate(), "roles": {}, "signature": "", "cost": 0}]
 	for string_number: int in range(1, 7):
 		if reserved_strings.has(string_number): continue
 		var expanded: Array[Dictionary] = []
@@ -170,12 +186,17 @@ func best_chord_shape(notes: Array, finger_style: bool, reserved_strings: Array 
 				if finger_style and state.roles.has(role): continue
 				var fret: int = int(note.pitch) - TUNING[6 - string_number]
 				if fret < 0 or fret > MAX_FRET: continue
-				var next: Dictionary = state.duplicate(true)
+				var frets: Array = state.frets.duplicate()
+				if fret > 0: frets.append(fret)
+				if fret_span(frets) > 4: continue
+				# Placements are never changed once made, so states can share them.
+				var next: Dictionary = {"placements": state.placements.duplicate(), "frets": frets, "roles": state.roles, "signature": state.signature + "%02d:%s;" % [string_number, str(id)]}
 				next.placements[id] = {"string": string_number, "fret": fret}
-				if finger_style: next.roles[role] = true
-				if fret > 0: next.frets.append(fret)
-				if fret_span(next.frets) > 4: continue
-				next.signature += "%02d:%s;" % [string_number, str(id)]
+				if finger_style:
+					next.roles = state.roles.duplicate()
+					next.roles[role] = true
+				# Sorting compares each state many times; work its cost out once.
+				next["cost"] = comfort_cost(next)
 				expanded.append(next)
 		expanded.sort_custom(chord_state_before)
 		if expanded.size() > MAX_CHORD_STATES: expanded.resize(MAX_CHORD_STATES)
@@ -225,9 +246,7 @@ func comfort_cost(shape: Dictionary) -> int:
 
 func chord_state_before(a: Dictionary, b: Dictionary) -> bool:
 	if a.placements.size() != b.placements.size(): return a.placements.size() > b.placements.size()
-	var a_cost: int = comfort_cost(a)
-	var b_cost: int = comfort_cost(b)
-	if a_cost != b_cost: return a_cost < b_cost
+	if a.cost != b.cost: return a.cost < b.cost
 	return String(a.signature) < String(b.signature)
 
 func chord_shape_before(a: Dictionary, b: Dictionary, notes: Array, finger_style: bool) -> bool:
@@ -236,9 +255,7 @@ func chord_shape_before(a: Dictionary, b: Dictionary, notes: Array, finger_style
 		var a_outer: int = outer_voice_count(a.placements, notes)
 		var b_outer: int = outer_voice_count(b.placements, notes)
 		if a_outer != b_outer: return a_outer > b_outer
-	var a_cost: int = comfort_cost(a)
-	var b_cost: int = comfort_cost(b)
-	if a_cost != b_cost: return a_cost < b_cost
+	if a.cost != b.cost: return a.cost < b.cost
 	return String(a.signature) < String(b.signature)
 
 func outer_voice_count(values: Dictionary, notes: Array) -> int:
