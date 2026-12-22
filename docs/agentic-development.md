@@ -291,9 +291,7 @@ source; the generated local guide may contain the discovered URL. Omit
 single player publication. Public Pages builds continue bundling their players
 through the release workflow.
 
-The September 2026 planning inventory reported desktop and web templates;
-recheck rather than assuming that historical result still applies. Before
-publishing a web-facing slice, run the quick baseline and the affected suites
+Before publishing a web-facing slice, run the quick baseline and the affected suites
 from the table above, then use the managed export:
 
 ```bash

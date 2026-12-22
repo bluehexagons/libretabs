@@ -55,3 +55,21 @@ were republished from `ca3e112` and passed publication verification. In headless
 Chromium on the VM, the guide's **Open player** link loaded the player
 cross-origin isolated, and it played without audio underruns or console errors.
 No client device was tested, and no release was published.
+
+## Importer and large-file check — 2026-12-22
+
+About 6,000 files, damaged copies of the bundled MIDI and hand-built extremes
+within the import limits, were run through the importer and the derived views.
+None crashed, hung or raised a script error. Some accepted files stalled:
+
+| Case | Before | After |
+| --- | --- | --- |
+| Pick-friendly view of 340 six-note strums | 18 s | 0.03 s |
+| Play with 4,000 tempo changes | 4 s | 0.05 s |
+| Pick-friendly view of one 256-note chord | 34 s | 6 s |
+
+Chord search now works each cost out once and reuses the shape for a repeated
+chord. Its placements matched the previous code in 934 comparisons, though
+without the 256-note chord. Tempo conversion searches a running total instead of
+walking the tempo list. The single giant chord is not playable music and was
+left slow. Timings are headless on the managed VM; browsers are slower.

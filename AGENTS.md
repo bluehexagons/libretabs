@@ -71,7 +71,8 @@ republish without asking.
 
 - After integrating into `main` anything the site serves (`src/`, `content/`,
   `assets/`, `i18n/`, `addons/`, `third_party/`, `site/`, `project.godot`,
-  `export_presets.cfg`, the platform bridges or the engine version), verify it,
+  `export_presets.cfg`, the platform bridges, the export or site build scripts
+  or the engine version), verify it,
   then republish with the
   [preview commands](docs/agentic-development.md#web-export-and-shared-preview)
   before handing off. Changes only to documentation, tests or CI need no refresh.
