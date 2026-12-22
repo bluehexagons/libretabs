@@ -67,6 +67,28 @@ func _ready() -> void:
 		dialog.file_selected.connect(_desktop_file)
 		dialog.canceled.connect(func() -> void: picked.emit("", PackedByteArray(), "CANCELLED"))
 		add_child(dialog)
+		fit_window_to_screen()
+
+# The project window is taller than a small laptop screen, which would open the
+# practice controls out of reach. A window that already fits stays where it is.
+func fit_window_to_screen() -> void:
+	var window: Window = get_window()
+	if window.mode != Window.MODE_WINDOWED: return
+	var usable: Rect2i = DisplayServer.screen_get_usable_rect(window.current_screen)
+	var fitted: Rect2i = fitted_window(window.size, usable, window.get_size_with_decorations() - window.size)
+	if fitted.size == window.size: return
+	window.size = fitted.size
+	window.position = fitted.position
+
+# Returns the client area to use. Allow for a title bar even before the window
+# manager has reported one.
+static func fitted_window(size: Vector2i, usable: Rect2i, decorations: Vector2i) -> Rect2i:
+	var frame: Vector2i = Vector2i(maxi(0, decorations.x), maxi(40, decorations.y))
+	var room: Vector2i = usable.size - frame
+	if room.x <= 0 or room.y <= 0: return Rect2i(usable.position, size)
+	var fitted: Vector2i = size.min(room)
+	var spare: Vector2i = room - fitted
+	return Rect2i(usable.position + Vector2i(spare.x / 2, spare.y / 2 + frame.y), fitted)
 
 func is_fullscreen() -> bool:
 	if web != null: return bool(web.isFullscreen())

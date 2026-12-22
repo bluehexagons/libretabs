@@ -30,6 +30,12 @@ func _initialize() -> void:
 		check(false, "intentional test-runner failure")
 		quit(1)
 		return
+	var laptop: Rect2i = Rect2i(0, 0, 1366, 728)
+	var fitted: Rect2i = HostAdapter.fitted_window(Vector2i(1100, 850), laptop, Vector2i(2, 32))
+	check(fitted.size == Vector2i(1100, 688) and laptop.encloses(fitted), "a desktop window taller than the screen shrinks to fit: %s" % fitted)
+	check(HostAdapter.fitted_window(Vector2i(1100, 850), Rect2i(0, 0, 1920, 1032), Vector2i(2, 32)).size == Vector2i(1100, 850), "a desktop window that fits keeps its size")
+	check(HostAdapter.fitted_window(Vector2i(1100, 850), Rect2i(0, 0, 1280, 800), Vector2i.ZERO).size == Vector2i(1100, 760), "an unreported title bar still gets room")
+	check(HostAdapter.fitted_window(Vector2i(1100, 850), Rect2i(), Vector2i.ZERO).size == Vector2i(1100, 850), "an unknown screen size leaves the window alone")
 	check(PracticeAudio.refill_frames(4095, 4095, true, false) == 662, "preview queues 30 ms instead of a full ring")
 	check(PracticeAudio.refill_frames(4095, 3433, true, false) == 0, "full target queues no extra latency")
 	check(PracticeAudio.refill_frames(4095, 3500, true, false) == 67, "preview replenishes only consumed frames")

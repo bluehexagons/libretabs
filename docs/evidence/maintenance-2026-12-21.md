@@ -99,3 +99,13 @@ Every drawer and practice layout was rendered at seven sizes, from 320×568 with
 
 The full gate and the UI audits passed. These are software renders on the managed
 VM; no phone or other client device was tested.
+
+## Release check — 2026-12-22
+
+The desktop window was always 1100×850, so on a 1280×800 or 1366×768 screen the
+playback controls opened off screen. The app now shrinks and centers a window
+that does not fit. A locally built Linux package was checked on virtual
+1366×768, 1280×800 and 1920×1080 screens. Windows behavior is untested.
+
+A second audit of the removed translations found no other label the code still
+composes.
