@@ -2,7 +2,7 @@
 
 To use the current player, start with the [user guide](user-guide.md).
 
-Snapshot date: 2026-12-21. Current phase: evaluating public **prototype releases**.
+Snapshot date: 2026-12-22. Current phase: evaluating public **prototype releases**.
 
 The [evidence records](evidence/README.md) are dated snapshots. This handoff is
 the current summary; older measurements remain useful for their stated scope.
@@ -10,9 +10,10 @@ the current summary; older measurements remain useful for their stated scope.
 ## Current outcome
 
 The project now builds with Godot 4.8 and follows the newest stable engine
-([decision 0032](decisions/0032-track-latest-godot.md)). The published
-prereleases and the browser and device observations below come from 4.7.2
-builds; they are not evidence for 4.8.
+([decision 0032](decisions/0032-track-latest-godot.md)). Prereleases through
+prototype.21 and the browser and device observations below come from 4.7.2
+builds; they are not evidence for 4.8. Prototype.22 is the first 4.8 release,
+with [bounded checks](evidence/release-2026-12-22.md).
 
 LibreTabs has a runnable Godot practice player: local MIDI import, project-authored
 examples, synchronized staff/tab, generated audio, count-in, tempo, seeking,
@@ -141,9 +142,10 @@ on the managed network and are not public launch URLs. See the
   Pages. Desktop packages use official release templates, not the editor.
   Checksums, notices, and curated or generated release notes accompany releases.
 - The latest public evaluation prerelease is
-  [`0.0.1-prototype.21`](https://github.com/bluehexagons/libretabs/releases/tag/v0.0.1-prototype.21),
-  published on 2026-11-30. The last prerelease with a recorded review of its
-  downloaded packages is
+  [`0.0.1-prototype.22`](https://github.com/bluehexagons/libretabs/releases/tag/v0.0.1-prototype.22),
+  published on 2026-12-22. Its downloaded Linux package and hosted players pass
+  the [release checks](evidence/release-2026-12-22.md); Windows runtime, phones
+  and audible timing remain open. An earlier, fuller review covers
   [`0.0.1-prototype.19`](https://github.com/bluehexagons/libretabs/releases/tag/v0.0.1-prototype.19),
   published on 2026-10-21 by that workflow. Its web, Windows, Linux, manifest
   and checksum assets pass downloaded-package review. The exact Linux binary
