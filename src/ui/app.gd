@@ -2214,7 +2214,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if studio.modal.visible: return
-		if studio.editing and (not event is InputEventKey or event.keycode != KEY_SPACE): return
+		if studio.editing: return
 		if event is InputEventKey and get_viewport().gui_get_focus_owner() is StudioDivider: return
 		if event is InputEventKey and studio.panels.has("keyboard") and studio.panels.keyboard.tools.keyboard.handle_key(event):
 			get_viewport().set_input_as_handled()

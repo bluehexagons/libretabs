@@ -140,6 +140,26 @@ func run() -> void:
 		check(Rect2(Vector2.ZERO, extent).grow(1).encloses(desk.chrome.play.get_global_rect()), "Play is in bounds %s" % extent)
 		check(app.score_frame.is_visible_in_tree() and app.score_frame.size.y > 55, "score stays visible %s" % extent)
 	check(desk.panels.size() == 4, "desktop restores split tools")
+	root.size = Vector2i(390, 800)
+	await settle(8)
+	desk.arrange()
+	await settle()
+	desk.edit.show_diagram()
+	await settle()
+	desk.replace_tool("mixer", "keyboard")
+	await settle()
+	check(desk.diagram and desk.panels.keyboard.tools == null, "phone diagram uses placeholders")
+	key.keycode = KEY_SPACE
+	for pressed: bool in [true, false]:
+		key.pressed = pressed
+		root.push_input(key)
+	await settle()
+	check(app.audio.playing_practice and desk.editing, "Space plays through the diagram without addressing a hidden piano")
+	app.pause()
+	key.pressed = true
+	desk.finish_edit(true)
+	root.size = Vector2i(1100, 800)
+	await settle(8)
 	desk.chrome.dock_menu()
 	await settle()
 	check(desk.modal.visible and desk.choices.get_child_count() == 4, "all four playback edges available on desktop")

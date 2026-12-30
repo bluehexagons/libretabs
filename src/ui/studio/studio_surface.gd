@@ -496,6 +496,10 @@ func handle_key(event: InputEventKey) -> bool:
 		elif focused: toggle_focus()
 		else: return false
 		return true
+	# A phone's full layout has placeholders, with no playable controls.
+	if editing and event.keycode == KEY_SPACE and is_instance_valid(edit):
+		edit.toggle_play()
+		return true
 	# Shift keeps the existing playable computer-keyboard map intact.
 	if event.keycode == KEY_SLASH:
 		if event.shift_pressed: show_guide(0 if guide_mode == 2 else 2)
