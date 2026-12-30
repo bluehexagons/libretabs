@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 extends Control
 
-var interface_id: String = "classic"
+var interface_id: String = "studio"
+var studio: StudioSurface
 var interface_provider: PracticeInterface = PracticeInterface.new()
 var presentation: PracticePresentation = PracticePresentation.new()
 var interface_choices: Dictionary = {}
@@ -398,12 +399,13 @@ func _ready() -> void:
 		handedness = host.load_display_choice("handedness", ["left", "right"], "right")
 	if persist_preferences: interface_id = host.load_display_choice("interface", PracticeInterfaces.IDS, default_interface())
 	interface_provider = PracticeInterfaces.create(interface_id)
-	startup_help_enabled = host.load_display_choice("startup_help", ["show", "hide"], "show") == "show" if persist_preferences else true
+	var startup: String = host.load_display_choice("startup_help", ["show", "hide"], "first") if persist_preferences else "first"
+	startup_help_enabled = startup == "show" or (startup == "first" and interface_id != "studio")
 	var notation_result: Dictionary = host.load_notation_rows() if persist_preferences else {"rows": NotationRows.defaults(), "status": "ok"}
 	notation_rows.assign(notation_result.rows)
 	notation_rows_load_status = str(notation_result.status)
 	sync_preset_marker()
-	startup_help_pending = startup_help_enabled
+	startup_help_pending = startup_help_enabled or startup == "first"
 	host.motion_changed.connect(apply_motion)
 	host.exported.connect(func(success: bool) -> void: print_status.text = tr("PRINT_SAVED" if success else "PRINT_FAILED"))
 	host.export_cancelled.connect(func() -> void: print_status.text = tr("CANCELLED"))
@@ -431,6 +433,8 @@ func _ready() -> void:
 	capture_view = CaptureView.new()
 	add_child(capture_view)
 	build_capture_toolbar()
+	studio = StudioSurface.new()
+	studio.setup(self)
 	resized.connect(responsive)
 	appearance_mode = host.load_appearance() if persist_preferences else "system"
 	background_style = host.load_display_choice("background_style", ThemeBackdrop.STYLES, "ribbon") if persist_preferences else "ribbon"
@@ -1063,13 +1067,13 @@ func build_ui() -> void:
 	PracticeSurface.build(self)
 
 func default_interface() -> String:
-	var viewport_size: Vector2 = get_viewport_rect().size
-	return "touch" if minf(viewport_size.x, viewport_size.y) < 600 and host.prefers_touch_controls() else "classic"
+	return "studio"
 
 func change_interface(id: String) -> void:
 	if id not in PracticeInterfaces.IDS or id == interface_id: return
 	interface_id = id
 	interface_provider = PracticeInterfaces.create(id)
+	apply_appearance()
 	for choice: String in interface_choices:
 		(interface_choices[choice] as Button).set_pressed_no_signal(choice == id)
 		(interface_choices[choice] as Button).icon = UIIcons.get_icon("INTERFACE_SELECTED" if choice == id else PracticeInterfaces.LABELS[choice])
@@ -1830,6 +1834,7 @@ func build_display_menu() -> void:
 	control_position_picker.select(["left", "top", "right", "bottom"].find(control_position))
 	control_position_picker.item_selected.connect(func(index: int) -> void:
 		control_position = ["left", "top", "right", "bottom"][index]
+		if studio != null and studio.visible: studio.dock_at(control_position)
 		responsive()
 		if persist_preferences and not host.save_display_choice("control_position", control_position): set_status("STORAGE_SESSION"))
 	control_position_picker.tooltip_text = tr("CONTROL_LAYOUT_HELP")
@@ -2051,6 +2056,7 @@ func enter_capture() -> void:
 	capture_view.placement = capture_choice("capture_position")
 	capture_view.configure(score, title, dark_mode, appearance_mode == "midnight")
 	capture_active = true
+	studio.sync()
 	root_box.hide()
 	tv_controls_layer.hide()
 	tv_edge.hide()
@@ -2175,6 +2181,7 @@ func close_menu() -> void:
 	drawer.hide()
 	menu_overlay.hide()
 	if is_instance_valid(previous_focus) and previous_focus.is_visible_in_tree(): previous_focus.grab_focus()
+	elif studio != null and studio.visible and is_instance_valid(studio.chrome) and not studio.editing: studio.chrome.play.grab_focus()
 	else: menu_button.grab_focus()
 
 # The pinned shelf scrolls inside the practice page and follows its own focus.
@@ -2200,6 +2207,16 @@ func _input(event: InputEvent) -> void:
 			choices[posmod(choices.find(focused) + step, choices.size())].grab_focus()
 			get_viewport().set_input_as_handled()
 		return
+	if studio != null and studio.visible and not menu_overlay.visible:
+		if event is InputEventKey and event.pressed and studio.handle_key(event):
+			get_viewport().set_input_as_handled()
+			return
+		if studio.modal.visible: return
+		if studio.editing and (not event is InputEventKey or event.keycode != KEY_SPACE): return
+		if event is InputEventKey and get_viewport().gui_get_focus_owner() is StudioDivider: return
+		if event is InputEventKey and studio.panels.has("keyboard") and studio.panels.keyboard.tools.keyboard.handle_key(event):
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventKey and live != null and not menu_overlay.visible and live.piano.handle_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -2231,6 +2248,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if not capture_active and not menu_overlay.visible and (event is InputEventScreenTouch or event is InputEventScreenDrag):
 		var touched_score: ScoreView = score if score.touch_origins.has(event.index) else score_frame.pointer_score(event.position)
+		if touched_score == null and studio.visible and studio.panels.has("linked"):
+			touched_score = studio.panels.linked.frame.pointer_score(event.position)
 		if touched_score != null:
 			var local_event: InputEvent = event.xformed_by(touched_score.get_global_transform_with_canvas().affine_inverse())
 			touched_score.touch_input(local_event)
@@ -2362,6 +2381,7 @@ func change_music_layout(key: String, value: int) -> void:
 	var profile: Dictionary = tv_music_layout if tv_active else music_layout
 	profile[key] = value
 	if key == "lines":
+		if studio.visible and studio.guide_mode == 2: studio.show_guide(0)
 		score.set_view("pages", score.notation)
 		score.follow_pages = true
 		view_picker.select(2)
@@ -2561,7 +2581,7 @@ func change_background_style(index: int) -> void:
 	if persist_preferences and not host.save_display_choice("background_style", background_style): set_status("STORAGE_SESSION")
 
 func apply_appearance() -> void:
-	dark_mode = appearance_mode in ["dark", "midnight"] or (appearance_mode == "system" and host.system_dark())
+	dark_mode = appearance_mode in ["dark", "midnight"] or (appearance_mode == "system" and (interface_id == "studio" or host.system_dark()))
 	var midnight: bool = appearance_mode == "midnight"
 	var font_size: int = theme.default_font_size if theme != null else 20
 	theme = UIAppearance.make_theme(dark_mode, font_size, font_style, midnight)
@@ -2665,6 +2685,7 @@ func responsive() -> void:
 	# Reparenting the transport or shortcuts can clear their keyboard focus.
 	var focused: Control = get_viewport().gui_get_focus_owner()
 	presentation = interface_provider.describe(size, theme.default_font_size, control_position, handedness, tv_active)
+	if studio != null: studio.sync()
 	PracticeLayout.fit(self)
 	if opened_drawer == "WELCOME": fit_welcome_height.call_deferred()
 	if capture_active: fit_capture_toolbar()
@@ -3053,7 +3074,10 @@ func finish_import() -> void:
 	adapt_flow(panel)
 	if startup_help_pending:
 		startup_help_pending = false
-		toggle_drawer("WELCOME")
+		if studio.visible:
+			studio.show_guide(2)
+			if persist_preferences and not startup_help_enabled: set_startup_help(false)
+		else: toggle_drawer("WELCOME")
 
 func part_display_name(index: int) -> String:
 	var name: String = str(song.parts[index].name)
@@ -3183,7 +3207,7 @@ func toggle_play() -> void:
 		if state == "STATE_COMPLETE": source_tick = 0.0
 		start(count_check.button_pressed)
 
-func start(count_in: bool) -> void:
+func start(count_in: bool, lead_pulses: int = 0) -> void:
 	if audio_commands != null: audio_commands.cancel()
 	if speed <= 0:
 		set_status("SPEED_ZERO")
@@ -3209,7 +3233,7 @@ func start(count_in: bool) -> void:
 		set_status("STATE_COMPLETE")
 		return
 	source_tick = start_tick
-	audio.transport.configure(song, start_tick, end_tick, playback_speed(), loop_check.button_pressed, count_in, true, muted.duplicate(), loop_start_tick, int(count_length.value))
+	audio.transport.configure(song, start_tick, end_tick, playback_speed(), loop_check.button_pressed, count_in, true, muted.duplicate(), loop_start_tick, int(count_length.value), lead_pulses)
 	audio.begin()
 	set_activity(true)
 	started_msec = Time.get_ticks_msec()
@@ -3218,6 +3242,9 @@ func start(count_in: bool) -> void:
 	update_play_control()
 
 func pause() -> void:
+	if studio != null and not studio.guide.audition.is_empty():
+		studio.guide.end_audition()
+		return
 	if audio_commands != null: audio_commands.cancel()
 	release_playing_inputs()
 	if audio != null and audio.playing_practice:
@@ -3445,6 +3472,10 @@ func cancel_seek_drag() -> void:
 	seek_dragging = false
 	seek_resume_playback = false
 
+func score_tapped(value: float) -> void:
+	if studio != null and studio.visible and studio.guide_mode == 2: studio.guide.tap(value)
+	else: seek_tick(value)
+
 func seek_tick(value: float) -> void:
 	if updating or song == null:
 		return
@@ -3509,6 +3540,9 @@ func _process(_delta: float) -> void:
 		source_tick = clampf(song.tick_at(audio.transport.seconds_at_frame(frame)), 0, song.end_tick)
 		set_status("FOLLOW_HINT")
 		if audio.transport.complete(frame):
+			if not studio.guide.audition.is_empty():
+				studio.guide.end_audition()
+				return
 			audio.finish_practice()
 			update_position()
 			set_activity(false)
@@ -3750,9 +3784,12 @@ func reset_preferences() -> void:
 	control_position_picker.select(3)
 	handedness_picker.select(1)
 	font_picker.select(0)
+	studio.model = StudioLayout.new()
+	studio.guide.reset_session()
+	studio.finish_edit(true)
 	change_interface(default_interface())
-	startup_help_enabled = true
-	startup_help_check.set_pressed_no_signal(true)
+	startup_help_enabled = false
+	startup_help_check.set_pressed_no_signal(false)
 	welcome_storage.hide()
 	music_layout = {"lines": 1, "spacing": 100, "staff": 150}
 	tv_music_layout = {"lines": 6, "spacing": 80, "staff": 150}

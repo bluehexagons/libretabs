@@ -47,6 +47,7 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
 	app = load("res://src/ui/main.tscn").instantiate() as Control
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	root.add_child(app)
 	await settle()
 	app.call("close_menu")

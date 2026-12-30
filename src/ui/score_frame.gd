@@ -55,7 +55,9 @@ func arrange() -> void:
 	score.page_preview = system_count == 1
 	score.refresh()
 	var allocated: float = (size.y - (system_count - 1) * 8) / system_count
-	score.fit_rows(maxf(score.content_height(), row_count * 160.0) if dense else allocated, staff_height)
+	var target: float = maxf(score.content_height(), row_count * 160.0) if dense else allocated
+	if score.studio: target = clampf(allocated / zoom, score.content_height() * 0.73, score.content_height() * 1.55)
+	score.fit_rows(target, staff_height)
 	var height: float = score.drawing_height()
 	var factor: float = minf(zoom if dense else 1.0, allocated / height)
 	# Keep zoom useful beyond the vertical fit limit: enlarge horizontal space
@@ -126,6 +128,8 @@ func update_overview(animate_follow: bool = false) -> void:
 	displayed_part = score.part
 
 func configure_line(view: ScoreView, page: int, preview: bool) -> void:
+	view.studio = score.studio
+	view.guide = score.guide
 	view.scale = score.scale
 	view.size = score.size
 	view.ui_font = score.ui_font

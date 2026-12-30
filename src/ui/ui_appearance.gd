@@ -11,11 +11,11 @@ const LIGHT: Dictionary = {
 	"note_open": "004a77", "note_first": "557d2b", "note_move": "a33c00", "rest": "5f536b", "warning": "a52d38"
 }
 const DARK: Dictionary = {
-	"background": "171821", "paper": "242535", "surface": "21222e", "ink": "f9f3e9", "muted": "c8bfd1",
-	"accent": "d0b2ff", "focus": "e0c6ff", "edge": "736982",
-	"control": "313142", "hover": "3e394e", "pressed": "534361",
-	"disabled": "2c2b3d", "line": "9e90af", "primary": "12645f", "primary_hover": "0c514f", "primary_pressed": "083e3d", "live": "ffc18e",
-	"library": "3c352d", "practice": "40343d", "sound": "263a38", "reading": "353144",
+	"background": "0c131c", "paper": "151e28", "surface": "111a23", "ink": "eef5ff", "muted": "a9bbcf",
+	"accent": "72ead4", "focus": "ffb16a", "edge": "53687d",
+	"control": "1c2a39", "hover": "304355", "pressed": "335058",
+	"disabled": "253140", "line": "8da3b8", "primary": "12645f", "primary_hover": "0c514f", "primary_pressed": "083e3d", "live": "ffc18e",
+	"library": "26313e", "practice": "223d41", "sound": "243442", "reading": "262f42",
 	"note_open": "63d9ed", "note_first": "b7f075", "note_move": "ff9f5b", "rest": "d6c8ec", "warning": "ff9eaa"
 }
 const MIDNIGHT: Dictionary = {
@@ -36,7 +36,7 @@ const FOCUS_INSET: int = 3
 
 const BUTTON_ROLES: Dictionary = {
 	"LEARNING_PROGRESS": "practice", "RESET_SETTINGS": "reading", "RESET_SETTINGS_DO": "reading",
-	"INTERFACE": "reading", "INTERFACE_CLASSIC": "reading", "INTERFACE_FOCUS": "reading", "INTERFACE_TOUCH": "reading", "INTERFACE_WORKSPACE": "reading",
+	"INTERFACE": "reading", "INTERFACE_STUDIO": "reading", "INTERFACE_CLASSIC": "reading", "INTERFACE_FOCUS": "reading", "INTERFACE_TOUCH": "reading", "INTERFACE_WORKSPACE": "reading",
 	"SONG_MENU": "library", "IMPORT_MIDI": "library", "OPEN": "library", "SONG_IMPORT_SHORT": "library", "PRINT": "library", "SONG_PREVIEW": "sound", "SONG_TRY": "practice",
 	"LOOP_TOOL": "practice", "KEYBOARD": "practice",
 	"TEMPO": "sound", "PART_AUDIO": "sound", "SOUND": "sound", "SOUND_EFFECTS": "sound", "CLICK_ON": "sound", "CLICK_OFF": "sound",

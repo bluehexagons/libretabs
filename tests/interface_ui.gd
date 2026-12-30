@@ -126,6 +126,12 @@ func run() -> void:
 					app.call("responsive")
 					await settle(app)
 					var context: String = "%s %s %s %s%%" % [id,viewport,mode,factor*100]
+					if id == "studio":
+						var studio: StudioSurface = app.studio
+						await reachable(app, studio.chrome.play, "Studio Play reachable " + context)
+						await reachable(app, studio.chrome.edge_button, "Studio dock reachable " + context)
+						check(studio.panels.has("score") and score.is_visible_in_tree(), "Studio retains score " + context)
+						continue
 					var shell: Control = app.get("root_box")
 					check(shell.size.x <= viewport.x + 1 and shell.size.y <= viewport.y + 1, "shell fits " + context)
 					check(score.mode == mode and score.notation == "both", "notation remains explicit " + context)

@@ -439,6 +439,7 @@ static func fit_score(app: Control) -> void:
 	if app.score_frame == null or app.score == null: return
 	if app.fitting_layout: return
 	app.fit_pending = false
+	if app.studio != null and app.studio.visible: return
 	app.fitting_layout = true
 	# Container minima settle after wrapping and reparenting. Begin with all
 	# appropriate context restored, then remove duplicates before scaling music.

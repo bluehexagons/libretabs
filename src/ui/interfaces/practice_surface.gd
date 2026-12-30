@@ -194,7 +194,7 @@ static func build(app: Control) -> void:
 	app.score = ScoreView.new()
 	app.score.shape_cues = app.shape_cues
 	app.score.set_notation_rows(app.notation_rows)
-	app.score.seek_requested.connect(app.seek_tick)
+	app.score.seek_requested.connect(app.score_tapped)
 	app.score.page_turn_requested.connect(app.turn_page)
 	app.score.follow_changed.connect(app.on_score_follow_changed)
 	app.score.browsed_measure_changed.connect(app.fit_position_label)

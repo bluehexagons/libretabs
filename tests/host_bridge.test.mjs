@@ -166,10 +166,13 @@ test('learning marks reload independently and settings reset preserves progress 
   assert.equal(api.saveScale(2), true);
   assert.equal(api.saveAppearance('dark'), true);
   assert.equal(api.saveDisplayChoice('interface', 'touch'), true);
+  assert.equal(api.saveDisplayChoice('studio', '{"version":1}'), true);
+  assert.equal(host(storage).api.loadDisplayChoice('studio', ''), '{"version":1}');
   values.set('unrelated.application', 'leave alone');
   values.set('libretabs.future.v2', 'newer namespace');
   assert.equal(host(storage).api.loadProgress(), progress);
   assert.equal(api.resetSettings(), true);
+  assert.equal(api.loadDisplayChoice('studio', ''), '');
   assert.equal(api.loadPractice(), '');
   assert.equal(api.loadScale(), 1);
   assert.equal(api.loadAppearance(), 'system');

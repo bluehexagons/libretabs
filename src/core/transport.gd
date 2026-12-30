@@ -24,7 +24,7 @@ var mute_parts: Array[int] = []
 var note_parts: Dictionary = {}
 var part_notes: Dictionary = {}
 
-func configure(document: SongDocument, start_tick: float, end_tick: float, multiplier: float, looped: bool, count_in: bool, metronome: bool, muted: Array[int], loop_start_tick: float = -1.0, count_measures: int = 1) -> void:
+func configure(document: SongDocument, start_tick: float, end_tick: float, multiplier: float, looped: bool, count_in: bool, metronome: bool, muted: Array[int], loop_start_tick: float = -1.0, count_measures: int = 1, lead_pulses: int = 0) -> void:
 	song = document
 	speed = multiplier
 	repeat = looped
@@ -49,6 +49,9 @@ func configure(document: SongDocument, start_tick: float, end_tick: float, multi
 	var pulse_seconds: float = (song.seconds_at(start_tick + 1) - start_seconds) * pulse_ticks
 	var pulses: int = 2 if measure.numerator == 6 and measure.denominator == 8 else int(measure.numerator)
 	if count_in:
+		if lead_pulses > 0:
+			pulses = mini(lead_pulses, 16)
+			count_measures = 1
 		count_meter = pulses
 		count_frames = roundi(pulse_seconds * pulses * clampi(count_measures, 1, 4) / speed * RATE)
 		for pulse: int in range(pulses * clampi(count_measures, 1, 4)):

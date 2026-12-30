@@ -29,6 +29,7 @@ func run() -> void:
 	create_timer(20).timeout.connect(func() -> void: printerr("FAIL: native hover timeout"); quit(1))
 	var app: Control = load("res://src/ui/main.tscn").instantiate()
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	root.add_child(app)
 	for _frame: int in range(35): await process_frame
 	app.call("close_menu")

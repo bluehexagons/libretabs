@@ -74,7 +74,7 @@ def build_plan(suites, engine):
         'input': [script(name) for name in ('live_input', 'pitch_detection', 'tuner_response',
                                           'microphone_fixtures', 'audio_commands')],
         'audio': [script(name) for name in ('synth_audio', 'part_audio', 'audio_effects')],
-        'ui-smoke': [script('ui_smoke')],
+        'ui-smoke': [script('ui_smoke'), script('studio_ui')],
         'practice': [script(name) for name in ('practice_navigation', 'tempo_reference', 'page_follow_ui')],
         'practice-audit': [script('practice_ui')],
         'layout': [script(name) for name in ('layout_ui', 'interface_ui', 'theater_ui')],

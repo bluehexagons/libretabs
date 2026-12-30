@@ -3159,3 +3159,390 @@ msgstr "Filters & library tools"
 
 msgid "WELCOME_TAP_PLAY"
 msgstr "Tap Play."
+
+msgid "INTERFACE_STUDIO"
+msgstr "Studio"
+
+msgid "INTERFACE_STUDIO_HELP"
+msgstr "Switch between reading, practice and linked parts, or arrange your own panels."
+
+msgid "INTERFACE_STUDIO_SUMMARY"
+msgstr "Move tools, change hands and dock playback on any edge."
+
+msgid "ST_READ"
+msgstr "Read"
+
+msgid "ST_PRACTICE"
+msgstr "Practice"
+
+msgid "ST_PARTS"
+msgstr "Parts"
+
+msgid "ST_SCORE"
+msgstr "Score"
+
+msgid "ST_LINKED"
+msgstr "Second score"
+
+msgid "ST_TRACKS"
+msgstr "Tracks"
+
+msgid "ST_MIXER"
+msgstr "Mixer"
+
+msgid "ST_DIAL"
+msgstr "Dial"
+
+msgid "ST_SONGS"
+msgstr "Songs"
+
+msgid "ST_FRETBOARD"
+msgstr "Fretboard"
+
+msgid "ST_KEYBOARD"
+msgstr "Keyboard"
+
+msgid "ST_TUNING"
+msgstr "Tuning"
+
+msgid "ST_LEFT"
+msgstr "Left"
+
+msgid "ST_RIGHT"
+msgstr "Right"
+
+msgid "ST_TOP"
+msgstr "Top"
+
+msgid "ST_BOTTOM"
+msgstr "Bottom"
+
+msgid "ST_HAND_LEFT"
+msgstr "Left hand"
+
+msgid "ST_HAND_RIGHT"
+msgstr "Right hand"
+
+msgid "ST_HAND"
+msgstr "Change control hand"
+
+msgid "ST_ARRANGE"
+msgstr "Arrange"
+
+msgid "ST_MORE"
+msgstr "More actions"
+
+msgid "ST_COPY"
+msgstr "Copy workspace"
+
+msgid "ST_RENAME"
+msgstr "Rename"
+
+msgid "ST_DELETE"
+msgstr "Delete copy"
+
+msgid "ST_DONE"
+msgstr "Done"
+
+msgid "ST_CANCEL"
+msgstr "Cancel"
+
+msgid "ST_WORKSPACES"
+msgstr "Workspaces"
+
+msgid "ST_DOCK"
+msgstr "Dock playback controls"
+
+msgid "ST_TURN"
+msgstr "Turn pair"
+
+msgid "ST_ALL"
+msgstr "Turn all"
+
+msgid "ST_RESET"
+msgstr "Reset"
+
+msgid "ST_UNDO"
+msgstr "Undo"
+
+msgid "ST_REDO"
+msgstr "Redo"
+
+msgid "ST_CHANGE"
+msgstr "Change"
+
+msgid "ST_SPLIT_X"
+msgstr "Split right"
+
+msgid "ST_SPLIT_Y"
+msgstr "Split below"
+
+msgid "ST_ADD_TAB"
+msgstr "Add tab"
+
+msgid "ST_SWAP"
+msgstr "Swap"
+
+msgid "ST_MOVE"
+msgstr "Move"
+
+msgid "ST_REMOVE"
+msgstr "Remove"
+
+msgid "ST_TARGET"
+msgstr "Choose a destination"
+
+msgid "ST_FULL"
+msgstr "Full layout"
+
+msgid "ST_PHONE"
+msgstr "Phone layout"
+
+msgid "ST_ADD"
+msgstr "Add tool"
+
+msgid "ST_EARLIER"
+msgstr "Earlier"
+
+msgid "ST_LATER"
+msgstr "Later"
+
+msgid "ST_SIDE"
+msgstr "Tool position"
+
+msgid "ST_ABOVE"
+msgstr "Above"
+
+msgid "ST_BELOW"
+msgstr "Below"
+
+msgid "ST_TOOL_CHOICE"
+msgstr "Choose a tool"
+
+msgid "ST_SPACE_NAME"
+msgstr "Workspace name"
+
+msgid "ST_PREVIOUS"
+msgstr "Previous page"
+
+msgid "ST_NEXT"
+msgstr "Next page"
+
+msgid "ST_FOCUS"
+msgstr "Expand score"
+
+msgid "ST_RESTORE"
+msgstr "Restore panels"
+
+msgid "ST_ZOOM"
+msgstr "Zoom"
+
+msgid "ST_GUITAR"
+msgstr "Guitar"
+
+msgid "ST_BASS"
+msgstr "Bass"
+
+msgid "ST_PIANO"
+msgstr "Piano"
+
+msgid "ST_BOTH"
+msgstr "Staff + tab"
+
+msgid "ST_CUSTOM"
+msgstr "Notation"
+
+msgid "ST_STAFF"
+msgstr "Staff"
+
+msgid "ST_TAB"
+msgstr "Tab"
+
+msgid "ST_READ_HELP"
+msgstr "How to read tabs"
+
+msgid "ST_POSITION"
+msgstr "Bar · Beat"
+
+msgid "ST_POSITION_VALUE"
+msgstr "%02d·%d"
+
+msgid "ST_RANGE"
+msgstr "%d – %d"
+
+msgid "ST_BPM"
+msgstr "%d BPM"
+
+msgid "ST_TEMPO"
+msgstr "Tempo"
+
+msgid "ST_SEEK"
+msgstr "Seek"
+
+msgid "ST_LOOP"
+msgstr "Loop"
+
+msgid "ST_ORIGINAL"
+msgstr "Original"
+
+msgid "ST_COUNT"
+msgstr "Count-in"
+
+msgid "ST_MUSIC"
+msgstr "Music"
+
+msgid "ST_CLICK"
+msgstr "Click"
+
+msgid "ST_PART_SOUND"
+msgstr "Part sound"
+
+msgid "ST_SOLO"
+msgstr "Solo"
+
+msgid "ST_SOLO_MARK"
+msgstr "S"
+
+msgid "ST_ON_SCORE"
+msgstr "On score"
+
+msgid "ST_BACKING"
+msgstr "Backing"
+
+msgid "ST_MUTE"
+msgstr "Mute"
+
+msgid "ST_UNMUTE"
+msgstr "Unmute"
+
+msgid "ST_REFERENCE"
+msgstr "Hear %s"
+
+msgid "ST_STRING"
+msgstr "String %d"
+
+msgid "ST_PART"
+msgstr "Part %d"
+
+msgid "ST_TURN_HEADER"
+msgstr "Arrange · %s"
+
+msgid "ST_GUIDE"
+msgstr "Reading help"
+
+msgid "ST_PERCENT"
+msgstr "%d%%"
+
+msgid "ST_PAGE"
+msgstr "%d / %d"
+
+msgid "ST_RESIZE"
+msgstr "Resize split with the arrow keys"
+
+msgid "ST_TIME"
+msgstr "%s / %s"
+
+msgid "ST_CUE"
+msgstr "%s / String %d / Fret %d"
+
+msgid "ST_DIAL_HELP"
+msgstr "Drag up or right to increase. Use the arrow keys for small changes."
+
+msgid "ST_STRING_HELP"
+msgstr "Select a string and fret to hear it. Press Enter to hear the current note."
+
+msgid "ST_TRACK_HELP"
+msgstr "Drag across the bar numbers to repeat a passage. Drag across the notes to seek."
+
+msgid "ST_LOWER"
+msgstr "Lower octave"
+
+msgid "ST_HIGHER"
+msgstr "Higher octave"
+
+msgid "ST_TUNE"
+msgstr "String %d · %s"
+
+msgid "ST_ALL_USED"
+msgstr "All tools are already in this workspace"
+
+msgid "ST_PICTURE"
+msgstr "Show instrument"
+
+msgid "ST_STARTUP"
+msgstr "Show on startup"
+
+msgid "ST_FLIP"
+msgstr "Flip picture"
+
+msgid "ST_ONE_LINE"
+msgstr "One line"
+
+msgid "ST_HEAR"
+msgstr "Hear this bar"
+
+msgid "ST_HEAR_GROUP"
+msgstr "Hear %d notes"
+
+msgid "ST_SLOW"
+msgstr "Repeat slowly"
+
+msgid "ST_UNDO_REPEAT"
+msgstr "Undo repeat"
+
+msgid "ST_NOTE"
+msgstr "Hear note"
+
+msgid "ST_PREV_NOTE"
+msgstr "Previous note"
+
+msgid "ST_NEXT_NOTE"
+msgstr "Next note"
+
+msgid "ST_PLUCK"
+msgstr "Pluck"
+
+msgid "ST_REST"
+msgstr "Rest"
+
+msgid "ST_WAIT"
+msgstr "Leave a little silence here."
+
+msgid "ST_PRESS_KEY"
+msgstr "Press the highlighted key, %s."
+
+msgid "ST_KEY_TIP"
+msgstr "Find the same group of black keys on your piano."
+
+msgid "ST_UNPLACED"
+msgstr "Listen to the note or choose a different part."
+
+msgid "ST_THIN"
+msgstr "Pluck the thinnest string."
+
+msgid "ST_ZERO_FIRST"
+msgstr "It’s closest to the floor. 0 means don’t press."
+
+msgid "ST_ZERO"
+msgstr "Count from the thinnest string. 0 means don’t press."
+
+msgid "ST_OPEN"
+msgstr "Pluck string %d."
+
+msgid "ST_PRESS"
+msgstr "Press string %d behind metal strip %d."
+
+msgid "ST_PRESS_TIP"
+msgstr "Count from the thinnest string. Hold it down and pluck."
+
+msgid "ST_NUMBER"
+msgstr "Note %d of %d"
+
+msgid "ST_BAR"
+msgstr "Bar %d"
+
+msgid "ST_TAP"
+msgstr "Tap a number to hear it"
+
+msgid "ST_TAP_NOTE"
+msgstr "Tap a note to hear it"

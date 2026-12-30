@@ -92,6 +92,7 @@ func run() -> void:
 	await process_frame
 	var app: Control = load("res://src/ui/main.tscn").instantiate()
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	var picker_host: DelayedPicker = DelayedPicker.new()
 	app.set("host", picker_host)
 	root.add_child(app)

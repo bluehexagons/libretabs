@@ -81,6 +81,7 @@ func run() -> void:
 	root.size = Vector2i(1280, 800)
 	var app: Control = load("res://src/ui/main.tscn").instantiate()
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	root.add_child(app)
 	await settle(app)
 	check(app.get("opened_drawer") == "WELCOME", "first launch offers Quick start")

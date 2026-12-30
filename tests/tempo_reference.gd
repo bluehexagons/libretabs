@@ -88,6 +88,7 @@ func _initialize() -> void: call_deferred("run")
 func run() -> void:
 	var app: Control = load("res://src/ui/main.tscn").instantiate()
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	root.add_child(app)
 	await settle(app)
 	app.call("close_menu")

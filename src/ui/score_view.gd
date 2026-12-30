@@ -12,6 +12,8 @@ const PIANO_LAST_PITCH: int = 108
 const ONSET_SECONDS: float = 0.26
 const SOUNDING_HEAD_SCALE: float = 1.14
 
+var studio: bool = false
+var guide: bool = false
 var reduced_motion: bool = false
 var presentation: bool = false
 var follow_pages: bool = false
@@ -318,6 +320,7 @@ func refresh() -> void:
 			tile.projection = projection
 			tile.index = index
 			tile.continuous = true
+			tile.studio = studio
 			tile.notation = drawing_notation()
 			tile.notation_rows = drawing_rows()
 			tile.shape_cues = shape_cues
@@ -522,7 +525,22 @@ func draw_cursor(surface: Control) -> void:
 		var tile: NotationMeasureStack = tiles[measure_index]
 		var origin: Vector2 = tile.position + strip.position
 		var x: float = layout.timeline_x(current_tick) - view_offset
-		draw_timeline_indicator(surface, x, get_theme_color("accent", "LibreTabs"), 2, Color.TRANSPARENT, 0, origin.y)
+		var marker: Color = StudioUI.GOLD if studio else get_theme_color("accent", "LibreTabs")
+		if studio:
+			surface.draw_rect(Rect2(origin, tile.size), Color(StudioUI.FAINT, 0.09))
+			surface.draw_colored_polygon(PackedVector2Array([Vector2(x - 6, 25), Vector2(x + 6, 25), Vector2(x, 33)]), marker)
+			var badge: Vector2 = Vector2(maxf(46, origin.x + 3), 6)
+			if badge.x < origin.x + tile.size.x - 30:
+				var number: String = str(measure_index + 1)
+				var w: float = ui_font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+				surface.draw_rect(Rect2(badge, Vector2(w + 14, 19)), marker)
+				surface.draw_string(ui_font, badge + Vector2(7, 15), number, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, StudioUI.BAR)
+				if guide and origin.x + tile.size.x - badge.x > 230:
+					var caption: String = tr("ST_TAP") if not projection.placements.is_empty() and notation_rows.is_empty() else tr("ST_TAP_NOTE")
+					surface.draw_string(ui_font, badge + Vector2(w + 23, 15), caption, HORIZONTAL_ALIGNMENT_LEFT, tile.size.x - 68, 14, get_theme_color("accent", "LibreTabs"))
+			if guide:
+				surface.draw_line(Vector2(origin.x, 3), Vector2(origin.x + tile.size.x, 3), StudioUI.MINT, 3)
+		draw_timeline_indicator(surface, x, marker, 2, Color.TRANSPARENT, 0, origin.y)
 	var onset_start_tick: float = current_tick
 	if effects_playing and not reduced_motion and effects_speed > 0:
 		# Keep onset ripples for a fixed screen-time window at every playback speed.
@@ -566,7 +584,7 @@ func draw_cursor(surface: Control) -> void:
 	draw_live(surface)
 	draw_piano_rows(surface)
 	# Fixed reading guide; notes disappear behind it as they pass.
-	surface.draw_rect(Rect2(0, 48, 44, drawing_height() - 48), get_theme_color("paper", "LibreTabs"))
+	surface.draw_rect(Rect2(0, 0 if studio else 48, 44, drawing_height() - (0 if studio else 48)), get_theme_color("paper", "LibreTabs"))
 	for row: Dictionary in visual_rows(): draw_reading_guide(surface, row)
 
 func draw_timeline_indicator(surface: Control, x: float, color: Color, width: float, wash: Color, wash_width: float, origin_y: float = 0) -> void:
@@ -579,6 +597,8 @@ func draw_timeline_indicator(surface: Control, x: float, color: Color, width: fl
 			marked_start = true
 
 func timeline_segments(origin_y: float = 0) -> Array[Vector2]:
+	if studio and not drawing_rows().any(func(row: Dictionary) -> bool: return row.type == "piano"):
+		return [Vector2(origin_y + 32, origin_y + drawing_height() - 13)]
 	if drawing_rows().is_empty(): return [Vector2(origin_y + 48, origin_y + drawing_height() - 22)]
 	var result: Array[Vector2] = []
 	for index: int in range(drawing_rows().size()):
@@ -684,6 +704,9 @@ func draw_reading_guide(surface: Control, row: Dictionary) -> void:
 	elif NotationRows.is_tab(str(row.type)):
 		for string_index: int in range(projection.string_count()):
 			var caption: String = projection.string_label(string_index + 1)
+			if studio:
+				var tuning: Array[int] = TabProjection.tuning_for(projection.bass)
+				caption = pitch_name(tuning[-string_index - 1]).left(1)
 			surface.draw_string(ui_font, Vector2(8 if projection.bass else 14, mapped_row_y(row_index, ScoreLayout.tab_y(string_index + 1, drawing_notation())) + row_text_size(row_index, 6)), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, row_text_size(row_index, 18), get_theme_color("muted", "LibreTabs"))
 
 func draw_piano_rows(surface: Control) -> void:
@@ -758,7 +781,7 @@ func draw_staff_emphasis(surface: Control, center: Vector2, note: Dictionary, ro
 	var emphasized_size: int = maxi(normal_size + 1, roundi(normal_size * SOUNDING_HEAD_SCALE))
 	var emphasized_half: float = music_font.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, emphasized_size).x / 2
 	var color: Color = get_theme_color("ink" if clef in ["treble", "bass"] else ScoreLayout.placement_color_token(projection, note), "LibreTabs")
-	color = color.lerp(get_theme_color("ink", "LibreTabs"), 0.20)
+	color = StudioUI.GOLD if studio else color.lerp(get_theme_color("ink", "LibreTabs"), 0.20)
 	surface.draw_string(music_font, center - Vector2(emphasized_half, 0), head, HORIZONTAL_ALIGNMENT_LEFT, -1, emphasized_size, color)
 
 # Tab numbers use a rounded halo; staff emphasis retains the actual notehead.
@@ -778,8 +801,15 @@ func draw_note_mark(surface: Control, center: Vector2, half: float, upcoming: bo
 			note_halo = UIAppearance.box(Color.TRANSPARENT, 0)
 			note_halo.set_border_width_all(2)
 		note_halo.set_corner_radius_all(roundi(minf(8, half_height)))
-		note_halo.border_color = color
+		note_halo.border_color = StudioUI.MINT if studio else color
+		note_halo.bg_color = StudioUI.MINT if studio and style == "emphasis" else Color.TRANSPARENT
 		surface.draw_style_box(note_halo, Rect2(center - Vector2(half + 2, half_height), Vector2((half + 2) * 2, half_height * 2)))
+
+		if studio and style == "emphasis" and projection.placements.has(note.id):
+			var number: String = str(projection.placements[note.id].fret)
+			var pixels: int = clampi(roundi(half_height * 1.72), 11, 26)
+			var width: float = ui_font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
+			surface.draw_string(ui_font, center + Vector2(-width / 2, (ui_font.get_ascent(pixels) - ui_font.get_descent(pixels)) / 2), number, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, StudioUI.BAR)
 
 func draw_ripple(surface: Control, center: Vector2, note: Dictionary, phase: float) -> void:
 	var color: Color = get_theme_color(ScoreLayout.placement_color_token(projection, note), "LibreTabs")

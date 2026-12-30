@@ -16,3 +16,7 @@ the slider's own accent. Pure white is the on-switch knob; black is shadow.
 The on/off thumb position and check/dash distinguish state without color.
 
 Code and `.import` configuration remain Apache-2.0 under the repository policy.
+
+`guitar.svg` and `bass.svg` are the original Inkscape neck illustrations
+from the LibreTabs First notes study (30 December 2026). Studio draws the
+current string, fret number and playing position separately at run time.

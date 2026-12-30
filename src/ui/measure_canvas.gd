@@ -86,7 +86,7 @@ func draw_measure(index: int, origin: Vector2, width: float) -> void:
 	tab_top += music_y_offset
 	if has_staff:
 		for line: int in range(5):
-			draw_line(Vector2(left, top + line * ScoreLayout.STAFF_SPACE), Vector2(right, top + line * ScoreLayout.STAFF_SPACE), ink.lerp(get_theme_color("paper", "LibreTabs"), 0.30), 1.0, true)
+			draw_line(Vector2(left, top + line * ScoreLayout.STAFF_SPACE), Vector2(right, top + line * ScoreLayout.STAFF_SPACE), ink.lerp(get_theme_color("paper", "LibreTabs"), 0.63 if measure_number_only else 0.30), 1.0, true)
 		if not continuous: glyph(Vector2(origin.x + 9, top + 40.625), 0xe062 if clef == "bass" else 0xe050, ScoreLayout.STAFF_FONT)
 		if not continuous and clef == "staff": text_at(Vector2(origin.x + 18, top + 53), "8", 10)
 		if not continuous: text_at(Vector2(left + 2, top + 13), str(bar.numerator), 13)
@@ -98,7 +98,7 @@ func draw_measure(index: int, origin: Vector2, width: float) -> void:
 			if not continuous:
 				var caption: String = projection.string_label(string_index + 1) if projection != null else str(string_index + 1)
 				text_at(Vector2(origin.x + 12, y + 5), caption, 13, muted)
-			draw_line(Vector2(left, y), Vector2(right, y), muted, 1, true)
+			draw_line(Vector2(left, y), Vector2(right, y), muted.lerp(get_theme_color("paper", "LibreTabs"), 0.52) if measure_number_only else muted, 1, true)
 		if has_staff: draw_line(Vector2(right, top), Vector2(right, top + 4 * ScoreLayout.STAFF_SPACE), ink, 1.5)
 		draw_line(Vector2(right, tab_top), Vector2(right, tab_top + (strings - 1) * 21), ink, 1.5)
 	if has_staff and not has_tab: draw_line(Vector2(right, top), Vector2(right, top + 4 * ScoreLayout.STAFF_SPACE), ink, 1.5)

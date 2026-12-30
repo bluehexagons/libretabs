@@ -31,6 +31,7 @@ func run() -> void:
 	root.size = Vector2i(1100, 850)
 	var app: Control = load("res://src/ui/main.tscn").instantiate() as Control
 	app.set("persist_preferences", false)
+	app.set("interface_id", "classic")
 	root.add_child(app)
 	for _frame: int in range(30): await process_frame
 	check(app.get("song") != null, "initial sample is ready")
@@ -1490,6 +1491,7 @@ func run() -> void:
 	root.size = Vector2i(480, 320)
 	var short_start: Control = load("res://src/ui/main.tscn").instantiate() as Control
 	short_start.set("persist_preferences", false)
+	short_start.set("interface_id", "classic")
 	root.add_child(short_start)
 	for _frame: int in range(30): await process_frame
 	var short_drawer: PanelContainer = short_start.get("drawer")

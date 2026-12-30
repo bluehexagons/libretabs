@@ -7,6 +7,7 @@ var projection: TabProjection
 var part: int = 0
 var staff_pair: Array[int] = []
 var index: int = 0
+var studio: bool = false
 var continuous: bool = true
 var notation: String = "both"
 var notation_rows: Array[Dictionary] = []
@@ -40,6 +41,7 @@ func add_canvas(type: String, top: float, height: float, native_height: float, s
 	canvas.projection = projection
 	canvas.index = index
 	canvas.continuous = continuous
+	canvas.measure_number_only = studio
 	canvas.notation = "tab" if NotationRows.is_tab(type) else NotationRows.clef(type)
 	canvas.compact_staff = type in ["mini_treble", "mini_bass"]
 	canvas.split_staff = split_staff and NotationRows.clef(type) in ["treble", "bass"]
