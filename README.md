@@ -14,18 +14,21 @@ six lessons and musical, timing, accessibility and device checks remain open.
 
 ## Your first session
 
-1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Choose **Open at half speed** in **Quick start**, then press **Play**.
+1. **Listen.** On a fresh launch, **Ode to Joy** is ready. Press **Play**, or choose **Hear 4 notes** in **Quick start** to hear the opening slowly.
 2. **Follow a few notes.** Try **0–0–1–3** on the top tab line for the thinnest
    string. **0** means pluck without pressing. **1** and **3** tell you which
    metal strip, or fret, to press just behind.
-3. **Repeat one measure.** Pause and tap the opening music. Choose **Repeat →
-   Repeat measure 1**, then press **Play**. A measure is a group of beats
+3. **Repeat one measure.** Tap the opening music. Choose **Repeat slowly**
+   in **Quick start** for four clicks and a repeating passage. A measure is a group of beats
    between vertical lines. The guide shows how to repeat the opening even
    after it scrolls out of view.
 
 The [first-session guide](docs/user-guide.md#your-first-five-minutes) walks through
 this passage and suggests what to play next on guitar or piano. For help inside
-the player, open **Menu → Help & app → Help** or **Quick start**.
+the player, open **Menu → Help & app → Help** or press **?**.
+Switch between **Read**, **Practice** and **Parts** while playing.
+[Arrange panels](docs/user-guide.md#arrange-your-workspace) to put tools
+within reach or to compare two parts.
 
 The project is maintained by **bluehexagons**. It is operated without paid
 editions, subscriptions, advertising or data monetization. That describes the

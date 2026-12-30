@@ -13,7 +13,8 @@ review; treat them as practice suggestions.
 ## Your first five minutes
 
 1. **Listen.** On a fresh launch, **Ode to Joy** is ready. In **Quick start**,
-   choose **Open at half speed**, then press **Play**. A **count-in** is the
+   choose **Hear 4 notes** to hear the opening at half speed. Press **Play**
+   for the full piece. A **count-in** is the
    series of clicks before the music that gives you time to get ready, if enabled.
    Listen to the first four notes, E–E–F–G. Each takes one beat, the pulse you can
    tap along with.
@@ -40,10 +41,47 @@ or select its number for **Playback** options.
 
 If you need to restore the tabs, choose **Guitar tabs + staff** under
 **Practice layouts**. Outside Quick start, find it under **Menu → Practice**.
-Quick start shows the opening tab numbers when the default guitar tab is on
-the first note of **Ode to Joy**. Reopen Quick start anytime for **Repeat this
-measure**. It sets the current measure to repeat and returns you to **Play**
-at the same speed.
+Press **?** to see the current note. Tap a number to hear it, or step
+between notes with the two arrows under the picture. **Repeat slowly** gives
+you four clicks and repeats the current measure at half speed. **Undo repeat**
+restores your speed, position and repeat range. Closing the picture leaves a
+repeat you chose in place. **One line** keeps the cue. **Show on startup**
+opens the picture again next time. Listening and repeating need no microphone.
+
+## Arrange your workspace
+
+Use **Read** for the score, **Practice** for a dial, individual tracks and
+volume sliders, or **Parts** to compare two parts while hearing the same
+performance. Tap the song title or folder to choose another piece. Tap the
+instrument above the music for guitar, bass or piano. Use the score’s three
+dots for reading options, printing and information about the arrangement.
+
+In **Tracks**, select a part to read, use its speaker to mute it, or press
+**S** to hear it alone. Press **S** again to restore the mix. Drag over the
+bar numbers to select a repeat. Drag over the notes to move through the piece.
+The dial changes speed, position or the start of a repeat. Drag up or right
+to increase the value, then release to apply it.
+
+Drag a divider to resize panels. **Arrange** lets you select a panel, split it,
+add a tool as a tab, swap two panels or turn the nearest pair by a quarter
+turn. Drag to an edge to split or to the middle of another tool to stack
+tabs. **Move** also works with taps. The main score always keeps its own
+panel. Use **Done** to keep the changes or **Cancel** to put everything
+back. The LibreTabs mark or the workspace name opens the workspace list.
+You can keep two named copies.
+
+On a phone, tools share a tab strip. **Arrange** changes their order and
+position. **Full layout** edits the underlying splits. The hand icon moves
+controls and columns to the other hand. **Flip picture** in Quick start
+changes only the instrument. Tap or drag the edge icon to move playback
+controls. Portrait remembers top or bottom. Landscape also offers either side.
+
+Use **Space** to play or pause, **?** for the picture, **/** for Songs and
+**Shift+1** through **Shift+5** for workspaces. **Shift+A** opens or finishes
+Arrange, **Shift+T** turns a pair while arranging, **Shift+D** opens the
+dock menu, **Shift+H** switches hands and **Shift+F** expands the score.
+Focus a divider and use arrow keys to resize it. The ordinary letter keys
+stay available for playing notes.
 
 ## What to practice next
 
@@ -418,8 +456,9 @@ App information, license notices and offline readiness are in
 
 ## Try another interface
 
-Open **Menu → Screen & interface → Interface** to compare the current player (**Classic**) with three
-alternatives:
+Studio opens on new devices. **Menu → Screen & interface → Interface**
+also offers **Classic**, the previous player with its original Quick start
+drawer and toolbar, and three additional views.
 
 - **Focus:** a plain music stand with Play and speed above the score, sharing
   one slim toolbar on wide screens and a compact stacked header on phones.

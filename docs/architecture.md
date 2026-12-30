@@ -353,6 +353,13 @@ The adapter must be optional, request permission only after an explicit action, 
 
 ## Evaluation application services
 
+[Decision 0033](decisions/0033-studio-workspaces.md) adds the default Studio
+surface. It mounts the existing score frame and live inputs alongside a
+temporary or saved arrangement of panels. `StudioLayout` owns the layout
+tree and validates the display preference. The app owns playback and the
+shared document. The linked score and the illustrated guide read the same
+practice tick.
+
 [Decision 0027](decisions/0027-interchangeable-practice-interfaces.md) separates
 shared widget construction (`PracticeSurface`) and responsive geometry
 (`PracticeLayout`) from application coordination. Interface providers accept

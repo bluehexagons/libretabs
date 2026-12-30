@@ -15,16 +15,20 @@ available in the prototype.
 
 LibreTabs helps a complete beginner understand what to do with a guitar, open a suitable MIDI song, see one honest playable arrangement, and practice a small section at a comfortable speed. It works offline after installation or a completed first web download and does not require an account.
 
-Player controls can sit on any screen edge. A handed layout mirrors the main
-actions and menu edge for comfortable reach while holding an instrument; very
-short landscape screens keep the full score visible by adapting a top or bottom
-choice to the preferred hand side.
+[Studio](decisions/0033-studio-workspaces.md) is the default player. Read,
+Practice and Parts share the same music, transport and inputs. A player can
+split and rotate groups, resize panels, stack tools, or save a named copy.
+On a phone the same tools can appear as tabs. Switching hands changes reach
+without reversing time or the instrument picture.
 
-A startup Quick start guide explains the string lines, numbered frets, playback,
-and practice controls beside a ready exercise. Its “Show on startup” checkbox is
-saved on the device; Menu → Help & app → Quick start always opens it again and can re-enable
-it. Starting practice dismisses the guide without automatically playing audio.
-Regular practice fills the available music height with the paired score, hiding
+Quick start opens beside the music once on a new device. It explains the
+current note with a picture, plays the group on request and offers a slow
+repeat. Players can keep a single cue, close help, or opt into showing it
+again on startup. The question mark reopens the picture during practice.
+Saved interface and startup choices take precedence.
+
+The earlier practice interfaces retain their compact layouts and welcome
+drawer. Regular practice fills the available music height with the paired score, hiding
 secondary context before proportionally reducing the music; menus may scroll.
 Compact manual pages use large previous/next arrows and a page counter on one
 row. Follow playback stays available in Score view. Very short windows retain

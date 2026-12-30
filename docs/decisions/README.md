@@ -71,3 +71,5 @@ and the linked Pages deployment.
 [0029 — Practice navigation and note styles](0029-practice-navigation-and-note-styles.md) records paused navigation, pinned browsing, nonlinear speed and saved note decorations.
 
 [0030 — Song details and reference tempo](0030-song-details-and-reference-tempo.md) records sourced history, expanded details, speed detents and a session BPM override.
+
+[0033 — Studio workspaces](0033-studio-workspaces.md) covers the default player, editable panels, first-run help and device storage.
