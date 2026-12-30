@@ -365,10 +365,9 @@ shared widget construction (`PracticeSurface`) and responsive geometry
 (`PracticeLayout`) from application coordination. Interface providers accept
 viewport/text/edge/handedness/Theater values and return a scene-independent
 `PracticePresentation` policy. Switching reuses controls, score, song, input
-services and audio transport. Classic is the default; Focus, Touch and Workspace
-are comparison candidates. The surface/layout bridge retains named widget
-references in the composition root; this is not a complete production presenter
-rewrite. See `src/ui/interfaces/README.md` for extension instructions.
+services and audio transport. Classic, Focus, Touch and Workspace share the
+original widget tree. Studio supplies its own panel tree. The layout bridge
+retains named widget references in the composition root. See `src/ui/interfaces/README.md` for extension instructions.
 Providers can now request inline transport, a separate console primary-action
 row or a score inspector, plus cue/plain-score policy. Those containers are
 built once; layout reparents the existing controls and restores root order on

@@ -45,8 +45,14 @@ static func note_x(document: SongDocument, note: Dictionary, index: int, width: 
 	var grid: float = document.division / 4.0
 	var raw: float = maxf(float(bar.start), float(note.start))
 	var display: float = clampf(round(raw / grid) * grid, bar.start, maxf(bar.start, bar.end - grid))
-	var fraction: float = (display - float(bar.start)) / float(bar.end - bar.start)
-	return 16 + fraction * maxf(1, width - 16) if continuous else 68 + fraction * (width - 92)
+	var length: float = float(bar.end - bar.start)
+	var fraction: float = (display - float(bar.start)) / length
+	if not continuous: return 68 + fraction * (width - 92)
+	# Use the playback and hit-test scale. At tight zoom keep the last
+	# grid point inside the barline, with at least half a step between notes.
+	var steps_left: float = maxf(0, (float(bar.end) - display) / grid - 1)
+	var right_limit: float = width - 5 - steps_left * (grid / length * width * 0.5)
+	return minf(16 + fraction * width, right_limit)
 
 static func columns(width: float) -> int:
 	return 2 if width >= 820 else 1

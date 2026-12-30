@@ -203,6 +203,7 @@ func update() -> void:
 	play.tooltip_text = app.play_button.tooltip_text
 	play.accessibility_name = tr(key)
 	play.text = tr(key) if wide_play and not app.score.manual_pan else ""
+	play.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if play.text.is_empty() else HORIZONTAL_ALIGNMENT_LEFT
 	tempo.text = RelativeSpeedSlider.speed_caption(app.speed * 100)
 	bpm.text = tr("ST_BPM") % roundi(app.reference_bpm() * app.speed)
 	if beat != null:

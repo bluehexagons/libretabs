@@ -77,7 +77,7 @@ changes only the instrument. Tap or drag the edge icon to move playback
 controls. Portrait remembers top or bottom. Landscape also offers either side.
 
 Use **Space** to play or pause, **?** for the picture, **/** for Songs and
-**Shift+1** through **Shift+5** for workspaces. **Shift+A** opens or finishes
+**1** through **5** for workspaces. **Shift+A** opens or finishes
 Arrange, **Shift+T** turns a pair while arranging, **Shift+D** opens the
 dock menu, **Shift+H** switches hands and **Shift+F** expands the score.
 Focus a divider and use arrow keys to resize it. The ordinary letter keys
@@ -440,11 +440,12 @@ Theater does not connect to a TV itself; use your device's screen-mirroring cont
 and **Theme & background**. Open **Control placement** or **Motion** for those
 options. Text size comes first. Fields stack when there is too little room to
 show them side by side.
-Theme choices include Device setting, Light, Dark and Midnight. Device setting follows the device's light or dark
-preference. Midnight uses black around and behind the music for OLED screens.
-Choose a backdrop for the space around the music in Light and Dark. Solid color,
-Warm cream and Cool slate are plain; Woven texture, Soft shade, Soft horizon
-and Quiet dots add subtle decoration. Midnight always remains black. The menu also includes
+Studio uses dark controls. Device setting gives Studio a dark score and menus.
+Choose Light for light paper and menus or Midnight for black paper. The other
+interfaces follow the device's light or dark preference with Device setting.
+Where the backdrop is visible, Solid color, Warm cream and Cool slate are
+plain. Woven texture, Soft shade, Soft horizon and Quiet dots add subtle
+decoration. Midnight keeps the backdrop black. The menu also includes
 reduced motion, optional shape cues, control location and preferred hand. Text size
 changes controls; use score layout or music zoom to improve music readability.
 On a phone browser, pinch to magnify the whole player, then slide two fingers
@@ -473,8 +474,7 @@ drawer and toolbar, and three additional views.
 Select a choice, then **Done** to return to practice. Switching keeps your song,
 playback position, speed, loop, music layout and listening connection. The choice
 is saved on this device; choosing Classic returns to the original interface.
-Theater and capture use their usual shared music views. These are comparison
-layouts; a final redesign has not been selected.
+Theater and capture use their usual shared music views.
 
 ## Print, capture and play reference notes
 

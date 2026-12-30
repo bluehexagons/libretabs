@@ -263,8 +263,12 @@ func _initialize() -> void:
 	check(brahms_lullaby.measures[0].numerator == 3 and brahms_lullaby.measures[0].denominator == 4, "Brahms Lullaby keeps its 3/4 meter")
 	var score_layout: ScoreLayout = ScoreLayout.new()
 	score_layout.build(song)
+	var third_beat: Dictionary = {"start": song.measures[0].start + 2 * song.division}
+	check(is_equal_approx(ScoreLayout.note_x(song, third_beat, 0, score_layout.widths[0], true), score_layout.timeline_x(third_beat.start)), "on-grid notes align with the scrolling playhead")
 	var final_grid_note: Dictionary = {"start": song.measures[0].end - song.division / 4}
 	check(ScoreLayout.note_x(song, final_grid_note, 0, score_layout.widths[0], true) < score_layout.widths[0], "last note grid stays inside its measure barline")
+	var penultimate: Dictionary = {"start": final_grid_note.start - song.division / 4}
+	check(ScoreLayout.note_x(song, penultimate, 0, 144, true) < ScoreLayout.note_x(song, final_grid_note, 0, 144, true), "narrow bars keep final subdivisions distinct")
 	for bars: int in range(1, 5):
 		var count: PracticeTransport = PracticeTransport.new()
 		count.configure(song, 0, song.end_tick, 0.5, false, true, false, [], -1, bars)

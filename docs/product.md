@@ -368,14 +368,13 @@ Engineering measures:
 
 ## Current evaluation scope
 
-The owner-requested [interface comparison slice](decisions/0027-interchangeable-practice-interfaces.md)
-offers Classic, Focus, Touch and Workspace in Menu → Screen & interface → Interface. They share the
-same song, timeline and input services; switching changes presentation rather
-than starting another session. Classic remains the default until a redesign is
-selected. Focus uses a music stand and top toolbar, Touch separates a wide primary
-action from its practice shortcuts, and Workspace adds a labeled rail and a score
-inspector on large screens. Resizing adapts the candidate without changing music
-preferences.
+[Studio](decisions/0033-studio-workspaces.md) opens by default on new devices.
+Menu → Screen & interface → Interface keeps the [earlier interfaces](decisions/0027-interchangeable-practice-interfaces.md)
+available. Classic has the original toolbar, Focus uses a music stand and top
+toolbar, Touch separates a wide primary action from its practice shortcuts,
+and Workspace adds a labeled rail and a score inspector on large screens.
+All five share the song, timeline and input services. A saved choice survives
+resizing and relaunch.
 
 The runnable M0 prototype is a feasibility slice, not the completed product described above. [Decision 0002](decisions/0002-m0-evaluation-build.md) records its smaller import, notation, and audio contracts; [M0 evidence](evidence/m0-prototype.md) provides evaluation steps and next gates.
 

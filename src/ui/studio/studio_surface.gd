@@ -340,10 +340,17 @@ func choose_hand() -> void:
 	var next: int = 1 if mirrored else 0
 	app.handedness_picker.select(next)
 	app.handedness_picker.item_selected.emit(next)
+
+# Both the toolbar and the settings picker change the same hand preference.
+# Mirror a manually chosen side even if the player keeps tools opposite Play.
+func mirror_placement() -> void:
 	for key: String in ["landscape", "desktop"]:
 		var pref: Dictionary = model.data[key]
-		if pref.edge in ["right", "left"]: pref.edge = app.handedness
-		if pref.side in ["right", "left"]: pref.side = app.handedness
+		if key == "desktop" and pref.edge == "" and app.control_position in ["left", "right"]:
+			pref.edge = app.control_position
+		for field: String in ["edge", "side"]:
+			if pref[field] in ["left", "right"]:
+				pref[field] = "right" if pref[field] == "left" else "left"
 	changed()
 
 func dock_at(value: String) -> void:
@@ -480,7 +487,9 @@ func handle_key(event: InputEventKey) -> bool:
 		else: return false
 		return true
 	if event.echo or event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return false
-	if get_viewport().gui_get_focus_owner() is StudioDivider and event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]: return false
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if focus is StudioDivider and event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]: return false
 	if event.keycode == KEY_ESCAPE:
 		if editing: finish_edit(true)
 		elif guide_mode: show_guide(0)
@@ -492,12 +501,14 @@ func handle_key(event: InputEventKey) -> bool:
 		if event.shift_pressed: show_guide(0 if guide_mode == 2 else 2)
 		else: app.toggle_drawer("SONG_MENU")
 		return true
+	if not editing and event.keycode >= KEY_1 and event.keycode <= KEY_5:
+		switch_space(event.keycode - KEY_1)
+		return true
 	if not event.shift_pressed: return false
 	if editing:
 		if event.keycode == KEY_T: edit.turn(false)
 		elif event.keycode == KEY_A: finish_edit(false)
 		else: return false
-	elif event.keycode >= KEY_1 and event.keycode <= KEY_5: switch_space(event.keycode - KEY_1)
 	elif event.keycode == KEY_A: arrange()
 	elif event.keycode == KEY_F: toggle_focus()
 	elif event.keycode == KEY_H: choose_hand()

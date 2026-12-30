@@ -71,11 +71,12 @@ layout assertion, restores pinned browsing on Back from details, and adds
 deterministic BPM/count-in/loop scheduling and canceled-slider regressions to
 the standard gate. Local full verification and GitHub CI pass.
 
-Menu → Screen & interface → Interface compares Classic, Focus, Touch and Workspace over the same
-session. Classic remains the default; selection is saved on the device. Shared
-widget construction and geometry are separate from application coordination.
-See the [interface comparison](evidence/interface-comparison-2026-10-08.md) and
-decision 0027 for extension instructions and the current refactoring boundary.
+[Studio](decisions/0033-studio-workspaces.md) is the default player on new devices.
+Read, Practice and Parts share a session with editable panels and optional
+illustrated Quick start. Menu → Screen & interface → Interface still offers
+Classic, Focus, Touch and Workspace, and keeps an existing saved choice.
+See the [earlier interface comparison](evidence/interface-comparison-2026-10-08.md)
+and decision 0027 for the shared toolbar implementations.
 
 The [player feedback follow-up](evidence/player-feedback-2026-10-08.md) makes
 those candidates structurally different: a top-toolbar music stand, a touch

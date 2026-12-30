@@ -100,7 +100,7 @@ func action(parent: Control, caption: String, icon_key: String, callback: Callab
 	item.add_theme_constant_override("h_separation", 6)
 	item.custom_minimum_size = Vector2(36, 34)
 	item.size_flags_vertical = SIZE_SHRINK_CENTER
-	if caption.is_empty() or kind == "play": item.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if caption.is_empty(): item.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	paint(item, kind)
 	item.pressed.connect(callback)
 	parent.add_child(item)

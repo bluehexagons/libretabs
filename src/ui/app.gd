@@ -1845,7 +1845,9 @@ func build_display_menu() -> void:
 	for key: String in ["HANDED_LEFT", "HANDED_RIGHT"]: handedness_picker.add_item(tr(key))
 	handedness_picker.select(0 if handedness == "left" else 1)
 	handedness_picker.item_selected.connect(func(index: int) -> void:
+		var previous: String = handedness
 		handedness = ["left", "right"][index]
+		if previous != handedness and studio != null: studio.mirror_placement()
 		responsive()
 		if persist_preferences and not host.save_display_choice("handedness", handedness): set_status("STORAGE_SESSION"))
 	handedness_picker.tooltip_text = tr("CONTROL_LAYOUT_HELP")

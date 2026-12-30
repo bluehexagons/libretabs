@@ -284,7 +284,9 @@ func build_tracks() -> void:
 	var grid: BoxContainer = box(scroll, false, 5)
 	var titles: BoxContainer = box(grid, true, 3)
 	titles.size_flags_horizontal = SIZE_FILL
-	titles.custom_minimum_size.x = minf(162, maxf(105, size.x * 0.24))
+	# Measure the part names alongside the mute and solo controls. Keep
+	# room for scrubbing even with long track names from an import.
+	var title_width: float = 105
 	var spacer: Control = Control.new()
 	spacer.custom_minimum_size.y = 24
 	titles.add_child(spacer)
@@ -311,16 +313,18 @@ func build_tracks() -> void:
 		row.custom_minimum_size.y = 43
 		var item: Button = action(row, app.part_display_name(i), "", desk.part_changed.bind(i), "on" if i == app.part else "")
 		item.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		trim(item, 36)
 		stretch(item)
 		stretch(item, true)
 		var muted: Button = action(row, "", "SOUND", mute.bind(i))
 		var solo: Button = action(row, tr("ST_SOLO_MARK"), "", desk.solo_part.bind(i), "button", tr("ST_SOLO"))
 		solo.custom_minimum_size.x = 29
+		title_width = maxf(title_width, row.get_combined_minimum_size().x)
+		trim(item, 36)
 		var entry: Dictionary = {"index": i, "row": row, "mute": muted, "solo": solo, "notes": [], "low": 128, "high": 0}
 		rows.append(entry)
 		by_part[i] = entry
 		row.resized.connect(timeline.queue_redraw)
+	titles.custom_minimum_size.x = minf(180, title_width)
 	for note: Dictionary in app.song.notes:
 		if not by_part.has(note.part): continue
 		var entry: Dictionary = by_part[note.part]
