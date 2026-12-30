@@ -158,6 +158,12 @@ func run() -> void:
 	app.pause()
 	key.pressed = true
 	desk.finish_edit(true)
+	desk.second = -1
+	desk.switch_space(2)
+	await settle()
+	var linked: StudioPanel = desk.panels.linked
+	check(linked.tabs.tabs.size() > 1 and linked.zoom_key == "linked_zoom" and linked.frame.score.part == 0 and linked.frame.size.y > 55, "phone Parts initializes the linked music independently of its tab header")
+	desk.switch_space(1)
 	root.size = Vector2i(1100, 800)
 	await settle(8)
 	desk.chrome.dock_menu()

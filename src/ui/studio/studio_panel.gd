@@ -29,6 +29,9 @@ func build(group: Dictionary) -> void:
 	var base: Panel = backdrop(self, PAPER if music else BASE)
 	fill(base)
 	if desk.editing and desk.diagram: return
+	# A linked score needs its part and zoom even when tabs replace its header.
+	if music: zoom_key = "zoom" if tool == "score" else "linked_zoom"
+	if tool == "linked": choose_second()
 	last_width = size.x
 	last_height = size.y
 	top = (40 if size.y < 255 else 46) + roundf((unit - 1) * 14)
@@ -52,6 +55,10 @@ func build(group: Dictionary) -> void:
 			stretch(item)
 			stretch(item, true)
 			if id == tool: scroll.ensure_control_visible.call_deferred(item)
+		if tool == "linked":
+			var title: String = app.part_display_name(desk.second)
+			var part: Button = action(header, title if width > 335 else "", "PART_AUDIO", linked_menu, "strong", title)
+			trim(part, 96 if width > 335 else 36)
 	elif music: music_header(width)
 	else:
 		var title: Button = action(header, tool_name(tool), ICONS[tool], show_tool_menu, "strong")
@@ -93,7 +100,6 @@ func show_tool_menu() -> void:
 
 func music_header(width: float) -> void:
 	var main: bool = tool == "score"
-	zoom_key = "zoom" if main else "linked_zoom"
 	var quick: bool = desk.guide_mode == 2
 	var library: bool = main and (quick or desk.profile != "desktop" or desk.edge in ["left", "right"])
 	if library:
@@ -102,7 +108,6 @@ func music_header(width: float) -> void:
 		var song: Button = action(header, title if width > 345 else "", "ST_FOLDER", app.toggle_drawer.bind("SONG_MENU"), "strong", app.title)
 		if width > 345: trim(song, minf(width * 0.36, 182))
 	var paired: bool = "linked" in StudioLayout.tools(desk.view)
-	if not main: choose_second()
 	var caption: String = app.part_display_name(app.part if main else desk.second)
 	if not paired: caption = tr("ST_BASS" if app.projection.bass else ("ST_PIANO" if app.active_preset in ["piano", "piano_keys"] else "ST_GUITAR"))
 	var part: Button = action(header, caption, "PART_AUDIO" if paired else "ST_STRINGS", part_menu, "strong")
