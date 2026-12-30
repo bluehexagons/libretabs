@@ -327,6 +327,17 @@ func save_display_choice(key: String, value: String) -> bool:
 	config.set_value("display", key, value)
 	return config.save(display_path) == OK
 
+func load_studio(layout: StudioLayout) -> bool:
+	if web != null: return layout.decode(str(web.loadDisplayChoice("studio", "")))
+	var config: ConfigFile = ConfigFile.new()
+	var result: Error = config.load(display_path)
+	if result == ERR_FILE_NOT_FOUND: return true
+	return result == OK and layout.decode(str(config.get_value("display", "studio", "")))
+
+func save_studio(layout: StudioLayout) -> bool:
+	var raw: String = layout.encode()
+	return not raw.is_empty() and save_display_choice("studio", raw)
+
 func load_notation_rows() -> Dictionary:
 	var raw: String = ""
 	if web != null:

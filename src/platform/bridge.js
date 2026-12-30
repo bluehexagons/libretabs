@@ -2,7 +2,7 @@
 // Included verbatim in the Godot HTML head. No imported text is executed.
 (() => {
   let chooser, generation = 0, fullscreenFailure;
-  const displayChoiceKeys = new Set(['interface', 'motion', 'font', 'shape_cues', 'startup_help', 'control_position', 'handedness', 'background_style', 'tv_zoom', 'theater_controls', 'music_lines', 'music_spacing', 'music_staff', 'tv_music_lines', 'tv_music_spacing', 'tv_music_staff', 'notation_rows', 'capture_notation', 'capture_background', 'capture_title', 'capture_zoom', 'capture_position']);
+  const displayChoiceKeys = new Set(['interface', 'studio', 'motion', 'font', 'shape_cues', 'startup_help', 'control_position', 'handedness', 'background_style', 'tv_zoom', 'theater_controls', 'music_lines', 'music_spacing', 'music_staff', 'tv_music_lines', 'tv_music_spacing', 'tv_music_staff', 'notation_rows', 'capture_notation', 'capture_background', 'capture_title', 'capture_zoom', 'capture_position']);
   function cancelPick() {
     generation++;
     chooser?.remove();
