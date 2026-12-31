@@ -7,5 +7,17 @@
     "path": "/",
     "build": "python3 scripts/export_web.py",
     "output": "exports/web"
-  }]
+  }],
+  "live_checks": {
+    "site": {
+      "argv": [
+        "basaltw",
+        "manifest",
+        "check-site",
+        "https://bluehexagons.github.io/libretabs/",
+        "https://bluehexagons.github.io/libretabs/play/"
+      ],
+      "every": "1d"
+    }
+  }
 }
